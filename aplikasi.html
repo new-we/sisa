@@ -231,6 +231,9 @@ footer button{background:none;border:0;color:var(--muted);cursor:pointer;text-de
 .panel-head{position:sticky;top:0;background:var(--card);z-index:2;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-top:4px;touch-action:none}
 .panel-head h3{font-size:1.1rem}
 .panel-tutup{background:none;border:0;color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px}
+.pk-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:.95rem}
+.pk-row:last-child{border-bottom:0}
+.pk-row button{background:none;border:0;color:var(--danger,#c0392b);cursor:pointer;font-size:.9rem;padding:4px 6px}
 label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
 .panel input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;margin-bottom:0}
 .go{width:100%;padding:15px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;margin-top:20px;border:0;cursor:pointer}
@@ -854,6 +857,22 @@ main section.anim-awal{animation:tabIn .35s ease-out}
   </div>
 </div>
 
+<div class="modal" id="modal-periode" role="dialog" aria-modal="true" aria-label="Tambah periode">
+  <div class="panel">
+    <div class="panel-grip" aria-hidden="true"></div>
+    <div class="panel-head"><h3>Tambah periode</h3><button class="panel-tutup" id="modal-periode-tutup" type="button" aria-label="Tutup">&times;</button></div>
+    <p class="hint" style="margin:0 0 14px">Pilih rentang tanggalnya, boleh periode lama maupun baru. Setelah disimpan, periode ini muncul di dropdown Pilih Periode di Beranda, Peta Uang, dan Riwayat.</p>
+    <label class="f" for="pk-mulai">Tanggal mulai</label>
+    <input id="pk-mulai" type="date">
+    <label class="f" for="pk-selesai">Tanggal selesai</label>
+    <input id="pk-selesai" type="date">
+    <p class="msg" id="pk-pesan" role="status" aria-live="polite"></p>
+    <button class="go" id="pk-simpan" type="button">Simpan periode</button>
+    <button class="btn-ghost btn-block" id="pk-batal" type="button" style="margin-top:10px">Batal</button>
+    <div id="pk-daftar" style="margin-top:18px"></div>
+  </div>
+</div>
+
 <div id="toast" hidden><span id="toast-teks"></span><button type="button" id="toast-urungkan">Urungkan</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -922,7 +941,7 @@ function seedState(){
     gaji:5000000, tanggalGajian:12,
     tagihanTetap:[{id:1,nama:"Kos",nominal:1000000,tanggal:1},{id:2,nama:"Langganan",nominal:500000,tanggal:15}],
     targetTabungan:{tipe:"nominal",nilai:500000,tanggal:12},
-    transaksi:tx, siklusMulai:"2026-11-12", arsip:[], nextId:14
+    transaksi:tx, siklusMulai:"2026-11-12", arsip:[], periodeKustom:[], nextId:14
   };
 }
 function targetAmount(st){return st.targetTabungan.tipe==="persen"?Math.round(st.gaji*st.targetTabungan.nilai/100):st.targetTabungan.nilai;}
@@ -1060,6 +1079,10 @@ function pctDari(n,total){
    "vs periode sebelumnya") atau null bila ini siklus pertama. */
 function tampilanSiklus(st,ref,idxArsip){
   ref=tengahMalam(ref);
+  if(typeof idxArsip==="string"&&idxArsip.indexOf("k:")===0){
+    var adaK=(st.periodeKustom||[]).some(function(x){return "k:"+x.id===idxArsip;});
+    if(!adaK)idxArsip=null;
+  }
   if(idxArsip==null||idxArsip<0||idxArsip>=st.arsip.length){
     var c=calcAll(st,ref);
     var totalHari=Math.max(1,diffDays(parseISO(st.siklusMulai),c.next));
@@ -1071,6 +1094,25 @@ function tampilanSiklus(st,ref,idxArsip){
       perKat:c.perKat, disisihkan:c.disisihkan, jumlahCatatan:c.jumlahCatatan,
       hariBerjalan:c.hariBerjalan, laju:c.laju,
       tx:cycleTx(st,ref), prev:st.arsip.length?st.arsip[0]:null};
+  }
+  /* Periode kustom (tambah sendiri, 30 Nov 2026): rentang tanggal bebas,
+     lama atau baru; tampil baca-saja seperti arsip, dihitung live dari
+     pengaturan gaji/tagihan/target saat ini. */
+  if(typeof idxArsip==="string"&&idxArsip.indexOf("k:")===0){
+    var kk=(st.periodeKustom||[]).find(function(x){return "k:"+x.id===idxArsip;});
+    var akhirK=iso(addDays(parseISO(kk.selesai),1));
+    var agK=agregatSiklus(st,kk.mulai,akhirK);
+    var totalHariK=Math.max(1,diffDays(parseISO(kk.mulai),parseISO(kk.selesai))+1);
+    var tagK=totalTagihan(st), tarK=targetAmount(st);
+    var bebasK=st.gaji+agK.pemasukan-tagK-tarK;
+    return {mode:"arsip", kustom:true, mulaiISO:kk.mulai, akhirISO:akhirK,
+      gaji:st.gaji, tagihan:tagK, target:tarK, bebas:bebasK,
+      pemasukan:agK.pemasukan, keluar:agK.keluar, keluarHariIni:0, sisaUang:bebasK-agK.keluar,
+      jatah:Math.floor(Math.max(0,bebasK)/totalHariK), sisaHari:0,
+      totalHari:totalHariK, perKat:agK.perKat, disisihkan:agK.disisihkan,
+      jumlahCatatan:agK.jumlahCatatan, hariBerjalan:totalHariK,
+      laju:totalHariK>0?agK.keluar/totalHariK:0,
+      tx:agK.tx, prev:null};
   }
   var a=st.arsip[idxArsip];
   var akhirArsip=iso(addDays(parseISO(a.selesai),1));
@@ -1205,6 +1247,7 @@ function sembunyiToast(){
 function load(){
   try{state=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){state=null;}
   if(state&&typeof state.gaji!=="number")state=null;
+  if(state&&!Array.isArray(state.periodeKustom))state.periodeKustom=[];
   capLokalTerakhir=state?capState(state):null;
 }
 /* Simpan lokal + jadwalkan sinkron ke server (debounce ~1 detik).
@@ -1799,6 +1842,10 @@ function isiOpsiPeriode(sel,st,c){
   st.arsip.forEach(function(a,i){
     opsi+='<option value="'+i+'">'+fmtTglISO(a.mulai)+' \u2013 '+fmtTglISO(a.selesai)+'</option>';
   });
+  (st.periodeKustom||[]).forEach(function(k){
+    opsi+='<option value="k:'+k.id+'">Periode kustom: '+fmtTglISO(k.mulai)+' \u2013 '+fmtTglISO(k.selesai)+'</option>';
+  });
+  opsi+='<option value="tambah">+ Tambah periode baru...</option>';
   sel.innerHTML=opsi;
   sel.value=periodeLihat==="berjalan"?"berjalan":String(periodeLihat);
 }
@@ -1816,7 +1863,7 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
 
   /* Penanda mode arsip (baca-saja) */
   $("mode-arsip").hidden=!arsipMode;
-  if(arsipMode)$("mode-arsip-teks").textContent="Kamu sedang melihat siklus "+fmtTglISO(v.mulaiISO)+" \u2013 "+fmtTglISO(iso(addDays(parseISO(v.akhirISO),-1)))+" (arsip). Data di bawah ini baca-saja.";
+  if(arsipMode)$("mode-arsip-teks").textContent=v.kustom?("Kamu sedang melihat periode kustom "+fmtTglISO(v.mulaiISO)+" s.d. "+fmtTglISO(iso(addDays(parseISO(v.akhirISO),-1)))+". Data di bawah ini baca-saja."):("Kamu sedang melihat siklus "+fmtTglISO(v.mulaiISO)+" \u2013 "+fmtTglISO(iso(addDays(parseISO(v.akhirISO),-1)))+" (arsip). Data di bawah ini baca-saja.");
 
   /* Kartu jatah — angka count-up, berakhir tepat di nilai hitung */
   $("jatah-lbl").textContent=arsipMode?"Jatah harian siklus":(tanggalLihat?("Jatah "+fmtTglISO(tanggalLihat)):"Jatah hari ini");
@@ -1873,7 +1920,7 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
     if(val==null){$(prefix).textContent="\u2014";}
     else animasiAngka($(prefix),val);
     var vs=val==null?null:deltaVs(val,prevVal);
-    $(prefix+"-vs").textContent=vs==null?(prev?"tidak tercatat di siklus sebelumnya":"siklus pertama"):vs;
+    $(prefix+"-vs").textContent=vs==null?(v.kustom?"periode kustom":(prev?"tidak tercatat di siklus sebelumnya":"siklus pertama")):vs;
     var pct=val==null?null:pctDari(val,v.gaji);
     $(prefix+"-pct").textContent=pct==null?"\u2014":pct+"% dari total";
   }
@@ -1961,7 +2008,8 @@ function renderTanggalPicker(v,tanggalLihat,hariAgg){
 /* Ganti periode (dipakai dropdown Beranda, Peta Uang, dan Riwayat — ketiganya
    memanggil yang sama). */
 function gantiPeriode(val){
-  periodeLihat=val==="berjalan"?"berjalan":parseInt(val,10);
+  if(val==="tambah"){bukaModalPeriode();render();return;}
+  periodeLihat=val==="berjalan"?"berjalan":(val.indexOf("k:")===0?val:parseInt(val,10));
   tanggalLihat=null;
   render();
   animasiMasukBeranda();
@@ -2659,6 +2707,55 @@ $("modal-cepat").addEventListener("click",function(e){
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&$("modal-cepat").classList.contains("on"))tutupModal();
 });
+/* ---------- Periode kustom (tambah sendiri, 30 Nov 2026) ----------
+   Opsi "+ Tambah periode baru..." di dropdown Pilih Periode membuka modal
+   ini; periode tersimpan di state (ikut tersinkron) dan tampil di ketiga
+   dropdown + tab Arsip. */
+function bukaModalPeriode(){
+  $("pk-mulai").value="";$("pk-selesai").value="";$("pk-pesan").textContent="";
+  renderDaftarPeriodeKustom();
+  $("modal-periode").classList.add("on");
+}
+function tutupModalPeriode(){$("modal-periode").classList.remove("on");}
+function renderDaftarPeriodeKustom(){
+  var list=(state.periodeKustom||[]);
+  var box=$("pk-daftar");
+  if(!list.length){box.innerHTML="";return;}
+  box.innerHTML='<h3 style="font-size:1rem;margin:0 0 8px">Periode kustom tersimpan</h3>'+list.map(function(k){
+    return '<div class="pk-row"><span>'+fmtTglISO(k.mulai)+' s.d. '+fmtTglISO(k.selesai)+'</span><button type="button" data-hapus-periode="'+k.id+'">Hapus</button></div>';
+  }).join("");
+}
+$("pk-simpan").addEventListener("click",function(){
+  var mulai=$("pk-mulai").value, selesai=$("pk-selesai").value;
+  var pesan=$("pk-pesan");
+  if(!mulai||!selesai){pesan.textContent="Isi dulu tanggal mulai dan tanggal selesai.";return;}
+  if(selesai<mulai){pesan.textContent="Tanggal selesai tidak boleh sebelum tanggal mulai.";return;}
+  var ada=(state.periodeKustom||[]).find(function(k){return k.mulai===mulai&&k.selesai===selesai;});
+  if(ada){periodeLihat="k:"+ada.id;tanggalLihat=null;tutupModalPeriode();render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();return;}
+  var id="k"+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36); /* acak: Date.now saja bisa kembar bila dua periode disimpan dalam milidetik yang sama */
+  state.periodeKustom.push({id:id,mulai:mulai,selesai:selesai});
+  save();
+  periodeLihat="k:"+id;tanggalLihat=null;
+  tutupModalPeriode();
+  render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();
+});
+$("pk-daftar").addEventListener("click",function(e){
+  var b=e.target.closest("[data-hapus-periode]");if(!b)return;
+  var id=b.getAttribute("data-hapus-periode");
+  state.periodeKustom=(state.periodeKustom||[]).filter(function(k){return k.id!==id;});
+  save();
+  if(periodeLihat==="k:"+id){periodeLihat="berjalan";tanggalLihat=null;}
+  renderDaftarPeriodeKustom();
+  render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();
+});
+$("modal-periode-tutup").addEventListener("click",tutupModalPeriode);
+$("pk-batal").addEventListener("click",tutupModalPeriode);
+$("modal-periode").addEventListener("click",function(e){
+  if(e.target===$("modal-periode"))tutupModalPeriode();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("modal-periode").classList.contains("on"))tutupModalPeriode();
+});
 $("m-seg").addEventListener("click",function(e){
   var b=e.target.closest("button[data-jenis]");if(!b)return;
   setJenisModal(b.getAttribute("data-jenis"));
@@ -2894,14 +2991,24 @@ $("sub-siklus").addEventListener("click",function(){tampilkanSubAtur("siklus");}
 /* ---------- Siklus / arsip ---------- */
 function renderArsip(c){
   $("siklus-aktif").textContent="Siklus aktif: "+fmtTglISO(state.siklusMulai)+" – "+fmtTgl(addDays(c.next,-1))+" · Gaji "+rp(state.gaji)+" · Pengeluaran siklus "+rp(c.keluar)+" · Uang bebas "+rp(c.bebas)+".";
-  if(!state.arsip.length){
+  var customs=(state.periodeKustom||[]);
+  if(!state.arsip.length&&!customs.length){
     $("arsip-list").innerHTML="<li class=\"fade-masuk\"><span>Belum ada siklus yang selesai.</span></li>";
     return;
   }
-  $("arsip-list").innerHTML=state.arsip.map(function(a){
+  var html=state.arsip.map(function(a){
     return "<li><b>"+fmtTglISO(a.mulai)+" – "+fmtTglISO(a.selesai)+"</b>"+
       "<span>Gaji "+rp(a.gaji)+" · Pengeluaran "+rp(a.pengeluaran)+" · Uang bebas "+rp(a.uangBebas)+"</span></li>";
   }).join("");
+  /* Periode kustom tampil juga di tab Arsip (30 Nov 2026). */
+  html+=customs.map(function(k){
+    var akhirK=iso(addDays(parseISO(k.selesai),1));
+    var agK=agregatSiklus(state,k.mulai,akhirK);
+    var bebasK=state.gaji+agK.pemasukan-totalTagihan(state)-targetAmount(state);
+    return "<li><b>Periode kustom: "+fmtTglISO(k.mulai)+" – "+fmtTglISO(k.selesai)+"</b>"+
+      "<span>Gaji "+rp(state.gaji)+" · Pengeluaran "+rp(agK.keluar)+" · Uang bebas "+rp(bebasK)+"</span></li>";
+  }).join("");
+  $("arsip-list").innerHTML=html;
 }
 
 /* ---------- Reset ---------- */
