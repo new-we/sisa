@@ -807,6 +807,7 @@ main section.anim-awal{animation:tabIn .35s ease-out}
         <ul class="arsip" id="arsip-list"></ul>
       </div>
       </div>
+      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-11-30-gaji-periode</p>
     </section>
 
     <footer>
@@ -866,10 +867,25 @@ main section.anim-awal{animation:tabIn .35s ease-out}
     <input id="pk-mulai" type="date">
     <label class="f" for="pk-selesai">Tanggal selesai</label>
     <input id="pk-selesai" type="date">
+    <label class="f" for="pk-gaji">Gaji periode ini (Rp)</label>
+    <input id="pk-gaji" type="text" inputmode="numeric" autocomplete="off">
+    <p class="hint" style="margin:0 0 14px">Gaji ini dipakai untuk menghitung jatah &amp; alokasi periode ini saja. Gaji siklus berjalan tidak ikut berubah.</p>
     <p class="msg" id="pk-pesan" role="status" aria-live="polite"></p>
     <button class="go" id="pk-simpan" type="button">Simpan periode</button>
     <button class="btn-ghost btn-block" id="pk-batal" type="button" style="margin-top:10px">Batal</button>
     <div id="pk-daftar" style="margin-top:18px"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-gaji-baru" role="dialog" aria-modal="true" aria-label="Gaji siklus baru">
+  <div class="panel">
+    <div class="panel-grip" aria-hidden="true"></div>
+    <div class="panel-head"><h3>Siklus baru dimulai</h3></div>
+    <p class="hint" style="margin:0 0 14px">Gajian sudah lewat, jadi siklus baru dimulai. Gaji tiap bulan bisa berubah &mdash; masukkan gaji bulan ini supaya jatah harianmu dihitung dengan angka yang benar. Kalau gajimu sama seperti bulan lalu, langsung tekan Simpan gaji.</p>
+    <label class="f" for="gb-gaji">Gaji siklus ini (Rp)</label>
+    <input id="gb-gaji" type="text" inputmode="numeric" autocomplete="off">
+    <p class="msg" id="gb-pesan" role="status" aria-live="polite"></p>
+    <button class="go" id="gb-simpan" type="button">Simpan gaji</button>
   </div>
 </div>
 
@@ -1036,6 +1052,7 @@ function rollover(st,ref){
     });
     st.arsip.unshift({gaji:st.gaji,mulai:st.siklusMulai,selesai:iso(addDays(parseISO(expected),-1)),pengeluaran:keluar,pemasukan:pemasukan,uangBebas:st.gaji+pemasukan-totalTagihan(st)-targetAmount(st),tagihan:totalTagihan(st),target:targetAmount(st)});
     st.siklusMulai=expected;
+    st.mintaGajiBaru=true;
     return true;
   }
   return false;
@@ -1254,6 +1271,7 @@ function sembunyiToast(){
 function normalisasiState(st){
   if(!st)return st;
   if(!Array.isArray(st.periodeKustom))st.periodeKustom=[];
+  if(typeof st.mintaGajiBaru!=="boolean")st.mintaGajiBaru=false;
   return st;
 }
 function load(){
@@ -1756,6 +1774,7 @@ function render(){
   if(siklusBaru){periodeLihat="berjalan";tanggalLihat=null;}
   save();
   cekBanner();
+  cekGajiBaru();
   var c=calcAll(state,ref);
   $("tanggal").textContent=HARI[ref.getDay()]+", "+fmtTgl(ref);
 
@@ -2726,6 +2745,7 @@ document.addEventListener("keydown",function(e){
    dropdown + tab Arsip. */
 function bukaModalPeriode(){
   $("pk-mulai").value="";$("pk-selesai").value="";$("pk-pesan").textContent="";
+  $("pk-gaji").value=fmtNum(state.gaji);
   renderDaftarPeriodeKustom();
   $("modal-periode").classList.add("on");
 }
@@ -2735,7 +2755,7 @@ function renderDaftarPeriodeKustom(){
   var box=$("pk-daftar");
   if(!list.length){box.innerHTML="";return;}
   box.innerHTML='<h3 style="font-size:1rem;margin:0 0 8px">Periode kustom tersimpan</h3>'+list.map(function(k){
-    return '<div class="pk-row"><span>'+fmtTglISO(k.mulai)+' s.d. '+fmtTglISO(k.selesai)+'</span><button type="button" data-hapus-periode="'+k.id+'">Hapus</button></div>';
+    return '<div class="pk-row"><span>'+fmtTglISO(k.mulai)+' s.d. '+fmtTglISO(k.selesai)+(typeof k.gaji==="number"?' &middot; Gaji '+rp(k.gaji):' &middot; gaji ikut pengaturan saat ini')+'</span><button type="button" data-hapus-periode="'+k.id+'">Hapus</button></div>';
   }).join("");
 }
 $("pk-simpan").addEventListener("click",function(){
@@ -2743,11 +2763,13 @@ $("pk-simpan").addEventListener("click",function(){
   var pesan=$("pk-pesan");
   if(!mulai||!selesai){pesan.textContent="Isi dulu tanggal mulai dan tanggal selesai.";return;}
   if(selesai<mulai){pesan.textContent="Tanggal selesai tidak boleh sebelum tanggal mulai.";return;}
+  var gajiPk=num($("pk-gaji").value);
+  if(!gajiPk||gajiPk<=0){pesan.textContent="Isi gaji periode ini dengan angka lebih dari Rp0.";$("pk-gaji").focus();return;}
   var ada=(state.periodeKustom||[]).find(function(k){return k.mulai===mulai&&k.selesai===selesai;});
-  if(ada){periodeLihat="k:"+ada.id;tanggalLihat=null;tutupModalPeriode();render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();return;}
+  if(ada){ada.gaji=gajiPk;save();tampilToast("Gaji periode diperbarui: "+rp(gajiPk)+".",{sukses:true});periodeLihat="k:"+ada.id;tanggalLihat=null;tutupModalPeriode();render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();return;}
   var id="k"+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36); /* acak: Date.now saja bisa kembar bila dua periode disimpan dalam milidetik yang sama */
   if(!Array.isArray(state.periodeKustom))state.periodeKustom=[];
-  state.periodeKustom.push({id:id,mulai:mulai,selesai:selesai,gaji:state.gaji,tagihan:totalTagihan(state),target:targetAmount(state)});
+  state.periodeKustom.push({id:id,mulai:mulai,selesai:selesai,gaji:gajiPk,tagihan:totalTagihan(state),target:targetAmount(state)});
   save();
   periodeLihat="k:"+id;tanggalLihat=null;
   tutupModalPeriode();
@@ -2762,6 +2784,29 @@ $("pk-daftar").addEventListener("click",function(e){
   renderDaftarPeriodeKustom();
   render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();
 });
+/* ---------- Kunci gaji siklus baru (30 Nov 2026) ----------
+   Gaji tiap bulan bisa berubah; saat rollover membuat siklus baru,
+   aplikasi mengunci layar sampai gaji bulan ini dimasukkan (terisi
+   gaji bulan lalu, jadi satu ketukan bila tidak berubah). */
+function cekGajiBaru(){
+  if(!state||!state.mintaGajiBaru)return;
+  var m=$("modal-gaji-baru");
+  if(m.classList.contains("on"))return; /* jangan timpa ketikan user */
+  $("gb-gaji").value=fmtNum(state.gaji);
+  $("gb-pesan").textContent="";
+  m.classList.add("on");
+}
+$("gb-gaji").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
+$("gb-simpan").addEventListener("click",function(){
+  var g=num($("gb-gaji").value);
+  if(!g||g<=0){$("gb-pesan").textContent="Isi gaji bulan ini dengan angka lebih dari Rp0.";$("gb-gaji").focus();return;}
+  state.gaji=g;state.mintaGajiBaru=false;
+  save();
+  $("modal-gaji-baru").classList.remove("on");
+  tampilToast("Gaji siklus ini disimpan: "+rp(g)+".",{sukses:true});
+  render();
+});
+$("pk-gaji").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
 $("modal-periode-tutup").addEventListener("click",tutupModalPeriode);
 $("pk-batal").addEventListener("click",tutupModalPeriode);
 $("modal-periode").addEventListener("click",function(e){
