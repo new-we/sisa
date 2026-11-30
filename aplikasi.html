@@ -1247,10 +1247,19 @@ function sembunyiToast(){
   setTimeout(function(){t.hidden=true;t.classList.remove("keluar");lastDeleted=null;},220);
 }
 
+/* Samakan bentuk state lama/baru (30 Nov 2026): field periodeKustom wajib
+   ada sebagai array. Data server lama (sebelum fitur periode kustom)
+   tidak punya field ini; tanpa ini, Simpan periode melempar error
+   diam-diam saat state datang dari server. */
+function normalisasiState(st){
+  if(!st)return st;
+  if(!Array.isArray(st.periodeKustom))st.periodeKustom=[];
+  return st;
+}
 function load(){
   try{state=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){state=null;}
   if(state&&typeof state.gaji!=="number")state=null;
-  if(state&&!Array.isArray(state.periodeKustom))state.periodeKustom=[];
+  if(state)normalisasiState(state);
   capLokalTerakhir=state?capState(state):null;
 }
 /* Simpan lokal + jadwalkan sinkron ke server (debounce ~1 detik).
@@ -1361,6 +1370,7 @@ async function ambilServer(){
 function terapkanServer(row){
   if(!row||!row.data||typeof row.data.gaji!=="number")return false;
   state=row.data;
+  normalisasiState(state);
   if(row.updated_at)state.updated_at=row.updated_at;
   simpanLokal();
   capTerkirim=capLokalTerakhir;
@@ -2736,6 +2746,7 @@ $("pk-simpan").addEventListener("click",function(){
   var ada=(state.periodeKustom||[]).find(function(k){return k.mulai===mulai&&k.selesai===selesai;});
   if(ada){periodeLihat="k:"+ada.id;tanggalLihat=null;tutupModalPeriode();render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();return;}
   var id="k"+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36); /* acak: Date.now saja bisa kembar bila dua periode disimpan dalam milidetik yang sama */
+  if(!Array.isArray(state.periodeKustom))state.periodeKustom=[];
   state.periodeKustom.push({id:id,mulai:mulai,selesai:selesai,gaji:state.gaji,tagihan:totalTagihan(state),target:targetAmount(state)});
   save();
   periodeLihat="k:"+id;tanggalLihat=null;
