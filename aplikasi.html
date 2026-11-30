@@ -807,7 +807,7 @@ main section.anim-awal{animation:tabIn .35s ease-out}
         <ul class="arsip" id="arsip-list"></ul>
       </div>
       </div>
-      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-11-30-gaji-periode</p>
+      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-11-30-fleksibel</p>
     </section>
 
     <footer>
@@ -877,15 +877,19 @@ main section.anim-awal{animation:tabIn .35s ease-out}
   </div>
 </div>
 
-<div class="modal" id="modal-gaji-baru" role="dialog" aria-modal="true" aria-label="Gaji siklus baru">
+<div class="modal" id="modal-gaji-baru" role="dialog" aria-modal="true" aria-label="Setup siklus baru">
   <div class="panel">
     <div class="panel-grip" aria-hidden="true"></div>
     <div class="panel-head"><h3>Siklus baru dimulai</h3></div>
-    <p class="hint" style="margin:0 0 14px">Gajian sudah lewat, jadi siklus baru dimulai. Gaji tiap bulan bisa berubah &mdash; masukkan gaji bulan ini supaya jatah harianmu dihitung dengan angka yang benar. Kalau gajimu sama seperti bulan lalu, langsung tekan Simpan gaji.</p>
+    <p class="hint" style="margin:0 0 14px">Gajian sudah lewat, jadi siklus baru dimulai. Gaji, tagihan, dan target tiap bulan bisa berubah &mdash; periksa angka di bawah ini supaya jatah harianmu dihitung dengan angka yang benar. Kalau semuanya sama seperti bulan lalu, langsung tekan Simpan setup siklus.</p>
     <label class="f" for="gb-gaji">Gaji siklus ini (Rp)</label>
     <input id="gb-gaji" type="text" inputmode="numeric" autocomplete="off">
+    <label class="f" for="gb-tagihan">Tagihan tetap siklus ini (Rp)</label>
+    <input id="gb-tagihan" type="text" inputmode="numeric" autocomplete="off">
+    <label class="f" for="gb-target">Target tabungan siklus ini (Rp)</label>
+    <input id="gb-target" type="text" inputmode="numeric" autocomplete="off">
     <p class="msg" id="gb-pesan" role="status" aria-live="polite"></p>
-    <button class="go" id="gb-simpan" type="button">Simpan gaji</button>
+    <button class="go" id="gb-simpan" type="button">Simpan setup siklus</button>
   </div>
 </div>
 
@@ -1003,8 +1007,8 @@ function calcAll(st,ref){
   var next=nextPayday(st.tanggalGajian,ref);
   var start=parseISO(st.siklusMulai);
   var sisaHari=Math.max(1,diffDays(ref,next));
-  var tagihan=totalTagihan(st);
-  var target=targetAmount(st);
+  var tagihan=(typeof st.tagihanSiklus==="number"?st.tagihanSiklus:totalTagihan(st));
+  var target=(typeof st.targetSiklus==="number"?st.targetSiklus:targetAmount(st));
   var cyc=cycleTx(st,ref);
   var keluar=0, keluarHariIni=0, pemasukan=0, perKat={}, disisihkan=0, distinct={};
   var refISO=iso(ref);
@@ -1052,6 +1056,11 @@ function rollover(st,ref){
     });
     st.arsip.unshift({gaji:st.gaji,mulai:st.siklusMulai,selesai:iso(addDays(parseISO(expected),-1)),pengeluaran:keluar,pemasukan:pemasukan,uangBebas:st.gaji+pemasukan-totalTagihan(st)-targetAmount(st),tagihan:totalTagihan(st),target:targetAmount(st)});
     st.siklusMulai=expected;
+    /* Bekukan tagihan + target untuk siklus baru (revisi fleksibel 30 Nov
+       2026): nilainya bisa diubah di modal Setup siklus baru; bila diubah
+       di Atur, snapshot siklus berjalan ikut diperbarui. */
+    st.tagihanSiklus=totalTagihan(st);
+    st.targetSiklus=targetAmount(st);
     st.mintaGajiBaru=true;
     return true;
   }
@@ -1272,6 +1281,8 @@ function normalisasiState(st){
   if(!st)return st;
   if(!Array.isArray(st.periodeKustom))st.periodeKustom=[];
   if(typeof st.mintaGajiBaru!=="boolean")st.mintaGajiBaru=false;
+  if(typeof st.tagihanSiklus!=="number")st.tagihanSiklus=null;
+  if(typeof st.targetSiklus!=="number")st.targetSiklus=null;
   return st;
 }
 function load(){
@@ -1801,7 +1812,7 @@ function render(){
      kali di tampilan per tanggal — itu maunya Client (pengeluarannya termasuk
      transfer Tabungan). */
   var hero={keluar:vView.keluar,sisa:vView.sisaUang,jatah:vView.jatah,hari:vView.sisaHari};
-  if(hariKum&&!arsipAktif){
+  if(hariKum){
     var pengSdTgl=hariKum.keluar+hariKum.disisihkan;
     hero.keluar=pengSdTgl;
     hero.sisa=vView.bebas-pengSdTgl;
@@ -1815,24 +1826,39 @@ function render(){
   renderSalam();
   renderBeranda(state,ref,c,vView,hariAgg,tanggalLihat,arsipAktif,hero);
 
-  /* Progres hari ini: ikut tanggal terpilih (sama seperti hero). */
+  /* Progres: ikut tanggal terpilih (sama seperti hero); di tampilan
+     arsip/kustom tanpa tanggal, bandingkan rata-rata harian periode itu
+     dengan jatah hariannya (revisi fleksibel 30 Nov 2026). */
   var progKeluar=c.keluarHariIni, progJatah=c.jatah, progLabel="Hari ini";
-  if(hariKum&&!arsipAktif){
+  if(hariKum){
     progKeluar=hariAgg.keluar+hariAgg.disisihkan;
     progJatah=hero.jatah;
     progLabel=fmtTglISO(tanggalLihat);
+  }else if(arsipAktif){
+    progKeluar=Math.round((vView.keluar+vView.disisihkan)/Math.max(1,vView.totalHari));
+    progJatah=vView.jatah;
+    progLabel="Rata-rata harian";
   }
   var pct=progJatah>0?Math.round(progKeluar/progJatah*100):(progKeluar>0?100:0);
   terakhirPctProgres=pct;
   animasiLebarBar($("progres-bar"),pct);
   var prog=progLabel+" sudah keluar "+rp(progKeluar)+" dari jatah "+rp(progJatah)+" ("+pct+"%).";
-  if(progJatah>0&&progKeluar>progJatah)prog+=" Sudah melewati jatah "+(tanggalLihat?"tanggal itu":"hari ini")+" — pencatatan tetap bisa dilanjutkan.";
-  if(progJatah===0&&progKeluar>0)prog=progLabel+" sudah keluar "+rp(progKeluar)+" dan jatah "+(tanggalLihat?"tanggal itu":"hari ini")+" Rp0.";
+  if(progJatah>0&&progKeluar>progJatah)prog+=" Sudah melewati jatah "+(tanggalLihat?"tanggal itu":(arsipAktif?"rata-rata harian":"hari ini"))+" — pencatatan tetap bisa dilanjutkan.";
+  if(progJatah===0&&progKeluar>0)prog=progLabel+" sudah keluar "+rp(progKeluar)+" dan jatah "+(tanggalLihat?"tanggal itu":(arsipAktif?"rata-rata harian":"hari ini"))+" Rp0.";
   $("progres-teks").textContent=prog;
   $("progres-judul").textContent=tanggalLihat?("Progres "+fmtTglISO(tanggalLihat)):"Progres hari ini";
 
-  /* Prediksi */
-  var p=prediksi(state,ref,c);
+  /* Prediksi — siklus berjalan saja; di tampilan arsip/kustom diganti
+     rata-rata pengeluaran harian periode yang dilihat (revisi fleksibel
+     30 Nov 2026). */
+  var p=null;
+  if(arsipAktif){
+    var lajuArsip=Math.round((vView.keluar+vView.disisihkan)/Math.max(1,vView.totalHari));
+    $("prediksi-teks").textContent="Rata-rata pengeluaran harian di periode ini "+rp(lajuArsip)+" (dari "+vView.jumlahCatatan+" catatan, "+vView.totalHari+" hari).";
+    $("prediksi-card").querySelector("h3").textContent="Rata-rata pengeluaran harian";
+  }else{
+  p=prediksi(state,ref,c);
+  $("prediksi-card").querySelector("h3").textContent="Prediksi tanggal habis";
   if(!p){
     if((c.hariData>=3||c.jumlahCatatan>=5)&&c.sisaUang<=0){
       $("prediksi-teks").textContent="Uang bebasmu sudah terpakai, jadi tidak ada prediksi tanggal habis untuk siklus ini.";
@@ -1846,10 +1872,11 @@ function render(){
   }else{
     $("prediksi-teks").textContent="Dengan laju ini, uang bebasmu diperkirakan habis "+fmtTgl(p.tglHabis)+", "+p.selisih+" hari sebelum gajian "+fmtTgl(c.next)+". (berdasarkan "+p.n+" catatan)";
   }
+  }
 
   renderBudget(vView,hariAgg);
   renderPeta(vView,hariAgg);
-  renderInsight(c,p);
+  renderInsight(c,p,vView,arsipAktif);
   renderRiwayat(vView,hariAgg,arsipAktif,tanggalLihat);
   renderAtur(c);
   renderArsip(c);
@@ -1898,16 +1925,20 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
   if(arsipMode)$("mode-arsip-teks").textContent=v.kustom?("Kamu sedang melihat periode kustom "+fmtTglISO(v.mulaiISO)+" s.d. "+fmtTglISO(iso(addDays(parseISO(v.akhirISO),-1)))+". Data di bawah ini baca-saja."):("Kamu sedang melihat siklus "+fmtTglISO(v.mulaiISO)+" \u2013 "+fmtTglISO(iso(addDays(parseISO(v.akhirISO),-1)))+" (arsip). Data di bawah ini baca-saja.");
 
   /* Kartu jatah — angka count-up, berakhir tepat di nilai hitung */
-  $("jatah-lbl").textContent=arsipMode?"Jatah harian siklus":(tanggalLihat?("Jatah "+fmtTglISO(tanggalLihat)):"Jatah hari ini");
+  $("jatah-lbl").textContent=tanggalLihat?("Jatah "+fmtTglISO(tanggalLihat)):(arsipMode?"Jatah harian siklus":"Jatah hari ini");
   animasiAngka($("jatah"),hero.jatah);
-  $("sisa-uang-lbl").textContent=arsipMode?"Sisa akhir siklus":"Sisa sampai gajian";
+  $("sisa-uang-lbl").textContent=tanggalLihat?("Sisa per "+fmtTglISO(tanggalLihat)):(arsipMode?"Sisa akhir siklus":"Sisa sampai gajian");
   animasiAngka($("sisa-uang"),hero.sisa);
-  $("sisa-hari-lbl").textContent=arsipMode?"Hari siklus":"Sisa hari menuju gajian";
-  $("sisa-hari").textContent=(arsipMode?v.totalHari:hero.hari)+" hari";
-  if(!arsipMode){
-    var artAwal=tanggalLihat?("Artinya, per "+fmtTglISO(tanggalLihat)+" uangmu Aman dipakai "):"Artinya, uangmu Aman dipakai ";
+  $("sisa-hari-lbl").textContent=tanggalLihat?"Sisa hari di periode":(arsipMode?"Hari siklus":"Sisa hari menuju gajian");
+  $("sisa-hari").textContent=((arsipMode&&!tanggalLihat)?v.totalHari:hero.hari)+" hari";
+  if(tanggalLihat){
+    if(hero.jatah>0&&hero.hari>0)$("artinya").innerHTML="Artinya, per "+fmtTglISO(tanggalLihat)+" uangmu cukup dipakai <b>"+rp(hero.jatah)+"</b> per hari untuk "+hero.hari+" hari ke depan.";
+    else if(hero.sisa<0)$("artinya").textContent="Uang bebasmu sudah terpakai, tidak ada jatah harian untuk "+hero.hari+" hari ke depan.";
+    else $("artinya").textContent="Jatah harianmu Rp0 untuk "+hero.hari+" hari ke depan.";
+  }else if(!arsipMode){
+    var artAwal="Artinya, uangmu Aman dipakai ";
     if(hero.jatah>0&&hero.hari>0)$("artinya").innerHTML=artAwal+"<b>"+rp(hero.jatah)+"</b> per hari untuk "+hero.hari+" hari ke depan.";
-    else if(hero.sisa<0)$("artinya").textContent="Uang bebasmu sudah terpakai \u2014 tidak ada jatah harian untuk "+hero.hari+" hari ke depan.";
+    else if(hero.sisa<0)$("artinya").textContent="Uang bebasmu sudah terpakai, tidak ada jatah harian untuk "+hero.hari+" hari ke depan.";
     else $("artinya").textContent="Jatah harianmu Rp0 untuk "+hero.hari+" hari ke depan.";
   }else{
     if(v.sisaUang>=0)$("artinya").innerHTML="Artinya, di siklus ini uangmu cukup dipakai <b>"+rp(v.jatah)+"</b> per hari selama "+v.totalHari+" hari.";
@@ -2010,9 +2041,9 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
     }).join("");
   }
 
-  /* Progres hari ini + Prediksi hanya bermakna untuk siklus berjalan */
-  $("progres-card").hidden=arsipMode;
-  $("prediksi-card").hidden=arsipMode;
+  /* Progres + Prediksi kini mengikuti periode yang dilihat (revisi
+     fleksibel 30 Nov 2026): di tampilan arsip/kustom keduanya tampil
+     dengan angka periode itu, bukan disembunyikan. */
 }
 /* Pemilih tanggal (revisi 27 Nov 2026, maunya Client: per-hari, bukan
    per-minggu): input tanggal dalam siklus yang dilihat + tombol
@@ -2406,8 +2437,31 @@ $("budget-list").addEventListener("keydown",function(e){
 });
 
 /* ---------- Paham (insight) ---------- */
-function renderInsight(c,p){
+function renderInsight(c,p,v,arsipAktif){
   var box=$("insight-list");
+  /* Tampilan arsip/kustom: gambaran dari periode yang dilihat, bukan
+     siklus berjalan (revisi fleksibel 30 Nov 2026). */
+  if(arsipAktif&&v){
+    var vv=v;
+    var txs=(vv.tx||[]).filter(function(t){return isKeluar(t)&&t.kategori!=="Tabungan";});
+    if(txs.length<3){
+      box.innerHTML="<p class=\"fade-masuk\" style=\"margin:0\">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu. Saat ini ada "+txs.length+" catatan di periode ini.</p>";
+      $("paham-jumlah").textContent="";
+      return;
+    }
+    var urutK=KATEGORI.filter(function(k){return k!=="Tabungan"&&(vv.perKat[k]||0)>0;}).sort(function(a,b){return (vv.perKat[b]||0)-(vv.perKat[a]||0);});
+    var big=urutK[0], bigTotal=vv.perKat[big], bigPct=Math.round(bigTotal/vv.keluar*100);
+    var lajuV=Math.round((vv.keluar+vv.disisihkan)/Math.max(1,vv.totalHari));
+    var insLaju={tag:"Laju vs jatah",fakta:"Laju pengeluaranmu "+rp(lajuV)+"/hari, "+(lajuV>vv.jatah?"di atas":"di bawah")+" jatah "+rp(vv.jatah)+".",proyeksi:"Selama "+vv.totalHari+" hari di periode ini, total keluar "+rp(vv.keluar+vv.disisihkan)+".",tindakan:"Bandingkan dengan jatah harianmu untuk melihat ritme periode ini."};
+    var insKat={tag:"Kategori terbesar",fakta:big+" adalah kategori terbesarmu di periode ini: "+rp(bigTotal)+" ("+bigPct+"% dari pengeluaran).",proyeksi:"Rata-rata "+rp(Math.round(bigTotal/Math.max(1,vv.totalHari)))+" per hari untuk "+big+".",tindakan:"Coba catat setiap pembelian "+big+" untuk melihat polanya."};
+    var insTab;
+    if(vv.target>0){var pctTab=vv.gaji>0?Math.round(vv.target/vv.gaji*100):0;insTab={tag:"Tabungan",fakta:"Target tabunganmu "+rp(vv.target)+" ("+pctTab+"% dari gaji) sudah dipisahkan di awal.",proyeksi:"Jatah harianmu tetap "+rp(vv.jatah)+" karena tabungan tidak ikut terpakai.",tindakan:"Cek lagi target ini di Atur bila gajimu berubah."};}
+    else{insTab={tag:"Tabungan",fakta:"Kamu belum menetapkan target tabungan di periode ini.",proyeksi:"Tanpa target, seluruh gaji masuk ke uang bebas dan jatah harianmu "+rp(vv.jatah)+".",tindakan:"Coba tetapkan target tabungan di Atur, misalnya 10% dari gaji."};}
+    var listA=(lajuV>vv.jatah&&vv.jatah>0)?[insLaju,insKat,insTab]:[insKat,insLaju,insTab];
+    $("paham-jumlah").textContent=" \u00b7 "+listA.length+" insight";
+    box.innerHTML=listA.map(function(x){return '<div class="insight"><p class="tag">'+esc(x.tag)+'</p>'+"<p><b>Fakta:</b> "+esc(x.fakta)+"</p>"+"<p><b>Proyeksi:</b> "+esc(x.proyeksi)+"</p>"+"<p><b>Tindakan:</b> "+esc(x.tindakan)+"</p></div>";}).join("");
+    return;
+  }
   var cyc=cycleTx(state,hariIni()).filter(function(t){return isKeluar(t);});
   if(cyc.length<3){
     box.innerHTML="<p class=\"fade-masuk\" style=\"margin:0\">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu. Saat ini ada "+cyc.length+" catatan di siklus ini.</p>";
@@ -2620,9 +2674,21 @@ function simpanTransaksi(data){
   render();
   txBaruId=null;
 }
+/* Tanggal default form Catat (revisi fleksibel 30 Nov 2026): tanggal
+   terpilih bila ada; kalau tidak, awal periode yang dilihat bila hari ini
+   di luar periode itu; kalau tidak, hari ini. */
+function tanggalDefaultCatat(){
+  if(tanggalLihat)return tanggalLihat;
+  var v=terakhirVView;
+  if(v){
+    var hariIniISO=iso(hariIni());
+    if(hariIniISO<v.mulaiISO||hariIniISO>=v.akhirISO)return v.mulaiISO;
+  }
+  return iso(hariIni());
+}
 function renderFormDefault(){
   if(editingId!==null)return;
-  if(!$("f-tanggal").value)$("f-tanggal").value=iso(hariIni());
+  if(!$("f-tanggal").value)$("f-tanggal").value=tanggalDefaultCatat();
 }
 $("f-jumlah").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
 /* ---------- Bukti QRIS ---------- */
@@ -2662,7 +2728,7 @@ function batalUbah(){
   $("f-batal").hidden=true;
   $("form-catat").reset();
   setJenisCatat("out");
-  $("f-tanggal").value=iso(hariIni());
+  $("f-tanggal").value=tanggalDefaultCatat();
   $("f-pesan").textContent="";
 }
 $("f-batal").addEventListener("click",batalUbah);
@@ -2689,7 +2755,7 @@ $("form-catat").addEventListener("submit",function(e){
     $("form-catat").reset();
     qrisBaru=null;tampilkanQris();
     pilihChip(jenisSimpan==="in"?"Gaji":"Makan");
-    $("f-tanggal").value=iso(hariIni());
+    $("f-tanggal").value=tanggalDefaultCatat();
     tampilToast("Tercatat: "+rp(jml)+" ("+katSimpan+").",{sukses:true});
   }
 });
@@ -2719,7 +2785,7 @@ function bukaModal(){
   setJenisModal("out");
   $("m-jumlah").value="";
   $("m-catatan").value="";
-  $("m-tanggal").value=iso(hariIni());
+  $("m-tanggal").value=tanggalDefaultCatat();
   $("m-pesan").textContent="";
   $("m-pesan").className="msg";
   $("modal-cepat").classList.add("on");
@@ -2775,6 +2841,30 @@ $("pk-simpan").addEventListener("click",function(){
   tutupModalPeriode();
   render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();
 });
+/* Peringatan bila rentang yang dimasukkan sama persis dengan siklus
+   otomatis yang sudah ada (revisi fleksibel 30 Nov 2026): tidak
+   memblokir simpan, hanya memberi tahu supaya tidak dobel di dropdown. */
+function cekDuplikatPeriode(){
+  var mulai=$("pk-mulai").value, selesai=$("pk-selesai").value;
+  var pesan=$("pk-pesan");
+  if(!mulai||!selesai||selesai<mulai){
+    if(pesan.textContent.indexOf("dua entri")>=0)pesan.textContent="";
+    return;
+  }
+  var akhirBerjalan=iso(addDays(nextPayday(state.tanggalGajian,hariIni()),-1));
+  if(mulai===state.siklusMulai&&selesai===akhirBerjalan){
+    pesan.textContent="Rentang ini sama dengan siklus berjalan "+fmtTglISO(mulai)+" \u2013 "+fmtTglISO(selesai)+". Nanti ada dua entri untuk tanggal yang sama di dropdown.";
+    return;
+  }
+  var duplikat=(state.arsip||[]).find(function(a){return a.mulai===mulai&&a.selesai===selesai;});
+  if(duplikat){
+    pesan.textContent="Rentang ini sama dengan arsip "+fmtTglISO(mulai)+" \u2013 "+fmtTglISO(selesai)+". Nanti ada dua entri untuk tanggal yang sama di dropdown.";
+    return;
+  }
+  if(pesan.textContent.indexOf("dua entri")>=0)pesan.textContent="";
+}
+$("pk-mulai").addEventListener("change",cekDuplikatPeriode);
+$("pk-selesai").addEventListener("change",cekDuplikatPeriode);
 $("pk-daftar").addEventListener("click",function(e){
   var b=e.target.closest("[data-hapus-periode]");if(!b)return;
   var id=b.getAttribute("data-hapus-periode");
@@ -2793,17 +2883,22 @@ function cekGajiBaru(){
   var m=$("modal-gaji-baru");
   if(m.classList.contains("on"))return; /* jangan timpa ketikan user */
   $("gb-gaji").value=fmtNum(state.gaji);
+  $("gb-tagihan").value=fmtNum(typeof state.tagihanSiklus==="number"?state.tagihanSiklus:totalTagihan(state));
+  $("gb-target").value=fmtNum(typeof state.targetSiklus==="number"?state.targetSiklus:targetAmount(state));
   $("gb-pesan").textContent="";
   m.classList.add("on");
 }
 $("gb-gaji").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
+$("gb-tagihan").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
+$("gb-target").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
 $("gb-simpan").addEventListener("click",function(){
   var g=num($("gb-gaji").value);
   if(!g||g<=0){$("gb-pesan").textContent="Isi gaji bulan ini dengan angka lebih dari Rp0.";$("gb-gaji").focus();return;}
-  state.gaji=g;state.mintaGajiBaru=false;
+  var tg=num($("gb-tagihan").value), tr=num($("gb-target").value);
+  state.gaji=g;state.tagihanSiklus=tg;state.targetSiklus=tr;state.mintaGajiBaru=false;
   save();
   $("modal-gaji-baru").classList.remove("on");
-  tampilToast("Gaji siklus ini disimpan: "+rp(g)+".",{sukses:true});
+  tampilToast("Setup siklus ini disimpan: gaji "+rp(g)+", tagihan "+rp(tg)+", target "+rp(tr)+".",{sukses:true});
   render();
 });
 $("pk-gaji").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
@@ -2954,6 +3049,7 @@ $("tagihan-list").addEventListener("click",function(e){
   }
   if(hp){
     state.tagihanTetap=state.tagihanTetap.filter(function(x){return x.id!==+hp.getAttribute("data-tag-hapus");});
+    state.tagihanSiklus=totalTagihan(state);
     save();render();
   }
 });
@@ -2977,6 +3073,7 @@ $("at-tambah").addEventListener("click",function(){
   }
   $("at-pesan").className="msg ok";
   $("at-nama").value="";$("at-nominal").value="";$("at-tanggal").value="";
+  state.tagihanSiklus=totalTagihan(state);
   save();render();
 });
 $("at-batal").addEventListener("click",function(){
@@ -3008,6 +3105,7 @@ $("tab-simpan").addEventListener("click",function(){
   if($("tab-tanggal").value.trim()&&(tt<1||tt>31)){$("tab-pesan").textContent="Tanggal tabungan harus 1 sampai 31 (atau kosongkan).";$("tab-pesan").className="msg err";return;}
   state.targetTabungan={tipe:tabTipe,nilai:v};
   if(tt)state.targetTabungan.tanggal=tt;
+  state.targetSiklus=targetAmount(state);
   save();render();
   $("tab-pesan").textContent="Target tabungan tersimpan.";
   $("tab-pesan").className="msg ok";
