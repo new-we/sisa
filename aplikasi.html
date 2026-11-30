@@ -313,6 +313,18 @@ label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
 .budget-badge{display:inline-block;font:600 .72rem var(--mono);letter-spacing:.06em;background:var(--accent-soft);border:1px solid var(--bad);color:var(--bad);border-radius:4px;padding:1px 6px;margin-left:6px}
 .budget-over{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:12px}
 /* Animasi (ARIEF 26 Nov 15:39 + ronde 2 26 Nov 19:00: maksimal — vanilla saja) */
+/* Analitik Beranda (permintaan Client, 30 Nov 2026): legenda donut alokasi
+   gaji + baris batang per kategori. */
+#alokasi-legend li{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:.95rem}
+#alokasi-legend li:last-child{border-bottom:0}
+#alokasi-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;flex:none}
+#alokasi-legend .pct{color:var(--muted);white-space:nowrap}
+.analitik-baris{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;cursor:pointer;color:var(--ink);font-size:.97rem}
+.analitik-baris:last-child{border-bottom:0}
+.analitik-top{display:flex;justify-content:space-between;gap:10px}
+.analitik-top i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.analitik-bar{display:block;height:9px;border-radius:9px;background:var(--track);border:1px solid var(--line);overflow:hidden;margin:8px 0 0}
+.analitik-bar i{display:block;height:100%;transition:width .6s ease-out}
 @keyframes tabIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes tabInKanan{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes tabInKiri{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
@@ -561,6 +573,26 @@ main section.anim-awal{animation:tabIn .35s ease-out}
         <div class="ringkas-card" data-nav="atur" role="button" tabindex="0"><span class="rk-lbl">Tagihan</span><b id="r-tagihan">Rp0</b><span class="rk-sub" id="r-tagihan-vs"></span><span class="rk-sub" id="r-tagihan-pct"></span></div>
         <div class="ringkas-card" data-nav="atur" role="button" tabindex="0"><span class="rk-lbl">Target Tabungan</span><b id="r-target">Rp0</b><span class="rk-sub" id="r-target-vs"></span><span class="rk-sub" id="r-target-pct"></span></div>
         <div class="ringkas-card" data-nav="peta" role="button" tabindex="0"><span class="rk-lbl">Uang Bebas</span><b id="r-bebas">Rp0</b><span class="rk-sub" id="r-bebas-vs"></span><span class="rk-sub" id="r-bebas-pct"></span></div>
+      </div>
+
+      <div class="card" id="analitik-alokasi-card">
+        <h3>Alokasi gaji</h3>
+        <p class="hint" id="alokasi-sub" style="margin:0 0 12px"></p>
+        <div class="donut-wrap">
+          <svg class="donut" width="190" height="190" viewBox="0 0 160 160" role="img" aria-label="Donut alokasi gaji per siklus">
+            <circle cx="80" cy="80" r="60" fill="none" stroke="var(--track)" stroke-width="24"></circle>
+            <g id="alokasi-seg"></g>
+            <text x="80" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)" id="alokasi-total">Rp0</text>
+            <text x="80" y="98" text-anchor="middle" font-size="10" fill="var(--muted)">gaji masuk</text>
+          </svg>
+          <ul class="legend" id="alokasi-legend"></ul>
+        </div>
+      </div>
+
+      <div class="card" id="analitik-batang-card">
+        <h3>Uang bebas per kategori</h3>
+        <p class="hint" id="batang-sub" style="margin:0 0 12px"></p>
+        <div id="analitik-batang"></div>
       </div>
 
       <div class="card card-biru">
@@ -1862,6 +1894,9 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
     }).join("");
   }
 
+  /* Analitik: donut alokasi gaji + batang per kategori (permintaan Client 30 Nov 2026). */
+  renderAnalitik(v,hariAgg,tanggalLihat);
+
   /* Transaksi Terbaru — 5 terakhir (tanggal terpilih bila ada).
      Mode arsip: baca-saja, tanpa tombol Ubah/Hapus. */
   var txTampil=(hariAgg?hariAgg.tx:v.tx).slice().sort(function(a,b){
@@ -2003,7 +2038,7 @@ $("kemana-list").addEventListener("click",function(e){
    di handler pemilih periode/minggu, di samping animasiMasukBeranda). */
 function animasiGantiPeriode(){
   if(kurangiGerak())return;
-  ["kemana-list","terbaru-list","progres-card","prediksi-card"].forEach(function(id,i){
+  ["kemana-list","terbaru-list","progres-card","prediksi-card","analitik-alokasi-card","analitik-batang-card"].forEach(function(id,i){
     var el=$(id);if(!el)return;
     el.style.animation="fadeUp .3s ease-out "+(i*40)+"ms both";
     setTimeout(function(){el.style.animation="";},700);
@@ -2102,6 +2137,85 @@ function renderPeta(v,hariAgg){
     ? "Tabungan — disisihkan: <b>"+rp(disisihkan)+"</b><br><span style=\"color:var(--muted)\">Tabungan tidak dihitung sebagai pengeluaran, karena sudah dipisahkan di awal lewat target tabungan.</span>"
     : "Tabungan — disisihkan: <b>Rp0</b><br><span style=\"color:var(--muted)\">Catatan berkategori Tabungan tampil di sini, bukan sebagai pengeluaran.</span>";
 }
+/* ---------- Analitik Beranda (permintaan Client, 30 Nov 2026) ----------
+   1) Donut alokasi gaji per siklus: total masuk (gaji + pemasukan lain)
+      dibagi Tagihan tetap, Target tabungan, Uang bebas.
+   2) Batang pengeluaran uang bebas per kategori — datanya sama dengan
+      Peta Uang, tapi tampil di Beranda; bila tanggal dipilih, hanya
+      tanggal itu yang dihitung (hariAgg), seperti Kemana. */
+var WARNA_ALOKASI={"Tagihan tetap":"#C0392B","Target tabungan":"#0E7490","Uang bebas":"#1FB882"};
+function renderAnalitik(v,hariAgg,tanggalLihat){
+  /* 1) Donut alokasi gaji — selalu per siklus (gaji/tagihan/target tidak berubah per hari). */
+  var tagihan=v.tagihan==null?0:v.tagihan;
+  var target=v.target==null?0:v.target;
+  var totalMasuk=v.gaji+(v.pemasukan||0);
+  var akhirSiklus=iso(addDays(parseISO(v.akhirISO),-1));
+  $("alokasi-sub").textContent="Periode "+fmtTglISO(v.mulaiISO)+" s.d. "+fmtTglISO(akhirSiklus)+".";
+  var seg=$("alokasi-seg");
+  if(totalMasuk<=0){
+    seg.innerHTML="";
+    $("alokasi-total").textContent="Rp0";
+    $("alokasi-legend").innerHTML="<li>Belum ada gaji di siklus ini.</li>";
+  }else{
+    var bagian=[["Tagihan tetap",tagihan],["Target tabungan",target],["Uang bebas",v.bebas]];
+    var totalBag=0;
+    bagian.forEach(function(b){if(b[1]>0)totalBag+=b[1];});
+    var denom=Math.max(totalMasuk,totalBag);
+    var C=2*Math.PI*60, off=0;
+    seg.innerHTML="";
+    bagian.forEach(function(b){
+      if(b[1]<=0)return;
+      var len=C*b[1]/denom;
+      var el=document.createElementNS("http://www.w3.org/2000/svg","circle");
+      el.setAttribute("cx","80");el.setAttribute("cy","80");el.setAttribute("r","60");
+      el.setAttribute("fill","none");el.setAttribute("stroke",WARNA_ALOKASI[b[0]]);el.setAttribute("stroke-width","24");
+      el.setAttribute("stroke-dasharray",len+" "+(C-len));
+      el.setAttribute("stroke-dashoffset",-off);
+      el.setAttribute("transform","rotate(-90 80 80)");
+      seg.appendChild(el);off+=len;
+    });
+    $("alokasi-total").setAttribute("data-nilai","0");
+    animasiAngka($("alokasi-total"),totalMasuk,rpSingkat);
+    $("alokasi-legend").innerHTML=bagian.map(function(b){
+      var pct=Math.round(b[1]/totalMasuk*100);
+      return '<li><span><i style="background:'+WARNA_ALOKASI[b[0]]+'"></i>'+esc(b[0])+'</span>'+
+        '<span class="pct">'+rp(b[1])+' &middot; '+pct+'%</span></li>';
+    }).join("");
+  }
+  /* 2) Batang per kategori — tanggal terpilih bila ada, kalau tidak seluruh siklus. */
+  var perKatTampil=hariAgg?hariAgg.perKat:v.perKat;
+  var keluarTampil=hariAgg?hariAgg.keluar:v.keluar;
+  $("batang-sub").textContent=hariAgg
+    ?("Pengeluaran "+fmtTglISO(tanggalLihat)+": "+rp(keluarTampil)+".")
+    :("Pengeluaran siklus ini: "+rp(keluarTampil)+".");
+  var box=$("analitik-batang");
+  if(keluarTampil<=0){
+    box.innerHTML="<p class=\"fade-masuk\" style=\"margin:0\">Belum ada pengeluaran "+(hariAgg?"di tanggal ini":"di siklus ini")+".</p>";
+    return;
+  }
+  var urut=KATEGORI.filter(function(k){return (perKatTampil[k]||0)>0;})
+    .sort(function(a,b){return (perKatTampil[b]||0)-(perKatTampil[a]||0);});
+  var maks=urut.length?(perKatTampil[urut[0]]||1):1;
+  box.innerHTML=urut.map(function(k){
+    var val=perKatTampil[k], pct=Math.round(val/keluarTampil*100);
+    var w=Math.max(2,Math.round(val/maks*100));
+    return '<button type="button" class="analitik-baris" data-kat="'+esc(k)+'">'+
+      '<span class="analitik-top"><span><i style="background:'+WARNA[k]+'"></i>'+esc(k)+'</span>'+
+      '<span><b>'+rp(val)+'</b> &middot; '+pct+'%</span></span>'+
+      '<span class="analitik-bar"><i style="width:0%;background:'+WARNA[k]+'" data-w="'+w+'"></i></span></button>';
+  }).join("");
+  var barBatang=box.querySelectorAll(".analitik-bar i");
+  if(kurangiGerak()){
+    barBatang.forEach(function(b){b.style.width=b.getAttribute("data-w")+"%";});
+  }else{
+    void box.offsetWidth;
+    barBatang.forEach(function(b){b.style.width=b.getAttribute("data-w")+"%";});
+  }
+}
+$("analitik-batang").addEventListener("click",function(e){
+  var b=e.target.closest("[data-kat]");if(!b)return;
+  setFilter(b.getAttribute("data-kat"));
+});
 $("legend").addEventListener("click",function(e){
   var b=e.target.closest("button[data-kat]");if(!b)return;
   setFilter(b.getAttribute("data-kat"));
