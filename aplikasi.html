@@ -332,6 +332,53 @@ main section.anim-awal{animation:tabIn .35s ease-out}
 #atur-uang.anim-awal,#atur-profil.anim-awal,#atur-siklus.anim-awal{animation:tabIn .35s ease-out}
 .fade-masuk{animation:fadeMasuk .4s ease-out}
 .riwayat li.baru{animation:sorotBaru 1.2s ease-out}
+/* === Responsif: tablet + laptop (permintaan Client, 30 Nov 2026) ===
+   HP (<700px): tetap portrait 440px seperti sekarang.
+   Tablet (700–1023px): kolom melebar sampai 720px.
+   Laptop (>=1024px): full landscape — nav bawah jadi sidebar kiri vertikal,
+   konten lebar penuh, Beranda + Atur jadi 2 kolom, modal jadi dialog tengah. */
+@media(min-width:700px){
+  .phone{max-width:720px}
+  .bottomnav .nav-in{max-width:720px}
+  .modal .panel{max-width:520px}
+}
+@media(min-width:1024px){
+  body{padding-bottom:40px;padding-left:232px}
+  .phone{max-width:1180px;padding:0 32px}
+  /* Nav bawah -> sidebar kiri vertikal */
+  .bottomnav{left:0;right:auto;top:0;bottom:0;width:232px;border-top:0;border-right:1px solid var(--line)}
+  .bottomnav .nav-in{max-width:none;height:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:20px 14px}
+  .nav-pill{top:0;bottom:auto;left:14px;right:14px;width:auto;height:48px;transition:top .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+  .bottomnav a{flex-direction:row;justify-content:flex-start;gap:12px;font-size:.95rem;padding:12px 14px}
+  .bottomnav a svg{flex:none}
+  .nav-plus{order:5;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;padding:12px 14px}
+  .nav-plus span{width:40px;height:40px;font-size:24px;margin-top:0;flex:none}
+  .nav-plus i{display:none}
+  .nav-plus::after{content:"Catat cepat";font-weight:800;font-size:.95rem;color:var(--ink)}
+  /* Beranda: 2 kolom (hero + ringkas tetap selebar penuh) */
+  #beranda{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:16px}
+  #beranda>.beranda-tanggal,#beranda>h2,#beranda>.periode-row,#beranda>.minggu-row,#beranda>.peringatan,#beranda>.jatah-card,#beranda>#ringkas-grid{grid-column:1/-1}
+  #beranda>.card{margin-top:0}
+  #beranda>div:last-child{grid-column:1/-1}
+  .ringkas-grid{grid-template-columns:repeat(4,1fr)}
+  /* Atur (sub-tab Uang): 2 kolom */
+  #atur-uang{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #atur-uang>.card{margin-top:0}
+  #atur-uang>.peringatan,#atur-uang>.rumus-line{grid-column:1/-1}
+  /* Peta Uang: donut + legenda berdampingan */
+  .donut-wrap{flex-wrap:nowrap}
+  .legend{width:auto;flex:1;min-width:200px}
+  /* Form + kartu login tidak melebar penuh */
+  #catat .card,#onboarding .card{max-width:720px}
+  .auth-card{max-width:480px;margin-left:auto;margin-right:auto}
+  /* Modal cepat: bottom-sheet -> dialog tengah */
+  .modal{align-items:center;justify-content:center}
+  .modal .panel{border-radius:26px;max-height:88vh;max-height:88dvh;transform:translateY(16px)}
+  .modal.on .panel{transform:translateY(0)}
+  .panel-grip{display:none}
+  /* Toast: tengah area konten (bukan tengah layar penuh) */
+  #toast{bottom:32px;left:calc(50% + 116px)}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -2815,8 +2862,16 @@ function posisiPill(){
   navLinks.forEach(function(a){if(a.classList.contains("on"))aktif=a;});
   if(!aktif){pill.style.opacity="0";return;}
   pill.style.opacity="1";
-  pill.style.left=aktif.offsetLeft+"px";
-  pill.style.width=aktif.offsetWidth+"px";
+  if(window.innerWidth>=1024){
+    /* Laptop: sidebar vertikal — pill mengikuti posisi ATAS tab aktif. */
+    pill.style.left="14px";pill.style.right="14px";pill.style.width="auto";
+    pill.style.top=aktif.offsetTop+"px";pill.style.height=aktif.offsetHeight+"px";
+  }else{
+    /* HP/tablet: nav bawah — pill mengikuti posisi KIRI tab aktif. */
+    pill.style.top="";pill.style.right="";pill.style.height="";
+    pill.style.left=aktif.offsetLeft+"px";
+    pill.style.width=aktif.offsetWidth+"px";
+  }
 }
 window.addEventListener("resize",posisiPill);
 window.addEventListener("load",function(){setTimeout(posisiPill,300);});
