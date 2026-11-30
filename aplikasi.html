@@ -319,12 +319,17 @@ label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
 #alokasi-legend li:last-child{border-bottom:0}
 #alokasi-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;flex:none}
 #alokasi-legend .pct{color:var(--muted);white-space:nowrap}
-.analitik-baris{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;cursor:pointer;color:var(--ink);font-size:.97rem}
-.analitik-baris:last-child{border-bottom:0}
-.analitik-top{display:flex;justify-content:space-between;gap:10px}
-.analitik-top i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
-.analitik-bar{display:block;height:9px;border-radius:9px;background:var(--track);border:1px solid var(--line);overflow:hidden;margin:8px 0 0}
-.analitik-bar i{display:block;height:100%;transition:width .6s ease-out}
+/* Kolom tegak (kejutan buat ARIEF, 30 Nov 2026): batang tumbuh dari bawah
+   satu-satu, gradasi + cahaya warna kategori, angka count-up di atasnya. */
+.ak-grafik{margin-top:4px}
+.ak-area{display:flex;align-items:flex-end;gap:10px;height:190px;border-bottom:2px solid var(--line);padding:0 2px}
+.ak-kolom{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0;cursor:pointer}
+.ak-nilai{font-size:.82rem;font-weight:800;color:var(--ink);white-space:nowrap;margin-bottom:6px}
+.ak-batang{display:block;width:min(56px,100%);min-height:14px;border-radius:8px 8px 0 0;transition:height .7s cubic-bezier(.2,.8,.2,1)}
+.ak-labels{display:flex;gap:10px;padding:10px 2px 0}
+.ak-label{flex:1 1 0;min-width:0;text-align:center;font-size:.8rem;font-weight:700;color:var(--ink);line-height:1.25;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.ak-label small{display:block;font-weight:600;color:var(--muted);font-size:.75rem}
+.ak-kolom:active .ak-batang{opacity:.85}
 @keyframes tabIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes tabInKanan{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @keyframes tabInKiri{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
@@ -583,7 +588,7 @@ main section.anim-awal{animation:tabIn .35s ease-out}
             <circle cx="80" cy="80" r="60" fill="none" stroke="var(--track)" stroke-width="24"></circle>
             <g id="alokasi-seg"></g>
             <text x="80" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)" id="alokasi-total">Rp0</text>
-            <text x="80" y="98" text-anchor="middle" font-size="10" fill="var(--muted)">gaji masuk</text>
+            <text x="80" y="98" text-anchor="middle" font-size="10" fill="var(--muted)">total masuk</text>
           </svg>
           <ul class="legend" id="alokasi-legend"></ul>
         </div>
@@ -2195,21 +2200,27 @@ function renderAnalitik(v,hariAgg,tanggalLihat){
   }
   var urut=KATEGORI.filter(function(k){return (perKatTampil[k]||0)>0;})
     .sort(function(a,b){return (perKatTampil[b]||0)-(perKatTampil[a]||0);});
-  var maks=urut.length?(perKatTampil[urut[0]]||1):1;
-  box.innerHTML=urut.map(function(k){
-    var val=perKatTampil[k], pct=Math.round(val/keluarTampil*100);
-    var w=Math.max(2,Math.round(val/maks*100));
-    return '<button type="button" class="analitik-baris" data-kat="'+esc(k)+'">'+
-      '<span class="analitik-top"><span><i style="background:'+WARNA[k]+'"></i>'+esc(k)+'</span>'+
-      '<span><b>'+rp(val)+'</b> &middot; '+pct+'%</span></span>'+
-      '<span class="analitik-bar"><i style="width:0%;background:'+WARNA[k]+'" data-w="'+w+'"></i></span></button>';
-  }).join("");
-  var barBatang=box.querySelectorAll(".analitik-bar i");
+  /* Tinggi kolom = persen dari total pengeluaran, BUKAN relatif ke kolom
+     terbesar — supaya tinggi yang dilihat mata sama persis dengan persen
+     di labelnya (perbaikan logika 30 Nov 2026). */
+  var html='<div class="ak-grafik"><div class="ak-area">'+urut.map(function(k,i){
+    var val=perKatTampil[k];
+    var h=Math.round(val/keluarTampil*100);
+    return '<button type="button" class="ak-kolom" data-kat="'+esc(k)+'" aria-label="'+esc(k)+' '+rp(val)+'">'+
+      '<span class="ak-nilai"><span class="cu" data-nilai="0" data-v="'+val+'" data-f="singkat">Rp0</span></span>'+
+      '<span class="ak-batang" style="height:0%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),'+WARNA[k]+';box-shadow:0 6px 16px '+WARNA[k]+'44'+(kurangiGerak()?'':';transition-delay:'+(i*70)+'ms')+'" data-h="'+h+'"></span></button>';
+  }).join("")+'</div><div class="ak-labels">'+urut.map(function(k){
+    var pct=Math.round((perKatTampil[k]||0)/keluarTampil*100);
+    return '<button type="button" class="ak-label" data-kat="'+esc(k)+'">'+esc(k)+'<small>'+pct+'%</small></button>';
+  }).join("")+'</div></div>';
+  box.innerHTML=html;
+  animasiSemuaCu(box);
+  var kolomBatang=box.querySelectorAll(".ak-batang");
   if(kurangiGerak()){
-    barBatang.forEach(function(b){b.style.width=b.getAttribute("data-w")+"%";});
+    kolomBatang.forEach(function(b){b.style.height=b.getAttribute("data-h")+"%";});
   }else{
     void box.offsetWidth;
-    barBatang.forEach(function(b){b.style.width=b.getAttribute("data-w")+"%";});
+    kolomBatang.forEach(function(b){b.style.height=b.getAttribute("data-h")+"%";});
   }
 }
 $("analitik-batang").addEventListener("click",function(e){
