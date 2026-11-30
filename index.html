@@ -103,6 +103,22 @@ details p{margin:10px 0 0;color:var(--muted)}
 .cta-akhir{text-align:left}
 .cta-akhir h2{margin-bottom:.4em}
 footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+/* === Responsif: laptop full landscape (permintaan Client, 30 Nov 2026) ===
+   HP (<1024px): tetap seperti sekarang (portrait, kolom tunggal).
+   Laptop (>=1024px): wadah melebar penuh, hero lebih lega, waitlist jadi
+   2 kolom (teks kiri, form kanan). */
+@media(min-width:1024px){
+  .wrap{max-width:1280px;padding:0 40px}
+  h1{font-size:clamp(2.6rem,5vw,4.2rem)}
+  section{padding:64px 0}
+  .hero{padding:48px 0 72px;gap:56px}
+  .mockup{padding:28px}
+  /* Waitlist: teks kiri, form kanan */
+  #daftar{display:grid;grid-template-columns:1fr 1.05fr;column-gap:56px;align-items:start}
+  #daftar>.kicker,#daftar>h2,#daftar>p{grid-column:1}
+  #daftar>.form{grid-column:2;grid-row:1/span 4;max-width:640px;width:100%;justify-self:end}
+  .persona{max-width:760px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
