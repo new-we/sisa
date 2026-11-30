@@ -807,7 +807,7 @@ main section.anim-awal{animation:tabIn .35s ease-out}
         <ul class="arsip" id="arsip-list"></ul>
       </div>
       </div>
-      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-11-30-fleksibel</p>
+      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-11-30-periode-nol</p>
     </section>
 
     <footer>
@@ -869,7 +869,11 @@ main section.anim-awal{animation:tabIn .35s ease-out}
     <input id="pk-selesai" type="date">
     <label class="f" for="pk-gaji">Gaji periode ini (Rp)</label>
     <input id="pk-gaji" type="text" inputmode="numeric" autocomplete="off">
-    <p class="hint" style="margin:0 0 14px">Gaji ini dipakai untuk menghitung jatah &amp; alokasi periode ini saja. Gaji siklus berjalan tidak ikut berubah.</p>
+    <label class="f" for="pk-tagihan">Tagihan tetap periode ini (Rp)</label>
+    <input id="pk-tagihan" type="text" inputmode="numeric" autocomplete="off">
+    <label class="f" for="pk-target">Target tabungan periode ini (Rp)</label>
+    <input id="pk-target" type="text" inputmode="numeric" autocomplete="off">
+    <p class="hint" style="margin:0 0 14px">Semua mulai dari Rp0, isi gaji, tagihan tetap, dan target tabungan sesuai bulan itu. Angka-angka ini hanya untuk periode ini saja, tidak mengubah pengaturan siklus berjalan.</p>
     <p class="msg" id="pk-pesan" role="status" aria-live="polite"></p>
     <button class="go" id="pk-simpan" type="button">Simpan periode</button>
     <button class="btn-ghost btn-block" id="pk-batal" type="button" style="margin-top:10px">Batal</button>
@@ -2811,7 +2815,9 @@ document.addEventListener("keydown",function(e){
    dropdown + tab Arsip. */
 function bukaModalPeriode(){
   $("pk-mulai").value="";$("pk-selesai").value="";$("pk-pesan").textContent="";
-  $("pk-gaji").value=fmtNum(state.gaji);
+  /* Periode baru mulai dari nol (30 Nov 2026): gaji, tagihan, dan target
+     diisi sendiri, tidak diwarisi dari pengaturan saat ini. */
+  $("pk-gaji").value="";$("pk-tagihan").value="";$("pk-target").value="";
   renderDaftarPeriodeKustom();
   $("modal-periode").classList.add("on");
 }
@@ -2821,7 +2827,7 @@ function renderDaftarPeriodeKustom(){
   var box=$("pk-daftar");
   if(!list.length){box.innerHTML="";return;}
   box.innerHTML='<h3 style="font-size:1rem;margin:0 0 8px">Periode kustom tersimpan</h3>'+list.map(function(k){
-    return '<div class="pk-row"><span>'+fmtTglISO(k.mulai)+' s.d. '+fmtTglISO(k.selesai)+(typeof k.gaji==="number"?' &middot; Gaji '+rp(k.gaji):' &middot; gaji ikut pengaturan saat ini')+'</span><button type="button" data-hapus-periode="'+k.id+'">Hapus</button></div>';
+    return '<div class="pk-row"><span>'+fmtTglISO(k.mulai)+' s.d. '+fmtTglISO(k.selesai)+(typeof k.gaji==="number"?' &middot; Gaji '+rp(k.gaji):' &middot; gaji ikut pengaturan saat ini')+(typeof k.tagihan==="number"?' &middot; Tagihan '+rp(k.tagihan):'')+(typeof k.target==="number"?' &middot; Target '+rp(k.target):'')+'</span><button type="button" data-hapus-periode="'+k.id+'">Hapus</button></div>';
   }).join("");
 }
 $("pk-simpan").addEventListener("click",function(){
@@ -2831,11 +2837,12 @@ $("pk-simpan").addEventListener("click",function(){
   if(selesai<mulai){pesan.textContent="Tanggal selesai tidak boleh sebelum tanggal mulai.";return;}
   var gajiPk=num($("pk-gaji").value);
   if(!gajiPk||gajiPk<=0){pesan.textContent="Isi gaji periode ini dengan angka lebih dari Rp0.";$("pk-gaji").focus();return;}
+  var tagihanPk=num($("pk-tagihan").value), targetPk=num($("pk-target").value);
   var ada=(state.periodeKustom||[]).find(function(k){return k.mulai===mulai&&k.selesai===selesai;});
-  if(ada){ada.gaji=gajiPk;save();tampilToast("Gaji periode diperbarui: "+rp(gajiPk)+".",{sukses:true});periodeLihat="k:"+ada.id;tanggalLihat=null;tutupModalPeriode();render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();return;}
+  if(ada){ada.gaji=gajiPk;ada.tagihan=tagihanPk;ada.target=targetPk;save();tampilToast("Periode diperbarui: gaji "+rp(gajiPk)+", tagihan "+rp(tagihanPk)+", target "+rp(targetPk)+".",{sukses:true});periodeLihat="k:"+ada.id;tanggalLihat=null;tutupModalPeriode();render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();return;}
   var id="k"+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36); /* acak: Date.now saja bisa kembar bila dua periode disimpan dalam milidetik yang sama */
   if(!Array.isArray(state.periodeKustom))state.periodeKustom=[];
-  state.periodeKustom.push({id:id,mulai:mulai,selesai:selesai,gaji:gajiPk,tagihan:totalTagihan(state),target:targetAmount(state)});
+  state.periodeKustom.push({id:id,mulai:mulai,selesai:selesai,gaji:gajiPk,tagihan:tagihanPk,target:targetPk});
   save();
   periodeLihat="k:"+id;tanggalLihat=null;
   tutupModalPeriode();
@@ -2902,6 +2909,8 @@ $("gb-simpan").addEventListener("click",function(){
   render();
 });
 $("pk-gaji").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
+$("pk-tagihan").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
+$("pk-target").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
 $("modal-periode-tutup").addEventListener("click",tutupModalPeriode);
 $("pk-batal").addEventListener("click",tutupModalPeriode);
 $("modal-periode").addEventListener("click",function(e){
@@ -3166,7 +3175,7 @@ function renderArsip(c){
     var tarK=(typeof k.target==="number"?k.target:targetAmount(state));
     var bebasK=gajiK+agK.pemasukan-tagK-tarK;
     return "<li><b>Periode kustom: "+fmtTglISO(k.mulai)+" – "+fmtTglISO(k.selesai)+"</b>"+
-      "<span>Gaji "+rp(gajiK)+" · Pengeluaran "+rp(agK.keluar)+" · Uang bebas "+rp(bebasK)+"</span></li>";
+      "<span>Gaji "+rp(gajiK)+" · Tagihan "+rp(tagK)+" · Target "+rp(tarK)+" · Pengeluaran "+rp(agK.keluar)+" · Uang bebas "+rp(bebasK)+"</span></li>";
   }).join("");
   $("arsip-list").innerHTML=html;
 }
