@@ -4,401 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sisa: Berapa yang boleh kamu pakai hari ini?</title>
-<meta name="description" content="Sisa menghitung jatah harian dari gaji dan tanggal gajian, supaya uangmu cukup sampai gajian berikutnya. Tanpa akses rekening.">
+<meta name="description" content="Sisa mengubah gaji dan tanggal gajian jadi satu angka harian, supaya uangmu cukup sampai gajian berikutnya. Foto struk, jumlah terisi otomatis lewat pemindai OCR. Tanpa akses rekening.">
 <style>
-/* Hallmark · v2.0.0 · theme: Ink 1/3 (translated: navy ink #14213D, gold signal #F2A900, by brand) · deal: waitlist-sisa-aplikasi-perencana-d032·dd9cab06·2026-12-01·r0 · genre editorial · job: join · nav: wordmark + one action · footer: one line · hero: Settled · posture: Restrained, one gold accent marks only what is in */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, split hero bisa terasa template; gauge toples vertikal mendominasi kolom kanan */
-/* Hallmark · dismissed 58 · form labels + FAQ + persona are the job's working copy; every screen stays under 80 words */
-/* Hallmark · waive 23 · 14px tall in one card, under 1% of the viewport at any scaleX · the gold tip is the day's jatah in the Toples bar */
-@font-face{font-family:"Epilogue";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/epilogue.woff2") format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/ibm-plex-mono.woff2") format("woff2")}
+/* Landing waitlist Sisa — desain Client (1 Des 2026): hijau teal #0F766E,
+   latar hangat #F6F4EE, kartu putih. Menggantikan versi Ink (navy/emas).
+   Warna diambil dari screenshot desain Client (tombol + angka Rp85.000). */
 :root{
-  --color-paper:#fdfdfc;--color-paper-2:#f4f6f9;--color-paper-3:#e8ecf2;
-  --color-ink:#14213d;--color-ink-2:#1e2e4a;--color-muted:#4b5a75;
-  --color-rule:#d3dbe8;--color-rule-2:#e4e9f1;
-  --color-accent:#f2a900;--color-accent-ink:#14213d;
-  --color-accent-soft:#fcefc7;--color-accent-soft-ink:#6b4e00;
-  --color-focus:#f2a900;--color-ok:#1e7f5c;--color-bad:#b3261e;
-  --font-display:"Epilogue",ui-sans-serif,system-ui,sans-serif;
-  --font-body:var(--font-display);
-  --font-outlier:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --radius-card:12px;--radius-control:10px;--radius-pill:999px;
-  --rule-hair:1px;
-  --shadow-card:0 20px 40px rgb(20 33 61 / .16);
-  --tracking-display:-.04em;--display-weight:700;
-  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;
-  --space-xl:32px;--space-2xl:48px;--space-3xl:64px;--space-4xl:96px;--space-5xl:120px;
-  --ease-out:cubic-bezier(.16,1,.3,1);
-  --dur-micro:150ms;--dur-short:400ms;--dur-marquee:36s;
-  --text-display:clamp(2.4rem,5vw,3.4rem);
-  --text-section:clamp(2.5rem,4vw,2.6rem);
-  --text-title:1.25rem;
-  --text-body:1.0625rem;
-  --text-small:.9375rem;
-  --text-xs:.8125rem;
-  color-scheme:light;
+  --bg:#f6f4ee;--card:#ffffff;--ink:#17231c;--mute:#667a6e;
+  --line:#e2e8e3;--brand:#0f766e;--brand-dark:#0b5e57;
+  --bad:#c93c3c;--r:16px;
   box-sizing:border-box;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth}
-body{overflow-x:clip;margin:0;background:var(--color-paper);color:var(--color-ink-2);font:400 var(--text-body)/1.55 var(--font-body);font-variant-numeric:tabular-nums}
-h1,h2,h3{color:var(--color-ink);font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--tracking-display);line-height:1.02;margin:0;overflow-wrap:break-word}
-h1{font-size:var(--text-display);text-wrap:balance}
-h2{font-size:var(--text-section);line-height:1.05;text-wrap:balance}
-h3{font-size:var(--text-title);line-height:1.2}
-p{margin:0 0 1em;max-width:65ch}
-p:last-child{margin-bottom:0}
-a{color:var(--color-ink);font-weight:600}
-a:hover{text-decoration-color:var(--color-accent)}
-::selection{background:var(--color-accent-soft);color:var(--color-accent-soft-ink)}
-:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
-body{caret-color:var(--color-ink)}
-html{scrollbar-color:var(--color-muted) var(--color-paper-2)}
-.wrap{max-width:1360px;margin:0 auto;padding:0 var(--space-lg)}
-@media(min-width:1440px){.wrap{padding:0 var(--space-xl)}}
-/* Header: wordmark + satu aksi */
-header{position:sticky;top:0;z-index:20;background:var(--color-paper);border-bottom:var(--rule-hair) solid var(--color-rule)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);padding-top:var(--space-sm);padding-bottom:var(--space-sm)}
-.logo{font:700 1.4rem var(--font-display);letter-spacing:var(--tracking-display);color:var(--color-ink);text-decoration:none;white-space:nowrap}
-.logo span{color:var(--color-accent)}
-/* Tombol: pasangan tinta + bergaris (Ink) */
-.btn{display:inline-block;background:var(--color-ink);color:var(--color-paper);font:600 1rem var(--font-display);border:var(--rule-hair) solid var(--color-ink);border-radius:var(--radius-control);padding:var(--space-sm) var(--space-lg);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out)}
-.btn:hover{background:var(--color-ink-2)}
-.btn--line{background:var(--color-paper-2);color:var(--color-ink);border-color:var(--color-rule)}
-.btn--line:hover{background:var(--color-paper-3)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;overflow-wrap:break-word}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media(min-width:900px){.wrap{padding:0 32px}}
+/* Header */
+header{position:sticky;top:0;z-index:20;background:var(--bg)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;
+  padding-top:16px;padding-bottom:16px}
+.logo{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--brand);
+  text-decoration:none}
+.btn{display:inline-block;background:var(--brand);color:#fff;font:600 1rem inherit;
+  border:0;border-radius:12px;padding:12px 22px;cursor:pointer;text-decoration:none;
+  white-space:nowrap}
+.btn:hover{background:var(--brand-dark)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn:active{transform:translateY(1px)}
-/* Hero: Settled, mengisi satu layar */
-.hero{display:flex;align-items:center;padding:var(--space-xl) 0 var(--space-2xl)}
-.hero-grid{display:grid;gap:var(--space-2xl);align-items:center;min-width:0}
-@media(min-width:1024px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--space-3xl)}}
-.hero-copy h1{margin-bottom:var(--space-md)}
-.hero-copy .lede{font-size:1.15rem;color:var(--color-muted);max-width:52ch;margin-bottom:var(--space-lg)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-sm)}
-.hero-note{margin-top:var(--space-md);font-size:var(--text-small);color:var(--color-muted);max-width:52ch}
-/* Kalkulator: toples bulan ini */
-.kalk{background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-card);padding:var(--space-lg);min-width:0}
-.kalk-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-sm);margin-bottom:var(--space-xs)}
-.kalk-head .cap{font-size:var(--text-small);color:var(--color-muted)}
-.tag{display:inline-flex;align-items:center;padding:var(--space-2xs) var(--space-sm);border-radius:var(--radius-pill);font-size:var(--text-xs);font-weight:600;background:var(--color-accent-soft);color:var(--color-accent-soft-ink);white-space:nowrap}
-.kalk-angka{font:700 clamp(2.6rem,7vw,3.4rem)/1 var(--font-display);letter-spacing:var(--tracking-display);color:var(--color-ink)}
-.kalk-angka small{font-size:max(.42em,14px);font-weight:700;color:var(--color-muted);letter-spacing:0}
-.kalk-sub{margin-top:var(--space-xs);font-size:var(--text-small);color:var(--color-muted)}
-.kalk-sub b{color:var(--color-ink)}
-.kalk-angka-row{display:flex;align-items:flex-end;gap:var(--space-lg)}
-.kalk-angka-col{flex:1;min-width:0}
-.toples{flex:none;display:flex;flex-direction:column;align-items:center;gap:var(--space-xs)}
-.toples svg{display:block}
-.toples-cap{font-size:.82rem;color:var(--color-muted);text-align:center}
-.toples-kaca{fill:var(--color-paper)}
-.toples-isi{fill:var(--color-ink);transform-box:fill-box;transform-origin:top left;transition:transform var(--dur-short) var(--ease-out)}
-.toples-jatah{fill:var(--color-accent);transform-box:fill-box;transform-origin:top left;transition:transform var(--dur-short) var(--ease-out)}
-.toples-bingkai{fill:none;stroke:var(--color-ink);stroke-width:2}
-.toples-leher{fill:var(--color-paper);stroke:var(--color-ink);stroke-width:2}
-.gauge-legend{display:flex;justify-content:space-between;font-size:var(--text-xs);color:var(--color-muted);margin-top:var(--space-xs)}
-.gauge-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:var(--space-2xs);vertical-align:1px}
-.sw-ink{background:var(--color-ink)}
-.sw-gold{background:var(--color-accent)}
-.kalk-rumus{margin-top:var(--space-md);border-top:var(--rule-hair) solid var(--color-rule);padding-top:var(--space-sm);font-family:var(--font-outlier);font-size:.88rem;color:var(--color-ink);overflow-wrap:break-word}
-.kalk-rumus span{display:block;color:var(--color-muted);font-family:var(--font-body);font-size:var(--text-small);margin-top:var(--space-2xs)}
-.kalk-inputs{display:grid;gap:var(--space-sm);margin-top:var(--space-md);padding-top:var(--space-md);border-top:var(--rule-hair) solid var(--color-rule)}
-@media(min-width:560px){.kalk-inputs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.field label{display:block;font-weight:600;font-size:var(--text-small);margin-bottom:var(--space-xs)}
-.field input{width:100%;height:48px;font:inherit;color:var(--color-ink);background:var(--color-paper);border:1.5px solid var(--color-rule);border-radius:var(--radius-control);padding:var(--space-sm) var(--space-sm)}
-.field input:focus{border-color:var(--color-accent);outline:3px solid var(--color-focus);outline-offset:0}
-.field input:disabled{opacity:.55;cursor:not-allowed}
-.kalk-pesan{margin-top:var(--space-sm);font-weight:600;color:var(--color-bad);font-size:var(--text-small)}
-.kalk-pesan:empty{display:none}
-/* Pita motion: pita tinta, marquee looping */
-.pita{background:var(--color-ink);color:var(--color-paper);overflow:hidden;padding:var(--space-xs) 0}
-.pita-row{display:flex;align-items:center;gap:var(--space-md)}
-.pita-marquee{flex:1;overflow:hidden;padding:var(--space-md) 0;white-space:nowrap}
-.pita-marquee .jalur{display:inline-block;animation:marquee var(--dur-marquee) linear infinite;will-change:transform}
-.pita-marquee .jalur span{font:600 1rem var(--font-display);color:var(--color-paper)}
-.pita-marquee .jalur i{font-style:normal;color:var(--color-accent);padding:0 var(--space-md)}
-.pita-marquee:hover .jalur,.pita-marquee:focus-within .jalur{animation-play-state:paused}
-.pita-marquee.jeda .jalur{animation-play-state:paused}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.pita-btn{flex:none;background:transparent;color:var(--color-paper);border:var(--rule-hair) solid var(--color-paper);border-radius:var(--radius-pill);font:600 var(--text-small) var(--font-display);padding:var(--space-xs) var(--space-md);cursor:pointer;white-space:nowrap}
-.pita-btn:hover{background:var(--color-ink-2)}
-/* Bagian: pemisah bergaris, jarak bervariasi */
-section{padding:var(--space-5xl) 0}
-section + section{border-top:var(--rule-hair) solid var(--color-rule)}
-section h2{margin-bottom:var(--space-lg)}
-section .intro{color:var(--color-muted);max-width:62ch;margin-bottom:var(--space-xl)}
-/* Tab bukti */
-.tabs{display:flex;gap:var(--space-xs);flex-wrap:wrap;margin-bottom:var(--space-lg)}
-.tab{background:var(--color-paper-2);color:var(--color-ink);border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-pill);font:600 1rem var(--font-display);padding:var(--space-sm) var(--space-md);cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out)}
-.tab:hover{background:var(--color-paper-3)}
-.tab[aria-selected="true"]{background:var(--color-ink);color:var(--color-paper);border-color:var(--color-ink)}
-.panel{border-top:var(--rule-hair) solid var(--color-ink)}
-.panel > *{border-bottom:var(--rule-hair) solid var(--color-rule);padding:var(--space-md) 0}
-.panel > *:last-child{border-bottom:0}
-.panel h3{margin-bottom:var(--space-2xs)}
-.panel p{margin:0;color:var(--color-muted)}
-.panel .angka-langkah{font:700 clamp(2.6rem,6vw,3.4rem)/1 var(--font-display);letter-spacing:var(--tracking-display);color:var(--color-ink);display:block;margin-bottom:var(--space-xs)}
-.panel .kutip{font-size:1.05rem;color:var(--color-ink-2);margin:0}
-.panel .kutip-tag{display:block;font-size:var(--text-small);color:var(--color-muted);margin-bottom:var(--space-xs)}
-.panel .kutip-tag b{color:var(--color-ink)}
-/* Kepercayaan: daftar bergaris */
-.trust{border-top:var(--rule-hair) solid var(--color-ink)}
-.trust > div{display:flex;gap:var(--space-sm);align-items:flex-start;border-bottom:var(--rule-hair) solid var(--color-rule);padding:var(--space-md) 0}
-.trust > div:last-child{border-bottom:0}
-.trust svg{flex:none;margin-top:var(--space-2xs)}
-.trust h3{margin-bottom:2px}
-.trust p{margin:0;color:var(--color-muted);font-size:var(--text-small)}
+/* Hero */
+.hero{padding:36px 0 28px}
+.hero-grid{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px}}
+.hero h1{font-size:clamp(2.3rem,5.2vw,3.4rem);font-weight:800;letter-spacing:-.03em;
+  line-height:1.08;margin-bottom:16px}
+.lede{font-size:1.1rem;color:var(--mute);max-width:52ch}
+/* Kartu contoh jatah */
+.contoh{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:24px;box-shadow:0 10px 30px rgb(23 35 28 / .07)}
+.contoh .cap{font-size:.95rem;color:var(--mute)}
+.contoh .angka{font-size:clamp(2.4rem,6vw,3rem);font-weight:800;letter-spacing:-.03em;
+  color:var(--brand);line-height:1.1;margin:4px 0 12px}
+.contoh .angka small{font-size:.45em;font-weight:700;color:var(--mute);letter-spacing:0}
+.contoh hr{border:0;border-top:1px solid var(--line);margin:0 0 12px}
+.contoh .rumus{font-size:.98rem}
+.contoh .rumus b{display:block;margin-bottom:2px}
+/* Tiga kartu */
+.tiga{display:grid;gap:16px;padding:8px 0 28px}
+@media(min-width:900px){.tiga{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kartu{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.kartu h3{font-size:1.08rem;font-weight:700;margin-bottom:8px}
+.kartu p{font-size:.97rem;color:var(--mute)}
 /* Form waitlist */
-#daftar .form-wrap{display:grid;gap:var(--space-2xl);align-items:start}
-@media(min-width:1024px){#daftar .form-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--space-3xl)}}
-.form{background:var(--color-paper-2);border:var(--rule-hair) solid var(--color-rule);border-radius:var(--radius-card);padding:var(--space-lg)}
-.form .grid2{display:grid;gap:0 var(--space-md)}
-@media(min-width:560px){.form .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.form label{display:block;font-weight:600;margin-bottom:var(--space-xs)}
-.form .hint{font-size:var(--text-small);color:var(--color-muted);font-weight:400}
-.form .field-note{font-size:var(--text-small);color:var(--color-muted);font-weight:400;margin:0 0 var(--space-md)}
-input,select,textarea{width:100%;font:inherit;color:var(--color-ink);background:var(--color-paper);border:1.5px solid var(--color-rule);border-radius:var(--radius-control);padding:var(--space-sm) var(--space-sm);margin-bottom:var(--space-md)}
-input:focus,select:focus,textarea:focus{border-color:var(--color-accent);outline:3px solid var(--color-focus);outline-offset:0}
-input,select{height:48px}
-textarea{min-height:84px;resize:vertical}
-input[type="checkbox"]{width:auto;height:auto;margin:0 var(--space-xs) 0 0;accent-color:var(--color-accent)}
-.check{display:flex;align-items:flex-start;font-weight:600;margin-bottom:var(--space-md)}
-.check span{font-size:var(--text-small)}
-.form details{border-top:var(--rule-hair) solid var(--color-rule);padding-top:var(--space-sm);margin-bottom:var(--space-md)}
-.form summary{cursor:pointer;font-weight:600;margin-bottom:var(--space-md);display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);list-style:none}
-.form summary::-webkit-details-marker{display:none}
-.form summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--color-ink);border-bottom:2px solid var(--color-ink);transform:rotate(45deg);transition:transform var(--dur-micro) var(--ease-out);margin-bottom:var(--space-2xs)}
-.form details[open ] summary::after{transform:rotate(-135deg)}
-.form details[open ] summary{margin-bottom:var(--space-sm)}
-.msg{margin:var(--space-md) 0 0;font-weight:600}
-.msg.err{color:var(--color-bad)}
-.msg.ok{color:var(--color-ok)}
-/* FAQ */
-details.faq{border-bottom:var(--rule-hair) solid var(--color-rule);padding:var(--space-md) 0}
-details.faq summary{cursor:pointer;font-weight:600;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);list-style:none}
-details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--color-ink);border-bottom:2px solid var(--color-ink);transform:rotate(45deg);transition:transform var(--dur-micro) var(--ease-out);margin-bottom:var(--space-2xs)}
-details.faq[open ] summary::after{transform:rotate(-135deg)}
-details.faq p{margin:var(--space-sm) 0 0;color:var(--color-muted)}
-/* Footer: satu baris */
-footer{padding:var(--space-xl) 0 var(--space-2xl);color:var(--color-muted);font-size:var(--text-small);border-top:var(--rule-hair) solid var(--color-rule)}
-/* Reveal: satu gramatika gerak, terlihat dulu tanpa JS */
-.js .reveal{opacity:0;transform:translateY(12px)}
-.js .reveal.in{opacity:1;transform:none;transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out)}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .pita-marquee .jalur{animation:none}
-  .js .reveal{opacity:1;transform:none}
-  .toples-isi,.toples-jatah{transition:none}
-  .btn,.tab{transition:none}
-}
+.gabung{padding:12px 0 72px}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:28px;max-width:760px;margin:0 auto;box-shadow:0 10px 30px rgb(23 35 28 / .07)}
+.form-card h2{font-size:1.6rem;font-weight:800;margin-bottom:20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.field input,.field select{width:100%;height:52px;font:inherit;color:var(--ink);
+  background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:10px 14px}
+.field input:focus,.field select:focus{border-color:var(--brand);outline:3px solid rgb(15 118 110 / .25);outline-offset:0}
+.field input.err{border-color:var(--bad)}
+.field-err{display:none;color:var(--bad);font-size:.9rem;margin-top:6px}
+.field-err.on{display:block}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:.97rem;
+  margin:4px 0 18px;cursor:pointer}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brand)}
+#kirim{width:100%;padding:15px;font-size:1.05rem;border-radius:14px}
+.msg{margin-top:14px;font-weight:600}
+.msg.err{color:var(--bad)}
+.msg:empty{display:none}
+footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#">Sisa<span>.</span></a>
-    <a class="btn" href="#daftar">Gabung waitlist</a>
+    <a class="logo" href="#">Sisa</a>
+    <a class="btn" href="#gabung">Gabung waitlist</a>
   </div>
 </header>
-
 <main>
-<!-- Hero: judul + kalkulator hidup -->
-<div class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>Berapa boleh kamu pakai hari ini?</h1>
-      <p class="lede">Sisa menghitung jatah harian dari gaji dan tanggal gajianmu, supaya uangmu cukup sampai gajian berikutnya. Satu angka yang jelas, dihitung ulang setiap kali kamu mencatat.</p>
-      <div class="hero-actions">
-        <button class="btn" type="button" id="coba-hitung">Coba hitung jatahmu</button>
-        <a class="btn btn--line" href="#daftar">Gabung waitlist</a>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Berapa yang boleh kamu pakai hari ini?</h1>
+        <p class="lede">Sisa mengubah gaji dan tanggal gajian jadi satu angka harian. Foto struk, jumlah terisi otomatis lewat pemindai OCR.</p>
       </div>
-      <p class="hero-note">Coba dulu di kalkulator: masukkan gajimu, lihat jatah harimu. Tanpa daftar, tanpa akses rekening.</p>
+      <div class="contoh">
+        <p class="cap">Contoh jatah harian</p>
+        <p class="angka">Rp85.000<small> /hari</small></p>
+        <hr>
+        <p class="rumus"><b>Cara hitungnya:</b> (gaji &minus; tagihan &minus; tabungan) &divide; hari menuju gajian</p>
+      </div>
     </div>
-    <div class="kalk" id="kalkulator" aria-label="Kalkulator jatah harian">
-      <div class="kalk-head">
-        <span class="cap">Jatah hari ini</span>
-        <span class="tag" id="kalk-tag">Cukup sampai gajian</span>
-      </div>
-      <div class="kalk-angka-row">
-        <div class="kalk-angka-col">
-          <div class="kalk-angka"><span id="kalk-jatah">Rp125.000</span><small> / hari</small></div>
-          <p class="kalk-sub">Sisa <b id="kalk-sisa">Rp3.000.000</b> · <b id="kalk-hari">24 hari</b> lagi sampai gajian</p>
-        </div>
-        <div class="toples" role="img" aria-label="Toples bulan ini: uang bebas 60 persen dari gaji" id="toples">
-          <svg viewBox="0 0 64 132" width="56" height="116" aria-hidden="true">
-            <defs><clipPath id="toples-clip"><rect x="12" y="18" width="40" height="104" rx="8"/></clipPath></defs>
-            <rect x="12" y="18" width="40" height="104" rx="8" class="toples-kaca"/>
-            <g clip-path="url(#toples-clip)">
-              <rect x="12" y="18" width="40" height="104" class="toples-isi" id="toples-isi"/>
-              <rect x="12" y="18" width="40" height="104" class="toples-jatah" id="toples-jatah"/>
-            </g>
-            <rect x="12" y="18" width="40" height="104" rx="8" class="toples-bingkai"/>
-            <rect x="22" y="6" width="20" height="12" rx="2" class="toples-leher"/>
-          </svg>
-          <span class="toples-cap">Toples bulan ini</span>
-        </div>
-      </div>
-      <div class="gauge-legend"><span><i class="sw-ink"></i>Uang bebas <b id="gauge-bebas">Rp3.000.000</b></span><span><i class="sw-gold"></i>Jatah hari ini <b id="gauge-jatah">Rp125.000</b></span></div>
-      <div class="kalk-rumus" id="kalk-rumus">Rp5.000.000 − Rp1.500.000 − Rp500.000 = Rp3.000.000 ÷ 24 hari<span>Gaji − tagihan tetap − target tabungan, dibagi sisa hari sampai gajian.</span></div>
-      <div class="kalk-inputs">
-        <div class="field">
-          <label for="in-gaji">Gaji bulanan (Rp)</label>
-          <input id="in-gaji" type="number" inputmode="numeric" min="0" step="50000" value="5000000">
-        </div>
-        <div class="field">
-          <label for="in-tagihan">Tagihan tetap (Rp)</label>
-          <input id="in-tagihan" type="number" inputmode="numeric" min="0" step="50000" value="1500000">
-        </div>
-        <div class="field">
-          <label for="in-tabungan">Target tabungan (Rp)</label>
-          <input id="in-tabungan" type="number" inputmode="numeric" min="0" step="50000" value="500000">
-        </div>
-        <div class="field">
-          <label for="in-gajian">Gajian tanggal berapa?</label>
-          <input id="in-gajian" type="number" inputmode="numeric" min="1" max="31" value="25">
-        </div>
-      </div>
-      <p class="kalk-pesan" id="kalk-pesan" role="status" aria-live="polite"></p>
-    </div>
-  </div>
-</div>
+  </section>
 
-<!-- Pita motion: iklan bergerak, looping -->
-<div class="pita" aria-label="Iklan berjalan Sisa">
-  <div class="wrap pita-row">
-    <div class="pita-marquee" id="pita-marquee">
-      <div class="jalur" id="pita-jalur">
-        <span class="pita-jatah">Jatah hari ini Rp125.000</span><i>•</i><span>Cukup sampai gajian</span><i>•</i><span>Tanpa akses rekening</span><i>•</i><span>Satu angka yang jelas</span><i>•</i><span>Catat kilat, jatah menyesuaikan</span><i>•</i>
-      </div>
+  <section class="tiga wrap" aria-label="Cara kerja Sisa">
+    <div class="kartu">
+      <h3>1. Jatah harian</h3>
+      <p>Dua isian wajib: gaji dan tanggal gajian. Perkiraan boleh, tanpa data rekening.</p>
     </div>
-    <button class="pita-btn" type="button" id="pita-jeda" aria-pressed="false">Jeda</button>
-  </div>
-</div>
+    <div class="kartu">
+      <h3>2. Catat dalam 10 detik</h3>
+      <p>Maksimal 4 ketukan, atau foto struk dan biarkan OCR membaca jumlahnya.</p>
+    </div>
+    <div class="kartu">
+      <h3>3. Insight yang santai</h3>
+      <p>Maksimal tiga catatan singkat, tanpa menghakimi.</p>
+    </div>
+  </section>
 
-<!-- Bukti: tiga tab -->
-<section id="bukti">
-  <div class="wrap">
-    <h2 class="reveal">Kenapa satu angka ini yang kamu butuhkan</h2>
-    <div class="tabs reveal" role="tablist" aria-label="Bukti">
-      <button class="tab" type="button" role="tab" id="tab-masalah" aria-selected="true" aria-controls="panel-masalah">Masalah</button>
-      <button class="tab" type="button" role="tab" id="tab-cara" aria-selected="false" aria-controls="panel-cara" tabindex="-1">Cara kerja</button>
-      <button class="tab" type="button" role="tab" id="tab-kata" aria-selected="false" aria-controls="panel-kata" tabindex="-1">Kata Sisa</button>
-    </div>
-    <div class="panel reveal" role="tabpanel" id="panel-masalah" aria-labelledby="tab-masalah">
-      <div>
-        <h3>Tidak tahu uang ke mana</h3>
-        <p>Pengeluaran kecil berulang (makan, kopi, ojol, langganan) menumpuk tanpa disadari sampai gajian berikutnya masih jauh.</p>
-      </div>
-      <div>
-        <h3>Tidak tahu batas aman harian</h3>
-        <p>Tanpa satu angka batas harian, sulit memutuskan apakah jajan hari ini masih aman atau sebaiknya ditahan dulu.</p>
-      </div>
-      <div>
-        <h3>Baru sadar saat sudah terlambat</h3>
-        <p>Saldo baru dicek ketika uang sudah menipis, padahal tanggal gajian masih berminggu-minggu lagi.</p>
-      </div>
-    </div>
-    <div class="panel reveal" role="tabpanel" id="panel-cara" aria-labelledby="tab-cara">
-      <div>
-        <span class="angka-langkah">1</span>
-        <h3>Isi gaji dan tanggal gajian</h3>
-        <p>Dua angka itu saja. Tagihan tetap dan target tabungan bisa ditambahkan belakangan, kalau mau.</p>
-      </div>
-      <div>
-        <span class="angka-langkah">2</span>
-        <h3>Sisa menghitung jatah harianmu</h3>
-        <p>Gaji dikurangi tagihan tetap dan tabungan, dibagi jumlah hari sampai gajian berikutnya. Itulah jatah hari ini.</p>
-      </div>
-      <div>
-        <span class="angka-langkah">3</span>
-        <h3>Catat kilat, jatah menyesuaikan otomatis</h3>
-        <p>Setiap pengeluaran dicatat dalam hitungan detik, dan jatah hari ini langsung dihitung ulang.</p>
-      </div>
-    </div>
-    <div class="panel reveal" role="tabpanel" id="panel-kata" aria-labelledby="tab-kata">
-      <div>
-        <span class="kutip-tag"><b>Laju pengeluaran</b></span>
-        <p class="kutip">&ldquo;Makan sudah Rp&nbsp;1,4&nbsp;juta di hari ke&#8209;12. Dengan laju ini, uang bebasmu habis tanggal&nbsp;19. Coba kurangi Rp&nbsp;20.000 per hari untuk cukup sampai gajian.&rdquo;</p>
-      </div>
-      <div>
-        <span class="kutip-tag"><b>Ruang hari ini</b></span>
-        <p class="kutip">&ldquo;Jatah hari ini Rp&nbsp;85.000. Kemarin kamu pakai Rp&nbsp;40.000, jadi hari ini ada ruang.&rdquo;</p>
-      </div>
-      <div>
-        <span class="kutip-tag"><b>Tabungan aman</b></span>
-        <p class="kutip">&ldquo;Tabunganmu Rp&nbsp;500.000 sudah dipisahkan. Jatah harianmu tetap Rp&nbsp;85.000. Aman.&rdquo;</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Kepercayaan -->
-<section id="percaya">
-  <div class="wrap">
-    <h2 class="reveal">Datamu tetap milikmu</h2>
-    <div class="trust reveal">
-      <div>
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="#14213d" stroke-width="1.5"/><path d="M7 11.5 9.8 14 15 8.5" stroke="#1e7f5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div>
-          <h3>Tanpa akses rekening</h3>
-          <p>Sisa tidak pernah meminta akses ke rekening, e-wallet, atau kartu. Semua angka diisi sendiri olehmu.</p>
-        </div>
-      </div>
-      <div>
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="#14213d" stroke-width="1.5"/><path d="M7 11.5 9.8 14 15 8.5" stroke="#1e7f5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div>
-          <h3>Data tidak dibagikan</h3>
-          <p>Data gaji dan catatanmu tidak dibagikan ke pihak lain.</p>
-        </div>
-      </div>
-      <div>
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="#14213d" stroke-width="1.5"/><path d="M7 11.5 9.8 14 15 8.5" stroke="#1e7f5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div>
-          <h3>Data demo tersimpan di browser saja</h3>
-          <p>Versi demo ini menyimpan datamu di browser perangkatmu sendiri, bukan di server kami.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Waitlist -->
-<section id="daftar">
-  <div class="wrap">
-    <div class="form-wrap">
-      <div class="reveal">
-        <h2>Jadi yang pertama mencoba</h2>
-        <p class="intro">Sisa masih dalam tahap validasi. Isi waitlist di bawah ini. Setelah dikirim, kamu langsung masuk ke aplikasinya dan bisa coba mencatat pengeluaran.</p>
-        <h3>Rani, 25 tahun</h3>
-        <p>Staf entry level di Jakarta, perantau. Gaji masuk tanggal 25, tapi tanggal 12 sudah mulai mengecek saldo.</p>
-        <p>Ia tahu banyak uang keluar untuk makan dan ngopi, tetapi tidak tahu angka pastinya. Pernah mencatat di spreadsheet, berhenti di minggu kedua.</p>
-        <p>Yang ia butuhkan: satu angka yang jelas, input cepat, bahasa santai, tanpa rasa dihakimi.</p>
-      </div>
-      <form class="form reveal" id="form" novalidate>
-        <input type="hidden" id="varian" name="varian" value="jatah">
-        <div class="grid2">
-          <div>
+  <section class="gabung" id="gabung">
+    <div class="wrap">
+      <div class="form-card">
+        <h2>Gabung waitlist Sisa</h2>
+        <form id="form" novalidate>
+          <input type="hidden" id="varian" name="varian" value="jatah">
+          <div class="field">
             <label for="nama">Nama</label>
             <input id="nama" name="nama" required autocomplete="name" placeholder="Nama kamu">
           </div>
-          <div>
+          <div class="field">
             <label for="email">Email</label>
             <input id="email" name="email" type="email" required autocomplete="email" placeholder="nama@email.com">
+            <p class="field-err" id="email-pesan" role="alert"></p>
           </div>
-          <div>
-            <label for="habisTanggal">Biasanya uang habis tanggal berapa?</label>
-            <select id="habisTanggal" name="habisTanggal">
-              <option value="">Pilih salah satu</option>
-              <option>Tanggal 1 sampai 10</option>
-              <option>Tanggal 11 sampai 20</option>
-              <option>Tanggal 21 sampai gajian</option>
-              <option>Tidak pernah habis sebelum gajian</option>
-            </select>
-          </div>
-          <div>
-            <label for="alatCatat">Mencatat keuangan dengan apa?</label>
+          <div class="field">
+            <label for="alatCatat">Bagaimana kamu mengatur uang saat ini?</label>
             <select id="alatCatat" name="alatCatat">
-              <option value="">Pilih salah satu</option>
+              <option value="">Pilih jawaban</option>
               <option>Spreadsheet</option>
               <option>Catatan di HP</option>
               <option>Aplikasi budgeting</option>
@@ -406,213 +148,55 @@ footer{padding:var(--space-xl) 0 var(--space-2xl);color:var(--color-muted);font-
               <option>Tidak mencatat</option>
             </select>
           </div>
-          <div>
-            <label for="tanggalGajian">Gajian tanggal berapa?</label>
-            <input id="tanggalGajian" name="tanggalGajian" type="number" inputmode="numeric" min="1" max="31" placeholder="Contoh: 25" autocomplete="off">
+          <div class="field">
+            <label for="habisTanggal">Seberapa sering uang habis sebelum gajian?</label>
+            <select id="habisTanggal" name="habisTanggal">
+              <option value="">Pilih jawaban</option>
+              <option>Hampir setiap bulan</option>
+              <option>Sering</option>
+              <option>Kadang-kadang</option>
+              <option>Tidak pernah</option>
+            </select>
           </div>
-        </div>
-        <details>
-          <summary>Dua pertanyaan tambahan <span class="hint">(opsional)</span></summary>
-          <label for="hambatan">Hambatan terbesar saat mencatat? <span class="hint">(opsional)</span></label>
-          <textarea id="hambatan" name="hambatan" placeholder="Contoh: malas buka aplikasi tiap habis belanja"></textarea>
-          <label for="butuh">Apa yang paling kamu butuhkan dari aplikasi pencatat uang? <span class="hint">(opsional)</span></label>
-          <textarea id="butuh" name="butuh" placeholder="Contoh: pengingat kalau jajan sudah mendekati batas harian"></textarea>
-        </details>
-        <label class="check" for="setuju">
-          <input type="checkbox" id="setuju" name="setuju">
-          <span>Saya bersedia dihubungi untuk mencoba Sisa dan wawancara singkat.</span>
-        </label>
-        <button class="btn" type="submit" id="kirim">Gabung Waitlist &amp; Coba Aplikasi</button>
-        <div class="msg" id="pesan" role="status" aria-live="polite"></div>
-      </form>
+          <div class="field">
+            <label for="fiturTunggu">Fitur mana yang paling kamu tunggu?</label>
+            <select id="fiturTunggu" name="fiturTunggu">
+              <option value="">Pilih jawaban</option>
+              <option>Foto struk otomatis tercatat</option>
+              <option>Jatah harian otomatis</option>
+              <option>Pengingat harian</option>
+              <option>Insight pengeluaran</option>
+            </select>
+          </div>
+          <label class="check" for="setuju">
+            <input type="checkbox" id="setuju" name="setuju">
+            <span>Saya setuju dihubungi tentang Sisa</span>
+          </label>
+          <button class="btn" type="submit" id="kirim">Gabung dan langsung coba aplikasi</button>
+          <div class="msg" id="pesan" role="status" aria-live="polite"></div>
+        </form>
+      </div>
     </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq">
-  <div class="wrap">
-    <h2 class="reveal">Pertanyaan yang sering muncul</h2>
-    <details class="faq reveal">
-      <summary>Apakah Sisa sudah bisa dipakai?</summary>
-      <p>Belum dirilis resmi. Yang ada sekarang versi demo: isi waitlist di atas, lalu tekan tombol Gabung Waitlist &amp; Coba Aplikasi. Kamu langsung masuk ke aplikasinya.</p>
-    </details>
-    <details class="faq reveal">
-      <summary>Data apa yang diminta?</summary>
-      <p>Nama, email, dan jawaban validasi di atas. Kami tidak meminta nomor rekening atau data kartu.</p>
-    </details>
-    <details class="faq reveal">
-      <summary>Apakah perlu akses rekening?</summary>
-      <p>Tidak. Sisa tidak terhubung ke rekening, e-wallet, atau kartu apa pun. Semua angka diisi sendiri olehmu.</p>
-    </details>
-    <details class="faq reveal">
-      <summary>Apakah gratis?</summary>
-      <p>Versi awal gratis untuk pendaftar waitlist.</p>
-    </details>
-  </div>
-</section>
+  </section>
 </main>
 <footer>
-  <div class="wrap">Sisa adalah prototipe validasi ide produk. Hitungan di halaman ini hanya perkiraan, bukan saran keuangan.</div>
+  <div class="wrap">Sisa &middot; Tanpa akses rekening. Data tidak dibagikan.</div>
 </footer>
-
 <script>
 (function(){
   "use strict";
-  document.documentElement.classList.add("js");
-  var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- Kalkulator jatah hidup ---------- */
-  function rp(n){ return "Rp" + Math.round(n).toLocaleString("id-ID"); }
-  var inGaji = document.getElementById("in-gaji"),
-      inTagihan = document.getElementById("in-tagihan"),
-      inTabungan = document.getElementById("in-tabungan"),
-      inGajian = document.getElementById("in-gajian"),
-      elJatah = document.getElementById("kalk-jatah"),
-      elSisa = document.getElementById("kalk-sisa"),
-      elHari = document.getElementById("kalk-hari"),
-      elTag = document.getElementById("kalk-tag"),
-      elRumus = document.getElementById("kalk-rumus"),
-      elPesan = document.getElementById("kalk-pesan"),
-      elIsi = document.getElementById("toples-isi"),
-      elJatahToples = document.getElementById("toples-jatah"),
-      elBebas = document.getElementById("gauge-bebas"),
-      elJatahLeg = document.getElementById("gauge-jatah"),
-      toples = document.getElementById("toples");
-  var tampilJatah = 125000, rafId = null;
-
-  function hitung(){
-    var gaji = Math.max(0, +inGaji.value || 0),
-        tagihan = Math.max(0, +inTagihan.value || 0),
-        tabungan = Math.max(0, +inTabungan.value || 0),
-        tglGajian = Math.min(31, Math.max(1, +inGajian.value || 1));
-    var bebas = Math.max(0, gaji - tagihan - tabungan);
-    var kini = new Date(); kini.setHours(0,0,0,0);
-    var thn = kini.getFullYear(), bln = kini.getMonth();
-    var hariDiBulan = new Date(thn, bln + 1, 0).getDate();
-    var tgl = Math.min(tglGajian, hariDiBulan);
-    var gajian = new Date(thn, bln, tgl);
-    if (gajian < kini){
-      bln += 1;
-      if (bln > 11){ bln = 0; thn += 1; }
-      hariDiBulan = new Date(thn, bln + 1, 0).getDate();
-      gajian = new Date(thn, bln, Math.min(tglGajian, hariDiBulan));
-    }
-    var sisaHari = Math.round((gajian - kini) / 86400000);
-    var jatah = sisaHari > 0 ? Math.round(bebas / sisaHari) : bebas;
-    var over = (tagihan + tabungan) > gaji && gaji > 0;
-    elSisa.textContent = rp(bebas);
-    elHari.textContent = sisaHari === 0 ? "gajian hari ini" : sisaHari + " hari";
-    elBebas.textContent = rp(bebas);
-    elJatahLeg.textContent = rp(jatah);
-    elRumus.childNodes[0].textContent = rp(gaji) + " − " + rp(tagihan) + " − " + rp(tabungan) +
-      " = " + rp(bebas) + (sisaHari > 0 ? " ÷ " + sisaHari + " hari" : " (gajian hari ini)");
-    if (over){
-      elTag.textContent = "Tagihan melebihi gaji";
-      elPesan.textContent = "Tagihan + tabungan melebihi gaji, jadi jatah Rp0. Turunkan salah satunya.";
-    } else if (sisaHari === 0){
-      elTag.textContent = "Gajian hari ini";
-      elPesan.textContent = "";
-    } else {
-      elTag.textContent = "Cukup sampai gajian";
-      elPesan.textContent = "";
-    }
-    var isiTinggi = gaji > 0 ? bebas / gaji : 0;
-    var turun = (1 - isiTinggi) * 104;
-    elIsi.style.transform = "translateY(" + turun + "px)";
-    elJatahToples.style.transform = "translateY(" + turun + "px) scaleY(" + (bebas > 0 ? jatah / bebas : 0) + ")";
-    toples.setAttribute("aria-label", "Toples bulan ini: uang bebas " + (gaji > 0 ? Math.round(bebas / gaji * 100) : 0) + " persen dari gaji");
-    var pita = document.querySelectorAll(".pita-jatah");
-    for (var i = 0; i < pita.length; i++){ pita[i].textContent = "Jatah hari ini " + rp(jatah); }
-    animasiAngka(jatah);
-  }
-  function animasiAngka(target){
-    if (prefersReduced){ tampilJatah = target; elJatah.textContent = rp(target); return; }
-    if (rafId) cancelAnimationFrame(rafId);
-    var awal = tampilJatah, mulai = null;
-    function langkah(t){
-      if (!mulai) mulai = t;
-      var p = Math.min(1, (t - mulai) / 400);
-      var e = 1 - Math.pow(1 - p, 4);
-      var nilai = Math.round(awal + (target - awal) * e);
-      tampilJatah = nilai;
-      elJatah.textContent = rp(nilai);
-      if (p < 1) rafId = requestAnimationFrame(langkah);
-    }
-    rafId = requestAnimationFrame(langkah);
-  }
-  [inGaji, inTagihan, inTabungan, inGajian].forEach(function(el){
-    el.addEventListener("input", hitung);
-  });
-  hitung();
-  document.getElementById("coba-hitung").addEventListener("click", function(){
-    document.getElementById("kalkulator").scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "center" });
-    inGaji.focus({ preventScroll: true });
-  });
-
-  /* ---------- Pita motion: gandakan isi untuk loop mulus ---------- */
-  var jalur = document.getElementById("pita-jalur");
-  jalur.innerHTML += jalur.innerHTML;
-  jalur.setAttribute("aria-hidden", "true");
-  var pita = document.getElementById("pita-marquee"),
-      tombolJeda = document.getElementById("pita-jeda");
-  tombolJeda.addEventListener("click", function(){
-    var jeda = pita.classList.toggle("jeda");
-    tombolJeda.textContent = jeda ? "Putar" : "Jeda";
-    tombolJeda.setAttribute("aria-pressed", jeda ? "true" : "false");
-  });
-
-  /* ---------- Tab bukti ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  var panels = {
-    "tab-masalah": document.getElementById("panel-masalah"),
-    "tab-cara": document.getElementById("panel-cara"),
-    "tab-kata": document.getElementById("panel-kata")
-  };
-  function aktifkanTab(tab){
-    tabs.forEach(function(t){
-      var aktif = t === tab;
-      t.setAttribute("aria-selected", aktif ? "true" : "false");
-      t.tabIndex = aktif ? 0 : -1;
-      panels[t.id].hidden = !aktif;
-    });
-  }
-  tabs.forEach(function(tab, i){
-    tab.addEventListener("click", function(){ aktifkanTab(tab); });
-    tab.addEventListener("keydown", function(e){
-      var idx = null;
-      if (e.key === "ArrowRight") idx = (i + 1) % tabs.length;
-      if (e.key === "ArrowLeft") idx = (i - 1 + tabs.length) % tabs.length;
-      if (idx !== null){ e.preventDefault(); aktifkanTab(tabs[idx]); tabs[idx].focus(); }
-    });
-  });
-  aktifkanTab(tabs[0]);
-
-  /* ---------- Reveal: satu gramatika gerak ---------- */
-  var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !prefersReduced){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function(el){ io.observe(el); });
-  } else {
-    reveals.forEach(function(el){ el.classList.add("in"); });
-  }
-})();
-</script>
-<script>
-(function(){
-  "use strict";
-  /* Isi URL Web app Google Apps Script di sini (Sheets > Extensions >
-     Apps Script > Deploy sebagai Web app, akses "Anyone").
-     Selama masih kosong, data disimpan sementara di browser (localStorage)
-     supaya alur demo tetap bisa dicoba. */
+  /* Form waitlist — endpoint + payload dipertahankan dari versi sebelumnya
+     (Sheets > Apps Script). Yang berubah hanya tampilan + pertanyaan form
+     mengikuti desain Client 1 Des 2026; tanggalGajian/hambatan/butuh tidak
+     lagi ditanya di form ini, jadi dikirim kosong. Selama URL kosong, data
+     disimpan sementara di browser (localStorage) supaya alur demo tetap bisa
+     dicoba. */
   var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpHs-lsMJO47BXplhEPFdkzcVmn4ys7118xUl3DSqpmlwapLRf2RH6a7I3uhZIogdJWQ/exec";
   var form = document.getElementById("form"),
       pesan = document.getElementById("pesan"),
-      btn = document.getElementById("kirim");
+      btn = document.getElementById("kirim"),
+      emailEl = document.getElementById("email"),
+      emailPesan = document.getElementById("email-pesan");
 
   function say(t, c){ pesan.textContent = t; pesan.className = "msg " + (c || ""); }
 
@@ -631,20 +215,24 @@ footer{padding:var(--space-xl) 0 var(--space-2xl);color:var(--color-muted);font-
     };
   }
 
+  function emailSalah(){
+    emailEl.classList.add("err");
+    emailPesan.textContent = "Format email belum benar, contoh: nama@gmail.com";
+    emailPesan.classList.add("on");
+    emailEl.focus();
+  }
+  emailEl.addEventListener("input", function(){
+    emailEl.classList.remove("err");
+    emailPesan.textContent = "";
+    emailPesan.classList.remove("on");
+  });
+
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var nama = form.nama.value.trim();
-    var email = form.email.value.trim();
+    var email = emailEl.value.trim();
     if (!nama){ say("Isi namamu dulu.", "err"); form.nama.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-      say("Alamat email tidak valid. Periksa lagi penulisannya.", "err");
-      form.email.focus(); return;
-    }
-    var tgl = form.tanggalGajian.value.trim();
-    if (tgl !== "" && (+tgl < 1 || +tgl > 31 || !/^\d+$/.test(tgl))){
-      say("Tanggal gajian diisi angka 1 sampai 31.", "err");
-      form.tanggalGajian.focus(); return;
-    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ emailSalah(); return; }
     if (!form.setuju.checked){
       say("Centang dulu persetujuan untuk dihubungi sebelum bergabung.", "err");
       form.setuju.focus(); return;
@@ -654,9 +242,10 @@ footer{padding:var(--space-xl) 0 var(--space-2xl);color:var(--color-muted);font-
       email: email,
       habisTanggal: form.habisTanggal.value,
       alatCatat: form.alatCatat.value,
-      tanggalGajian: tgl === "" ? "" : +tgl,
-      hambatan: form.hambatan.value.trim(),
-      butuh: form.butuh.value.trim(),
+      fiturTunggu: form.fiturTunggu.value,
+      tanggalGajian: "",
+      hambatan: "",
+      butuh: "",
       timestamp: new Date().toISOString(),
       varianHeadline: document.getElementById("varian").value,
       kodeReferral: kodeReferral(),
