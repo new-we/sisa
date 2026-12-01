@@ -893,7 +893,7 @@ main section.anim-awal{animation:tabIn .35s ease-out}
         <p class="msg" id="pg-pesan" role="status" aria-live="polite"></p>
       </div>
       </div>
-      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-12-01-ocr2</p>
+      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-12-01-ocr3</p>
     </section>
 
     <footer>
@@ -940,6 +940,8 @@ main section.anim-awal{animation:tabIn .35s ease-out}
     <div class="ocr-blok">
       <button class="btn-ghost btn-block" id="m-ocr-tombol" type="button">Foto struk / QRIS</button>
       <input id="m-ocr-file" type="file" accept="image/*" capture="environment" hidden>
+      <button class="btn-ghost btn-block" id="m-ocr-tombol-galeri" type="button">Pilih dari galeri</button>
+      <input id="m-ocr-file-galeri" type="file" accept="image/*" hidden>
       <div class="ocr-status" id="m-ocr-status" role="status" aria-live="polite"></div>
       <div class="ocr-bar" id="m-ocr-bar" hidden><i id="m-ocr-barisi"></i></div>
       <div class="ocr-hasil" id="m-ocr-hasil" hidden>
@@ -1693,8 +1695,19 @@ $("form-buat-akun").addEventListener("submit",async function(e){
   var r=await sb.auth.signUp({email:email.toLowerCase(),password:p1,options:{emailRedirectTo:REDIRECT_URL}});
   if(r.error){$("ba-pesan").textContent=pesanAuth(r.error);$("ba-pesan").className="msg err";return;}
   if(r.data&&r.data.session){await masukDenganSesi(r.data.session);return;}
-  $("ba-pesan").textContent="Akun dibuat. Cek email "+email+" untuk konfirmasi, lalu masuk.";
-  $("ba-pesan").className="msg ok";
+  /* Email sudah terdaftar: Supabase sengaja tidak mengirim email lagi dan
+     tidak memberi error (anti-tebak akun) — user.identities kosong. */
+  var sudahDaftar=r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0;
+  /* Pindah ke halaman Selamat datang (masuk): akun baru cek email dulu,
+     akun lama langsung bisa masuk dengan kata sandi. */
+  tampilkanLogin();
+  $("lg-email").value=email;
+  if(sudahDaftar){
+    $("lg-pesan").textContent="Email ini sudah terdaftar dan sudah dikonfirmasi. Silakan masuk dengan kata sandimu.";
+  }else{
+    $("lg-pesan").textContent="Akun dibuat. Cek email "+email+" untuk konfirmasi, lalu masuk di sini.";
+  }
+  $("lg-pesan").className="msg ok";
 });
 /* Masuk dengan email + kata sandi. */
 $("form-login").addEventListener("submit",async function(e){
@@ -3248,11 +3261,20 @@ function ocrReset(){
   $("m-ocr-warn").hidden=true;
   $("m-ocr-ok").hidden=true;
   $("m-ocr-file").value="";
+  $("m-ocr-file-galeri").value="";
 }
 $("m-ocr-tombol").addEventListener("click",function(){
   $("m-ocr-file").click();
 });
 $("m-ocr-file").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  if(!file)return;
+  ocrJalankan(file);
+});
+$("m-ocr-tombol-galeri").addEventListener("click",function(){
+  $("m-ocr-file-galeri").click();
+});
+$("m-ocr-file-galeri").addEventListener("change",function(){
   var file=this.files&&this.files[0];
   if(!file)return;
   ocrJalankan(file);
