@@ -94,7 +94,6 @@ button{font-family:var(--sans);transition:background-color .2s ease,color .2s ea
 .ocr-bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
 .ocr-bar i{display:block;height:100%;background:var(--blue);width:0%}
 .ocr-hasil{margin-top:12px}
-.ocr-aksi{position:sticky;bottom:0;background:var(--card);padding:12px 0 2px;margin-top:12px}
 .ocr-periksa{font-weight:700;margin:0 0 10px}
 .ocr-warn{background:#fff3cd;border:1px solid #e6c200;color:#5a4a00;border-radius:10px;padding:10px 12px;font-size:.92rem;margin:0 0 10px}
 .ocr-ok{background:#d9f2e4;border:1px solid #4caf7d;color:#14532d;border-radius:10px;padding:10px 12px;font-size:.92rem;margin:0 0 10px}
@@ -894,7 +893,7 @@ main section.anim-awal{animation:tabIn .35s ease-out}
         <p class="msg" id="pg-pesan" role="status" aria-live="polite"></p>
       </div>
       </div>
-      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-12-01-ocr</p>
+      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-12-01-ocr2</p>
     </section>
 
     <footer>
@@ -948,10 +947,6 @@ main section.anim-awal{animation:tabIn .35s ease-out}
         <div class="ocr-warn" id="m-ocr-warn" hidden></div>
         <div class="ocr-ok" id="m-ocr-ok" hidden></div>
       </div>
-    </div>
-    <div class="ocr-aksi" id="m-ocr-aksi" hidden>
-      <button class="go" id="m-ocr-benar" type="button">Benar — simpan</button>
-      <button class="btn-ghost btn-block" id="m-ocr-manual" type="button" style="margin-top:10px">Isi manual</button>
     </div>
     <p class="msg" id="m-pesan" role="status" aria-live="polite"></p>
     <button class="go" id="m-simpan" type="button">Simpan</button>
@@ -3146,7 +3141,7 @@ $("m-lengkap").addEventListener("click",function(){
    Foto diproses sepenuhnya di perangkat (Tesseract.js lokal, lazy-load
    dari assets/ocr/ saat tombol pertama dipakai). TIDAK PERNAH simpan
    otomatis: hasil OCR hanya mengisi kolom modal; pengguna memeriksa
-   lalu menekan "Benar — simpan" (memakai jalur simpan modal yang sama).
+   lalu menekan Simpan (tombol Simpan biasa di bawah).
    Heuristik + jebakan Tesseract.js v6 disalin dari halaman tes
    (verif/ocr-test/): workerBlobURL:false, gzip:false, path aset lokal. */
 var ocrScriptMemuat=false;
@@ -3250,7 +3245,6 @@ function ocrReset(){
   $("m-ocr-bar").hidden=true;
   $("m-ocr-barisi").style.width="0%";
   $("m-ocr-hasil").hidden=true;
-  $("m-ocr-aksi").hidden=true;
   $("m-ocr-warn").hidden=true;
   $("m-ocr-ok").hidden=true;
   $("m-ocr-file").value="";
@@ -3266,7 +3260,6 @@ $("m-ocr-file").addEventListener("change",function(){
 function ocrJalankan(file){
   var st=$("m-ocr-status"),bar=$("m-ocr-bar"),isi=$("m-ocr-barisi");
   $("m-ocr-hasil").hidden=true;
-  $("m-ocr-aksi").hidden=true;
   $("m-ocr-warn").hidden=true;
   $("m-ocr-ok").hidden=true;
   bar.hidden=false;isi.style.width="0%";
@@ -3319,23 +3312,14 @@ function ocrJalankan(file){
       $("m-ocr-warn").hidden=false;
       $("m-ocr-warn").textContent="Nominal tidak terbaca dari foto ini. Ketik manual saja di kolom di atas.";
     }
-    $("m-ocr-benar").disabled=!hasil.nominal;
     $("m-ocr-hasil").hidden=false;
-    $("m-ocr-aksi").hidden=false;
-    st.textContent=hasil.nominal?"Selesai dibaca — periksa angka di atas, lalu ketuk Benar — simpan.":"Selesai dibaca, tapi nominal tidak ditemukan.";
-    $("m-ocr-aksi").scrollIntoView({block:"nearest"});
+    st.textContent=hasil.nominal?"Selesai dibaca — periksa angka di atas, lalu ketuk Simpan.":"Selesai dibaca, tapi nominal tidak ditemukan.";
+    $("m-ocr-hasil").scrollIntoView({block:"nearest"});
   }).catch(function(){
     bar.hidden=true;
     st.textContent="Gagal membaca foto — coba foto yang lebih terang & lurus, atau ketik manual.";
   });
 }
-$("m-ocr-benar").addEventListener("click",function(){
-  $("m-simpan").click();
-});
-$("m-ocr-manual").addEventListener("click",function(){
-  ocrReset();
-  $("m-jumlah").focus();
-});
 
 /* Swipe horizontal di area konten untuk pindah tab (sentuhan/pena saja;
    ambang ~60px dan harus jelas horizontal supaya tidak ganggu scroll). */
