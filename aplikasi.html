@@ -88,6 +88,17 @@ button{font-family:var(--sans);transition:background-color .2s ease,color .2s ea
 .msg.err{color:var(--bad)}
 .msg.ok{color:var(--ok)}
 .msg.warn{color:var(--warn)}
+/* OCR struk / QRIS di modal cepat (1 Des 2026) */
+.ocr-blok{margin-top:14px}
+.ocr-status{font-size:.9rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+.ocr-bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.ocr-bar i{display:block;height:100%;background:var(--blue);width:0%}
+.ocr-hasil{margin-top:12px}
+.ocr-aksi{position:sticky;bottom:0;background:var(--card);padding:12px 0 2px;margin-top:12px}
+.ocr-periksa{font-weight:700;margin:0 0 10px}
+.ocr-warn{background:#fff3cd;border:1px solid #e6c200;color:#5a4a00;border-radius:10px;padding:10px 12px;font-size:.92rem;margin:0 0 10px}
+.ocr-ok{background:#d9f2e4;border:1px solid #4caf7d;color:#14532d;border-radius:10px;padding:10px 12px;font-size:.92rem;margin:0 0 10px}
+.go:disabled{opacity:.45;cursor:default}
 .hint{color:var(--muted);font-size:.9rem}
 .privasi{color:var(--muted);font-size:.92rem;border-left:3px solid var(--accent);padding-left:10px;margin:4px 0 14px}
 /* 01 Beranda — kartu hero ala prototype (navy, radius 26px, putih di kedua tema) */
@@ -883,7 +894,7 @@ main section.anim-awal{animation:tabIn .35s ease-out}
         <p class="msg" id="pg-pesan" role="status" aria-live="polite"></p>
       </div>
       </div>
-      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-11-30-pengingat-label</p>
+      <p class="hint" id="versi-app" style="text-align:center">Versi aplikasi: 2026-12-01-ocr</p>
     </section>
 
     <footer>
@@ -927,6 +938,21 @@ main section.anim-awal{animation:tabIn .35s ease-out}
     <input id="m-tanggal" type="date">
     <label class="f" for="m-catatan">Catatan (opsional)</label>
     <input id="m-catatan" autocomplete="off" placeholder="Contoh: makan siang">
+    <div class="ocr-blok">
+      <button class="btn-ghost btn-block" id="m-ocr-tombol" type="button">Foto struk / QRIS</button>
+      <input id="m-ocr-file" type="file" accept="image/*" capture="environment" hidden>
+      <div class="ocr-status" id="m-ocr-status" role="status" aria-live="polite"></div>
+      <div class="ocr-bar" id="m-ocr-bar" hidden><i id="m-ocr-barisi"></i></div>
+      <div class="ocr-hasil" id="m-ocr-hasil" hidden>
+        <p class="ocr-periksa">Periksa dulu sebelum simpan — angka bisa salah baca.</p>
+        <div class="ocr-warn" id="m-ocr-warn" hidden></div>
+        <div class="ocr-ok" id="m-ocr-ok" hidden></div>
+      </div>
+    </div>
+    <div class="ocr-aksi" id="m-ocr-aksi" hidden>
+      <button class="go" id="m-ocr-benar" type="button">Benar — simpan</button>
+      <button class="btn-ghost btn-block" id="m-ocr-manual" type="button" style="margin-top:10px">Isi manual</button>
+    </div>
     <p class="msg" id="m-pesan" role="status" aria-live="polite"></p>
     <button class="go" id="m-simpan" type="button">Simpan</button>
     <button class="btn-ghost btn-block" id="m-batal" type="button" style="margin-top:10px">Batal</button>
@@ -2961,6 +2987,7 @@ function bukaModal(){
   $("m-tanggal").value=tanggalDefaultCatat();
   $("m-pesan").textContent="";
   $("m-pesan").className="msg";
+  ocrReset();
   $("modal-cepat").classList.add("on");
   $("nav-plus").classList.add("buka");
   setTimeout(function(){$("m-jumlah").focus();},400);
@@ -3114,6 +3141,200 @@ $("m-lengkap").addEventListener("click",function(){
   tutupModal();
   tampilkanTab("catat");
   setTimeout(function(){$("f-jumlah").focus();},350);
+});
+/* ---------- OCR struk / QRIS di modal cepat (1 Des 2026) ----------
+   Foto diproses sepenuhnya di perangkat (Tesseract.js lokal, lazy-load
+   dari assets/ocr/ saat tombol pertama dipakai). TIDAK PERNAH simpan
+   otomatis: hasil OCR hanya mengisi kolom modal; pengguna memeriksa
+   lalu menekan "Benar — simpan" (memakai jalur simpan modal yang sama).
+   Heuristik + jebakan Tesseract.js v6 disalin dari halaman tes
+   (verif/ocr-test/): workerBlobURL:false, gzip:false, path aset lokal. */
+var ocrScriptMemuat=false;
+function ocrMuatScript(){
+  return new Promise(function(res,rej){
+    if(window.Tesseract){res();return;}
+    if(ocrScriptMemuat){
+      var t=setInterval(function(){if(window.Tesseract){clearInterval(t);res();}},200);
+      return;
+    }
+    ocrScriptMemuat=true;
+    var sc=document.createElement("script");
+    sc.src="assets/ocr/tesseract.min.js";
+    sc.onload=function(){res();};
+    sc.onerror=function(){rej(new Error("gagal memuat mesin OCR"));};
+    document.head.appendChild(sc);
+  });
+}
+function ocrCariNominal(teks){
+  var lines=teks.split("\n").map(function(l){return l.trim();}).filter(Boolean);
+  var AMT=/(?:Rp\.?|RP\.?)?\s*(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{4,})/g;
+  var cands=[];
+  lines.forEach(function(line,i){
+    var m;
+    while((m=AMT.exec(line))!==null){
+      var val=parseInt(m[1].replace(/[.,]/g,""),10);
+      if(!val||val<1000)continue;
+      var skor=0,low=line.toLowerCase();
+      if(/total|jumlah bayar|bayar|grand total/.test(low))skor+=50;
+      if(/tunai|kembali|cash|change/.test(low))skor-=40;
+      if(/rp/.test(low))skor+=10;
+      cands.push({nilai:val,baris:line,skor:skor,idx:i});
+    }
+  });
+  cands.sort(function(a,b){return b.skor-a.skor||b.nilai-a.nilai;});
+  var totalLine=null;
+  for(var k=0;k<cands.length;k++){
+    if(/total|jumlah bayar|bayar/.test(cands[k].baris.toLowerCase())){totalLine=cands[k];break;}
+  }
+  if(totalLine)return {nominal:totalLine.nilai,sumber:totalLine.baris,cara:"baris TOTAL"};
+  var rpLine=cands.filter(function(c){return /rp/i.test(c.baris);});
+  if(rpLine.length){
+    rpLine.sort(function(a,b){return b.nilai-a.nilai;});
+    return {nominal:rpLine[0].nilai,sumber:rpLine[0].baris,cara:"angka Rp terbesar"};
+  }
+  if(cands.length){
+    cands.sort(function(a,b){return b.nilai-a.nilai;});
+    return {nominal:cands[0].nilai,sumber:cands[0].baris,cara:"angka terbesar (fallback)"};
+  }
+  return {nominal:null,sumber:null,cara:"tidak ditemukan"};
+}
+function ocrCariMerchant(teks){
+  var lines=teks.split("\n").map(function(l){return l.trim();}).filter(Boolean);
+  var idx=-1;
+  for(var i=0;i<lines.length;i++){if(/pembayaran berhasil/i.test(lines[i])){idx=i;break;}}
+  if(idx>=0&&lines[idx+1])return lines[idx+1];
+  for(var j=0;j<lines.length;j++){
+    if(/^[A-Z][A-Z0-9 .&'-]{3,}$/.test(lines[j])&&!/TOTAL|STRUK|TERIMA/.test(lines[j]))return lines[j];
+  }
+  return "";
+}
+function ocrCariTanggal(teks){
+  var m=teks.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+  if(m){
+    var d=parseInt(m[1],10),mo=parseInt(m[2],10),y=parseInt(m[3],10);
+    if(y<100)y+=2000;
+    return {teks:m[0],iso:y+"-"+("0"+mo).slice(-2)+"-"+("0"+d).slice(-2)};
+  }
+  var m2=teks.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\w*\s+(\d{4})/i);
+  if(m2){
+    var bln={jan:1,feb:2,mar:3,apr:4,mei:5,jun:6,jul:7,agu:8,sep:9,okt:10,nov:11,des:12};
+    var mm=bln[m2[2].toLowerCase().slice(0,3)];
+    return {teks:m2[0],iso:m2[3]+"-"+("0"+mm).slice(-2)+"-"+("0"+parseInt(m2[1],10)).slice(-2)};
+  }
+  return {teks:"",iso:""};
+}
+function ocrCekJumlahItem(teks,totalTerbaca){
+  var jumlah=0,nItem=0;
+  var lines=teks.split("\n");
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i].trim();
+    var mm=line.match(/(\d+)\s*x\s*(\d{1,3}(?:[.,]\d{3})+)\s*$/i);
+    if(mm&&!/total|tunai|kembali/i.test(line)){
+      jumlah+=parseInt(mm[1],10)*parseInt(mm[2].replace(/[.,]/g,""),10);nItem++;
+    }
+  }
+  if(!nItem||totalTerbaca==null)return null;
+  return {jumlahItem:jumlah,nItem:nItem,cocok:Math.abs(jumlah-totalTerbaca)<=100};
+}
+function ocrTebakKategori(merchant,teks){
+  var gab=((merchant||"")+" "+(teks||"")).toUpperCase();
+  if(/INDOMARET|ALFAMART|MINIMARKET|SUPERMARKET|HYPERMART|SWALAYAN|PASAR/.test(gab))return "Belanja";
+  if(/SPBU|PERTAMINA|SHELL|BENSIN/.test(gab))return "BBM";
+  if(/WARUNG|KOPI|MAKAN|RESTO|CAFE|KAFE|BAKSO|\bMIE\b|AYAM|SOTO|NASI|KULINER/.test(gab))return "Makan";
+  if(/APOTEK|SALON|BARBER|PIJAT/.test(gab))return "Perawatan";
+  if(/BENGKEL|SERVICE|SERVIS/.test(gab))return "Service";
+  return null;
+}
+function ocrReset(){
+  $("m-ocr-status").textContent="";
+  $("m-ocr-bar").hidden=true;
+  $("m-ocr-barisi").style.width="0%";
+  $("m-ocr-hasil").hidden=true;
+  $("m-ocr-aksi").hidden=true;
+  $("m-ocr-warn").hidden=true;
+  $("m-ocr-ok").hidden=true;
+  $("m-ocr-file").value="";
+}
+$("m-ocr-tombol").addEventListener("click",function(){
+  $("m-ocr-file").click();
+});
+$("m-ocr-file").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  if(!file)return;
+  ocrJalankan(file);
+});
+function ocrJalankan(file){
+  var st=$("m-ocr-status"),bar=$("m-ocr-bar"),isi=$("m-ocr-barisi");
+  $("m-ocr-hasil").hidden=true;
+  $("m-ocr-aksi").hidden=true;
+  $("m-ocr-warn").hidden=true;
+  $("m-ocr-ok").hidden=true;
+  bar.hidden=false;isi.style.width="0%";
+  st.textContent="Memuat mesin OCR…";
+  ocrMuatScript().then(function(){
+    return Tesseract.recognize(file,"ind+eng",{
+      workerPath:"assets/ocr/worker.min.js",
+      corePath:"assets/ocr/tesseract-core-lstm.js",
+      langPath:"assets/ocr/traineddata",
+      cacheMethod:"none",
+      gzip:false,
+      workerBlobURL:false,
+      logger:function(m){
+        if(m.status==="recognizing text"){
+          st.textContent="Membaca struk… "+Math.round(m.progress*100)+"%";
+          isi.style.width=Math.round(m.progress*100)+"%";
+        }else if(m.status==="loading tesseract core"||m.status==="initializing tesseract"){
+          st.textContent="Memuat mesin OCR…";
+        }else if(m.status==="loading language traineddata"){
+          st.textContent="Memuat kamus bahasa…";
+        }
+      }
+    });
+  }).then(function(res){
+    if(!$("modal-cepat").classList.contains("on"))return;
+    bar.hidden=true;
+    var teks=(res.data&&res.data.text)||"";
+    var hasil=ocrCariNominal(teks);
+    var merchant=ocrCariMerchant(teks);
+    var tgl=ocrCariTanggal(teks);
+    if(hasil.nominal)$("m-jumlah").value=fmtNum(hasil.nominal);
+    var kat=ocrTebakKategori(merchant,teks);
+    if(kat&&jenisModal==="out")pilihChipModal(kat);
+    if(tgl.iso)$("m-tanggal").value=tgl.iso;
+    if(merchant)$("m-catatan").value=merchant;
+    var cek=ocrCekJumlahItem(teks,hasil.nominal);
+    if(cek&&!cek.cocok){
+      $("m-ocr-warn").hidden=false;
+      $("m-ocr-warn").textContent="Hati-hati: jumlah harga item di struk ini "+rp(cek.jumlahItem)+", tapi TOTAL terbaca "+rp(hasil.nominal)+". Salah satu angkanya salah baca — periksa dan betulkan nominal di atas.";
+      $("m-ocr-ok").hidden=true;
+    }else if(cek&&cek.cocok){
+      $("m-ocr-ok").hidden=false;
+      $("m-ocr-ok").textContent="Jumlah harga "+cek.nItem+" item = "+rp(cek.jumlahItem)+", cocok dengan TOTAL.";
+      $("m-ocr-warn").hidden=true;
+    }else{
+      $("m-ocr-warn").hidden=true;
+      $("m-ocr-ok").hidden=true;
+    }
+    if(!hasil.nominal){
+      $("m-ocr-warn").hidden=false;
+      $("m-ocr-warn").textContent="Nominal tidak terbaca dari foto ini. Ketik manual saja di kolom di atas.";
+    }
+    $("m-ocr-benar").disabled=!hasil.nominal;
+    $("m-ocr-hasil").hidden=false;
+    $("m-ocr-aksi").hidden=false;
+    st.textContent=hasil.nominal?"Selesai dibaca — periksa angka di atas, lalu ketuk Benar — simpan.":"Selesai dibaca, tapi nominal tidak ditemukan.";
+    $("m-ocr-aksi").scrollIntoView({block:"nearest"});
+  }).catch(function(){
+    bar.hidden=true;
+    st.textContent="Gagal membaca foto — coba foto yang lebih terang & lurus, atau ketik manual.";
+  });
+}
+$("m-ocr-benar").addEventListener("click",function(){
+  $("m-simpan").click();
+});
+$("m-ocr-manual").addEventListener("click",function(){
+  ocrReset();
+  $("m-jumlah").focus();
 });
 
 /* Swipe horizontal di area konten untuk pindah tab (sentuhan/pena saja;
