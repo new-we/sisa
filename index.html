@@ -270,6 +270,17 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .msg{margin-top:14px;font-weight:600}
 .msg.err{color:var(--bad)}
 .msg:empty{display:none}
+/* Pop-up sudah masuk waitlist */
+.wl-modal{position:fixed;inset:0;z-index:60;background:rgba(23,35,28,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.wl-modal[hidden]{display:none}
+.wl-modal-kartu{position:relative;background:var(--putih);border-radius:20px;max-width:420px;width:100%;padding:32px 28px 28px;text-align:center;box-shadow:0 24px 60px rgba(23,35,28,.3)}
+.wl-modal-x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:1.5rem;line-height:1;color:var(--mute);cursor:pointer;padding:6px}
+.wl-modal-ikon{width:56px;height:56px;border-radius:50%;background:var(--brand);color:#fff;font-size:1.6rem;font-weight:800;display:grid;place-items:center;margin:0 auto 16px}
+.wl-modal-kartu h3{font-size:1.35rem;margin-bottom:8px}
+.wl-modal-kartu p{color:var(--mute);margin-bottom:6px}
+.wl-modal-tawar{color:var(--ink);font-weight:700;margin-top:14px}
+.wl-modal-kartu .btn{display:block;width:100%;margin-top:16px}
+.wl-modal-kartu .btn-ghost{display:block;width:100%;margin-top:10px;padding:12px 22px;border-radius:12px;font:600 1rem inherit;cursor:pointer}
 footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -600,6 +611,17 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
 <footer>
   <div class="wrap">Sisa &middot; Tanpa akses rekening. Data tidak dibagikan.</div>
 </footer>
+<div class="wl-modal" id="wl-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wl-judul">
+  <div class="wl-modal-kartu">
+    <button class="wl-modal-x" id="wl-tutup" type="button" aria-label="Tutup">&times;</button>
+    <div class="wl-modal-ikon" aria-hidden="true">&#10003;</div>
+    <h3 id="wl-judul">Kamu sudah masuk waitlist</h3>
+    <p id="wl-teks">Terima kasih sudah gabung waitlist Sisa.</p>
+    <p class="wl-modal-tawar">Mau coba aplikasinya sekarang?</p>
+    <a class="btn" id="wl-coba" href="aplikasi.html">Coba aplikasi</a>
+    <button class="btn-ghost" id="wl-nanti" type="button">Nanti dulu</button>
+  </div>
+</div>
 <script>
 (function(){
   "use strict";
@@ -869,6 +891,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
       btn = document.getElementById("kirim"),
       emailEl = document.getElementById("email"),
       emailPesan = document.getElementById("email-pesan");
+  var terdaftar = false, namaTerdaftar = "";
 
   function say(t, c){ pesan.textContent = t; pesan.className = "msg " + (c || ""); }
 
@@ -901,6 +924,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
 
   form.addEventListener("submit", function(e){
     e.preventDefault();
+    if (terdaftar){ tampilModalWl(); return; }
     var nama = form.nama.value.trim();
     var email = emailEl.value.trim();
     if (!nama){ say("Isi namamu dulu.", "err"); form.nama.focus(); return; }
@@ -909,6 +933,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
       say("Centang dulu persetujuan untuk dihubungi sebelum bergabung.", "err");
       form.setuju.focus(); return;
     }
+    namaTerdaftar = nama;
     var data = {
       nama: nama,
       email: email,
@@ -926,7 +951,12 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     };
     btn.disabled = true;
     say("Mengirim…", "");
-    var done = function(){ window.location.href = "aplikasi.html"; };
+    var done = function(){
+      terdaftar = true;
+      btn.disabled = false;
+      say("Kamu sudah masuk waitlist.", "");
+      tampilModalWl();
+    };
     var fail = function(){
       btn.disabled = false;
       say("Pendaftaran belum bisa dikirim. Coba lagi nanti.", "err");
@@ -955,6 +985,20 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
       } catch (err){ fail(); }
     }
   });
+
+  /* Pop-up sudah masuk waitlist */
+  var wlModal = document.getElementById("wl-modal"),
+      wlTeks = document.getElementById("wl-teks");
+  function tampilModalWl(){
+    if (namaTerdaftar) wlTeks.textContent = "Terima kasih, " + namaTerdaftar + "! Kamu sudah masuk waitlist Sisa.";
+    wlModal.hidden = false;
+    document.getElementById("wl-coba").focus();
+  }
+  function sembunyiModalWl(){ wlModal.hidden = true; }
+  document.getElementById("wl-tutup").addEventListener("click", sembunyiModalWl);
+  document.getElementById("wl-nanti").addEventListener("click", sembunyiModalWl);
+  wlModal.addEventListener("click", function(e){ if (e.target === wlModal) sembunyiModalWl(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !wlModal.hidden) sembunyiModalWl(); });
 })();
 </script>
 </body>

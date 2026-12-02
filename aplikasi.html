@@ -431,6 +431,7 @@ ul.riwayat .tx-nom.in{color:var(--green)}
   padding:26px 22px;box-shadow:var(--shadow);max-width:480px;margin:24px auto 0}
 .auth-logo{width:52px;height:52px;border-radius:16px;background:var(--navy);color:#fff;
   display:grid;place-items:center;font-size:1.5rem;font-weight:800;margin-bottom:14px}
+.auth-logo svg{width:36px;height:36px;display:block}
 .auth-judul{font-size:1.5rem;font-weight:800}
 .auth-sub{color:var(--muted);margin:6px 0 4px}
 .auth-btn-hitam{display:block;width:100%;background:var(--navy);color:#fff;font-weight:700;
@@ -584,7 +585,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-02-dashboard-v5</div>
+      <div style="margin-top:8px">Versi 2026-12-02-dashboard-v5.2</div>
     </div>
   </aside>
 
@@ -609,7 +610,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
     <section id="auth" hidden>
       <div id="buat-akun" hidden>
         <div class="auth-card">
-          <div class="auth-logo" aria-hidden="true">S</div>
+          <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#0F766E" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#0F766E"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
           <h1 class="auth-judul">Sisa</h1>
           <p class="auth-sub">Simpan datamu aman dan pakai di banyak perangkat.</p>
           <div class="auth-seg" role="group" aria-label="Masuk atau daftar">
@@ -626,7 +627,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
             </div>
             <label for="ba-pass2">Ulangi kata sandi</label>
             <input id="ba-pass2" type="password" autocomplete="new-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
-            <button class="auth-btn-hitam" type="submit">Buat akun &amp; masuk</button>
+            <button class="auth-btn-hitam" type="submit">Buat akun</button>
             <button class="auth-btn-ghost" id="google-daftar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg> Daftar dengan Google</button>
             <p class="msg" id="ba-pesan" role="status" aria-live="polite"></p>
           </form>
@@ -637,7 +638,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
       </div>
       <div id="login" hidden>
         <div class="auth-card">
-          <div class="auth-logo" aria-hidden="true">S</div>
+          <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#0F766E" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#0F766E"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
           <h1 class="auth-judul">Sisa</h1>
           <p class="auth-sub">Simpan datamu aman dan pakai di banyak perangkat.</p>
           <div class="auth-seg" role="group" aria-label="Masuk atau daftar">
@@ -670,7 +671,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
     <!-- Atur ulang kata sandi (dari tautan reset email) -->
     <section id="reset-sandi" hidden>
       <div class="auth-card">
-        <div class="auth-logo" aria-hidden="true">S</div>
+        <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#0F766E" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#0F766E"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
         <h1 class="auth-judul">Buat kata sandi baru</h1>
         <p class="auth-sub">Masukkan kata sandi barumu untuk akun ini.</p>
         <form id="form-reset-sandi" novalidate>
@@ -1092,7 +1093,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
           <div class="bar-pilihan"><div><b>Status sistem</b><span class="sub" id="an-status-sub">Sinkronisasi Supabase</span></div><b id="an-status" style="color:var(--green)">Normal</b></div>
         </div>
         <div class="stat-grid" style="margin-top:14px">
-          <div class="stat"><span class="lbl">Median ketukan</span><b id="an-ketukan">Belum ada data</b><span class="sub" id="an-ketukan-sub"></span></div>
+          <div class="stat"><span class="lbl">Ketukan alur Catat cepat</span><b id="an-ketukan">Belum ada data</b><span class="sub" id="an-ketukan-sub"></span></div>
           <div class="stat"><span class="lbl">OCR berhasil</span><b id="an-ocr">Belum ada data</b><span class="sub" id="an-ocr-sub"></span></div>
           <div class="stat"><span class="lbl">Catatan / hari</span><b id="an-catatan">Belum ada data</b><span class="sub" id="an-catatan-sub"></span></div>
           <div class="stat"><span class="lbl">Tingkat error</span><b id="an-error">Belum ada data</b><span class="sub" id="an-error-sub"></span></div>
@@ -1156,7 +1157,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
           <div style="height:12px"></div>
           <button class="btn-bahaya" id="hapus-akun" type="button">Hapus akun</button>
           <div class="reset-pilihan" id="hapus-pilihan" hidden>
-            <p style="margin:0 0 12px">Semua datamu — gaji, tagihan, target tabungan, dan semua catatan — akan dihapus permanen dan tidak bisa dikembalikan. Kamu akan keluar dari akun ini.</p>
+            <p style="margin:0 0 12px">Semua datamu — gaji, tagihan, target tabungan, dan semua catatan — akan dihapus permanen dan tidak bisa dikembalikan. Kamu akan keluar dari akun ini. Akun login (email) masih terdaftar — hubungi pengelola bila ingin akun login dihapus sepenuhnya.</p>
             <div class="row">
               <button class="btn-bahaya" id="hapus-ya" type="button">Ya, hapus akunku</button>
               <button class="btn-ghost" id="hapus-batal" type="button">Batal</button>
@@ -1176,7 +1177,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-02-dashboard-v5</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-02-dashboard-v5.2</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -1628,14 +1629,14 @@ function agregatSiklus(st,mulaiISO,akhirISO){
   return {tx:tx, keluar:keluar, pemasukan:pemasukan, perKat:perKat, disisihkan:disisihkan,
     jumlahCatatan:tx.length, hariData:Object.keys(hari).length};
 }
-/* ---- Pemilih tanggal dalam siklus (revisi 27 Nov 2026, maunya Client) ----
-   Dulu per-minggu (jumlahMinggu/mingguKe/rentangMinggu); kini per-hari:
-   tanggal yang dipilih memfilter Kemana, Terbaru, Budget, Peta, Riwayat
-   ke transaksi tanggal itu saja. akhirISO bersifat eksklusif
-   (untuk agregatSiklus). */
+/* ---- Pemilih tanggal dalam siklus: DIHAPUS 2 Des 2026 (audit R-8) ----
+   Dulu (revisi 27 Nov 2026, maunya Client) tanggal yang dipilih memfilter
+   Kemana, Terbaru, Budget, Peta, Riwayat ke transaksi tanggal itu saja;
+   tidak ada UI yang mengaturnya di v5 sehingga cabangnya mati dan dihapus.
+   akhirISO bersifat eksklusif (untuk agregatSiklus). */
 /* Batas wajar = uang bebas ÷ panjang siklus (hari) × hari berjalan.
-   Dipakai Budget: siklus berjalan pakai hari berjalan, tanggal terpilih
-   pakai 1 hari, siklus arsip (selesai) pakai seluruh panjang siklus. */
+   Dipakai Budget: siklus berjalan pakai hari berjalan, siklus arsip
+   (selesai) pakai seluruh panjang siklus. */
 function batasWajar(bebas,totalHari,hariBerjalan){
   if(bebas<=0||totalHari<=0||hariBerjalan<=0)return 0;
   return Math.round(bebas*Math.min(hariBerjalan,totalHari)/totalHari);
@@ -1721,7 +1722,6 @@ var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/<
 
 var state=null;
 var periodeLihat="berjalan"; /* "berjalan" atau indeks ke state.arsip — hanya di memori, tidak disimpan/disinkronkan */
-var tanggalLihat=null; /* null = seluruh siklus yang dilihat; atau tanggal ISO "YYYY-MM-DD" yang dipilih */
 var riwayatTab="semua"; /* Tab Riwayat v5: "semua" | "setup" | "bebas" (sketsa Client 2 Des 2026) */
 var editingId=null;
 var editingTagihanId=null;
@@ -2130,10 +2130,12 @@ function tampilkanBuatAkun(){
   $("banner-gaji").hidden=true;
   $("keluar").hidden=true;
   $("bottomnav").hidden=true;
+  aturSidebar(false);
   $("ba-pesan").textContent="";
   $("ba-pesan").className="msg";
   sinkronAuthSeg("daftar");
 }
+function aturSidebar(tampil){var s=document.querySelector(".sidebar");if(s)s.hidden=!tampil;}
 function tampilkanLogin(){
   sembunyikanAkun();
   $("auth").hidden=false;
@@ -2145,6 +2147,7 @@ function tampilkanLogin(){
   $("keluar").hidden=true;
   $("bottomnav").hidden=true;
   $("nav-plus").hidden=true;
+  aturSidebar(false);
   $("lg-pesan").textContent="";
   $("lg-pesan").className="msg";
   sinkronAuthSeg("masuk");
@@ -2164,6 +2167,7 @@ function tampilkanResetSandi(){
   $("keluar").hidden=true;
   $("bottomnav").hidden=true;
   $("nav-plus").hidden=true;
+  aturSidebar(false);
   $("rs-pesan").textContent="";
   $("rs-pesan").className="msg";
   $("rs-pass").value="";$("rs-pass2").value="";
@@ -2350,6 +2354,7 @@ function tampilkanApp(){
   $("keluar").hidden=false;
   $("bottomnav").hidden=false;
   $("nav-plus").hidden=false;
+  aturSidebar(true);
   renderProfil();
   tampilkanTab(tabDariHash());
 }
@@ -2398,6 +2403,17 @@ $("ob-contoh").addEventListener("click",function(){
   state=seedState();save();tampilkanApp();render();
   $("ob-pesan").textContent="";$("ob-pesan").className="msg";
 });
+/* Mode demo tanpa akun (dari layar Masuk/Daftar): buka data contoh lokal bila
+   sudah ada, kalau belum isi dulu. Sama seperti "Coba data contoh" di onboarding. */
+function masukDemo(){
+  var ada=null;
+  try{ada=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){ada=null;}
+  if(ada&&typeof ada.gaji==="number"&&Array.isArray(ada.transaksi)&&ada.transaksi.length){state=ada;normalisasiState(state);}
+  else{state=seedState();}
+  save();tampilkanApp();render();
+}
+$("demo-dari-daftar").addEventListener("click",masukDemo);
+$("demo-dari-masuk").addEventListener("click",masukDemo);
 ["ob-gaji","ob-tagihan","ob-target"].forEach(function(id){
   $(id).addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
 });
@@ -2431,57 +2447,35 @@ $("banner-ubah").addEventListener("click",function(){
 function render(){
   var ref=hariIni();
   var siklusBaru=rollover(state,ref);
-  if(siklusBaru){periodeLihat="berjalan";tanggalLihat=null;}
+  if(siklusBaru){periodeLihat="berjalan";}
   save();
   cekBanner();
   cekGajiBaru();
   var c=calcAll(state,ref);
   var tglEl=$("tanggal"); if(tglEl)tglEl.textContent=HARI[ref.getDay()]+", "+fmtTgl(ref);
 
-  /* Siklus yang dilihat (berjalan/arsip) + tanggal terpilih di dalamnya.
-     Bila ada tanggal terpilih (siklus berjalan), hero + Progres ikut tanggal
-     itu (maunya Client 27 Nov 2026): pengeluaran s.d. tanggal itu, termasuk
-     transfer Tabungan; 4 kartu ringkasan tetap angka siklus penuh. */
+  /* Siklus yang dilihat (berjalan/arsip). (Pemilih tanggal per-hari dari
+     revisi 27 Nov 2026 dihapus 2 Des 2026 — cabang mati, audit R-8.) */
   var idxV=periodeLihat==="berjalan"?null:periodeLihat;
   var vView=tampilanSiklus(state,ref,idxV);
   var arsipAktif=vView.mode==="arsip";
-  var hariAgg=null, hariKum=null;
-  if(tanggalLihat!==null){
-    /* Tanggal di luar siklus yang dilihat (mis. sisa dari periode lain) -> abaikan. */
-    if(tanggalLihat<vView.mulaiISO||tanggalLihat>=vView.akhirISO){tanggalLihat=null;}
-    else{
-      hariAgg=agregatSiklus(state,tanggalLihat,iso(addDays(parseISO(tanggalLihat),1)));
-      /* Kumulatif dari awal siklus s.d. tanggal terpilih (untuk hero + Progres). */
-      hariKum=agregatSiklus(state,vView.mulaiISO,iso(addDays(parseISO(tanggalLihat),1)));
-    }
-  }
-  /* Angka hero: tanpa tanggal = angka hari ini/siklus penuh; dengan tanggal
-     = angka per tanggal itu. Catatan: target tabungan sudah dikurangi di uang
-     bebas, jadi transfer Tabungan yang ikut dihitung di sini terhitung dua
-     kali di tampilan per tanggal — itu maunya Client (pengeluarannya termasuk
-     transfer Tabungan). */
+  var hariAgg=null;
+  /* Angka hero: angka hari ini/siklus penuh. */
   var hero={keluar:vView.keluar,sisa:vView.sisaUang,jatah:vView.jatah,hari:vView.sisaHari};
-  if(hariKum){
-    var pengSdTgl=hariKum.keluar+hariKum.disisihkan;
-    hero.keluar=pengSdTgl;
-    hero.sisa=vView.bebas-pengSdTgl;
-    hero.hari=Math.max(1,diffDays(parseISO(tanggalLihat),parseISO(vView.akhirISO)));
-    hero.jatah=Math.floor(Math.max(0,hero.sisa)/hero.hari);
-  }
   /* Simpan tampilan terakhir untuk gambar ulang donut saat tab Peta dibuka. */
   terakhirVView=vView;terakhirHariAgg=hariAgg;
 
   /* Beranda (revisi mockup client 26 Nov 2026 + tanggal 27 Nov 2026) */
   renderSalam();
-  renderBeranda(state,ref,c,vView,hariAgg,tanggalLihat,arsipAktif,hero);
-  renderAnalitik(vView,hariAgg,tanggalLihat);
+  renderBeranda(state,ref,c,vView,hariAgg,arsipAktif,hero);
+  renderAnalitik(vView,hariAgg);
 
   /* Prediksi — siklus berjalan saja; di tampilan arsip/kustom diganti
      rata-rata pengeluaran harian periode yang dilihat (revisi fleksibel
      30 Nov 2026). */
   var p=null;
   if(arsipAktif){
-    var lajuArsip=Math.round((vView.keluar+vView.disisihkan)/Math.max(1,vView.totalHari));
+    var lajuArsip=Math.round(vView.keluar/Math.max(1,vView.totalHari));
     $("prediksi-teks").textContent="Rata-rata pengeluaran harian di periode ini "+rp(lajuArsip)+" (dari "+vView.jumlahCatatan+" catatan, "+vView.totalHari+" hari).";
     $("prediksi-card").querySelector("h3").textContent="Rata-rata pengeluaran harian";
   }else{
@@ -2505,7 +2499,7 @@ function render(){
   renderBudget(vView,hariAgg);
   renderPeta(vView,hariAgg);
   renderInsight(c,p,vView,arsipAktif);
-  renderRiwayat(vView,hariAgg,arsipAktif,tanggalLihat);
+  renderRiwayat(vView,hariAgg,arsipAktif);
   renderAtur(c);
   renderArsip(c);
   renderRwUang(vView);
@@ -2541,7 +2535,7 @@ function isiOpsiPeriode(sel,st,c){
    grafik kumulatif, peta uang 4 segmen, per kategori, insight.
    Susunan mengikuti prototipe 01 (HP) dan 00 (desktop); semua angka dari
    state asli (v = siklus yang dilihat, hero = angka hari ini/siklus). */
-function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
+function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   var arsipMode=arsipAktif;
   var sembunyi=!!(st.privasi&&st.privasi.sembunyi);
   function R(n){return sembunyi?"Rp \u2022\u2022\u2022":rp(n);}
@@ -2607,7 +2601,7 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
   $("h-sisa").textContent=R(hero.sisa);
   $("h-hari").textContent=(arsipMode?v.totalHari:hero.hari)+" hari";
   $("h-jatah").textContent=R(hero.jatah);
-  var txBasis=(v.tx||[]).filter(function(t){return !tanggalLihat||t.tanggal<=tanggalLihat;});
+  var txBasis=v.tx||[];
   $("hitung-basis").textContent="Berdasarkan "+txBasis.length+" catatan di "+(v.kustom?"periode ini":"siklus ini")+ ".";
 
   nilaiTampil={jatah:hero.jatah,sisa:hero.sisa};
@@ -2678,7 +2672,6 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
 function gantiPeriode(val){
   if(val==="tambah"){bukaModalPeriode();render();return;}
   periodeLihat=val==="berjalan"?"berjalan":(val.indexOf("k:")===0?val:parseInt(val,10));
-  tanggalLihat=null;
   render();
   animasiMasukBeranda();
   ulangCountUpBeranda();
@@ -2688,7 +2681,6 @@ $("peta-periode").addEventListener("change",function(){gantiPeriode(this.value);
 $("riwayat-periode").addEventListener("change",function(){gantiPeriode(this.value);});
 $("ke-siklus-berjalan").addEventListener("click",function(){
   periodeLihat="berjalan";
-  tanggalLihat=null;
   render();
   animasiMasukBeranda();
   ulangCountUpBeranda();
@@ -2754,7 +2746,7 @@ function renderPeta(v,hariAgg){
   $("peta-isi").hidden=kosong;
   if(kosong)return;
   $("peta-total").textContent=rp(keluar);
-  $("peta-sub").textContent="Periode "+fmtTglISO(v.mulaiISO)+" s.d. "+fmtTglISO(iso(addDays(parseISO(v.akhirISO),-1)))+(hariAgg?(" · tanggal "+fmtTglISO(tanggalLihat)):"");
+  $("peta-sub").textContent="Periode "+fmtTglISO(v.mulaiISO)+" s.d. "+fmtTglISO(iso(addDays(parseISO(v.akhirISO),-1)));
   $("disisihkan").innerHTML=disisihkan>0
     ? "Tabungan — disisihkan: <b>"+rp(disisihkan)+"</b><br><span style=\"color:var(--muted)\">Tabungan tidak dihitung sebagai pengeluaran, karena sudah dipisahkan di awal lewat target tabungan.</span>"
     : "Tabungan — disisihkan: <b>Rp0</b><br><span style=\"color:var(--muted)\">Catatan berkategori Tabungan tampil di sini, bukan sebagai pengeluaran.</span>";
@@ -2766,7 +2758,7 @@ function renderPeta(v,hariAgg){
       Peta Uang, tapi tampil di Beranda; bila tanggal dipilih, hanya
       tanggal itu yang dihitung (hariAgg), seperti Kemana. */
 var WARNA_ALOKASI={"Tagihan tetap":"#C0392B","Target tabungan":"#0E7490","Uang bebas":"#1FB882"};
-function renderAnalitik(v,hariAgg,tanggalLihat){
+function renderAnalitik(v,hariAgg){
   /* 1) Donut alokasi gaji — selalu per siklus (gaji/tagihan/target tidak berubah per hari). */
   var tagihan=v.tagihan==null?0:v.tagihan;
   var target=v.target==null?0:v.target;
@@ -2807,9 +2799,7 @@ function renderAnalitik(v,hariAgg,tanggalLihat){
   /* 2) Batang per kategori — tanggal terpilih bila ada, kalau tidak seluruh siklus. */
   var perKatTampil=hariAgg?hariAgg.perKat:v.perKat;
   var keluarTampil=hariAgg?hariAgg.keluar:v.keluar;
-  $("batang-sub").textContent=hariAgg
-    ?("Pengeluaran "+fmtTglISO(tanggalLihat)+": "+rp(keluarTampil)+".")
-    :("Pengeluaran siklus ini: "+rp(keluarTampil)+".");
+  $("batang-sub").textContent="Pengeluaran siklus ini: "+rp(keluarTampil)+".";
   var box=$("analitik-batang");
   if(keluarTampil<=0){
     box.innerHTML="<p class=\"fade-masuk\" style=\"margin:0\">Belum ada pengeluaran "+(hariAgg?"di tanggal ini":"di siklus ini")+".</p>";
@@ -2820,14 +2810,15 @@ function renderAnalitik(v,hariAgg,tanggalLihat){
   /* Tinggi kolom = persen dari total pengeluaran, BUKAN relatif ke kolom
      terbesar — supaya tinggi yang dilihat mata sama persis dengan persen
      di labelnya (perbaikan logika 30 Nov 2026). */
+  var pctKat=persenSeratus(urut.map(function(k){return perKatTampil[k];}));
   var html='<div class="ak-grafik"><div class="ak-area">'+urut.map(function(k,i){
     var val=perKatTampil[k];
-    var h=Math.round(val/keluarTampil*100);
+    var h=pctKat[i];
     return '<button type="button" class="ak-kolom" data-kat="'+esc(k)+'" aria-label="'+esc(k)+' '+rp(val)+'">'+
       '<span class="ak-nilai"><span class="cu" data-nilai="0" data-v="'+val+'" data-f="singkat">Rp0</span></span>'+
       '<span class="ak-batang" style="height:0%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),'+WARNA[k]+';box-shadow:0 6px 16px '+WARNA[k]+'44'+(kurangiGerak()?'':';transition-delay:'+(i*70)+'ms')+'" data-h="'+h+'"></span></button>';
-  }).join("")+'</div><div class="ak-labels">'+urut.map(function(k){
-    var pct=Math.round((perKatTampil[k]||0)/keluarTampil*100);
+  }).join("")+'</div><div class="ak-labels">'+urut.map(function(k,i){
+    var pct=pctKat[i];
     return '<button type="button" class="ak-label" data-kat="'+esc(k)+'">'+esc(k)+'<small>'+pct+'%</small></button>';
   }).join("")+'</div></div>';
   box.innerHTML=html;
@@ -2857,6 +2848,22 @@ function setFilter(k){
    Siklus berjalan: hari berjalan sampai hari ini; minggu terpilih: 7 hari;
    siklus arsip (selesai): seluruh panjang siklus. Murni turunan rumus PRD
    — bukan target kategori baru. Bar beranimasi lebarnya; ≥100% jadi rose. */
+/* Persen kategori yang jumlahnya tepat 100 (largest remainder, perbaikan
+   audit R-2 2 Des 2026): bulatkan semua ke bawah, lalu bagikan sisa 1%
+   ke kategori dengan sisa desimal terbesar. */
+function persenSeratus(nilai){
+  var total=0;
+  nilai.forEach(function(x){total+=x;});
+  if(total<=0)return nilai.map(function(){return 0;});
+  var dasar=nilai.map(function(x){return Math.floor(x*100/total);});
+  /* Sisa desimal sebagai bilangan bulat (x*100 - dasar*total) supaya seri
+     persis tidak salah urut karena galat float; seri dipecah urutan awal. */
+  var sisa=nilai.map(function(x,i){return x*100-dasar[i]*total;});
+  var kurang=100-dasar.reduce(function(s,x){return s+x;},0);
+  var urut=nilai.map(function(x,i){return i;}).sort(function(a,b){return (sisa[b]-sisa[a])||(a-b);});
+  for(var j=0;j<kurang&&j<urut.length;j++)dasar[urut[j]]++;
+  return dasar;
+}
 function renderBudget(v,hariAgg){
   var totalHari=v.totalHari;
   var hariFair=hariAgg?1:v.hariBerjalan;
@@ -2879,14 +2886,15 @@ function renderBudget(v,hariAgg){
   }
   var urut=KATEGORI.filter(function(k){return k!=="Tabungan"&&(perKat[k]||0)>0;})
     .sort(function(a,b){return (perKat[b]||0)-(perKat[a]||0);});
+  var pctKat=persenSeratus(urut.map(function(k){return perKat[k];}));
   var denom=fair>0?fair:Math.max(keluar,1);
   var html="";
   if(fair>0&&keluar>fair){
     html+='<div class="peringatan" role="status">Sudah melewati batas wajar '+rp(keluar-fair)+' — pengeluaran '+(hariAgg?"tanggal ini":"siklus ini")+' lebih cepat dari ritme harian. Coba tahan pengeluaran sampai gajian.</div>';
   }
-  html+=urut.map(function(k){
+  html+=urut.map(function(k,i){
     var val=perKat[k];
-    var pct=Math.round(val/keluar*100);
+    var pct=pctKat[i];
     var over=fair>0&&val>fair;
     var w=Math.min(100,Math.round(val/denom*100));
     var pctFair=fair>0?Math.round(val/fair*100):pct;
@@ -2939,8 +2947,8 @@ function renderInsight(c,p,v,arsipAktif){
     }
     var urutK=KATEGORI.filter(function(k){return k!=="Tabungan"&&(vv.perKat[k]||0)>0;}).sort(function(a,b){return (vv.perKat[b]||0)-(vv.perKat[a]||0);});
     var big=urutK[0], bigTotal=vv.perKat[big], bigPct=Math.round(bigTotal/vv.keluar*100);
-    var lajuV=Math.round((vv.keluar+vv.disisihkan)/Math.max(1,vv.totalHari));
-    var insLaju={tag:"Laju vs jatah",fakta:"Laju pengeluaranmu "+rp(lajuV)+"/hari, "+(lajuV>vv.jatah?"di atas":"di bawah")+" jatah "+rp(vv.jatah)+".",proyeksi:"Selama "+vv.totalHari+" hari di periode ini, total keluar "+rp(vv.keluar+vv.disisihkan)+".",tindakan:"Bandingkan dengan jatah harianmu untuk melihat ritme periode ini."};
+    var lajuV=Math.round(vv.keluar/Math.max(1,vv.totalHari));
+    var insLaju={tag:"Laju vs jatah",fakta:"Laju pengeluaranmu "+rp(lajuV)+"/hari, "+(lajuV>vv.jatah?"di atas":"di bawah")+" jatah "+rp(vv.jatah)+".",proyeksi:"Selama "+vv.totalHari+" hari di periode ini, total keluar "+rp(vv.keluar)+".",tindakan:"Bandingkan dengan jatah harianmu untuk melihat ritme periode ini."};
     var insKat={tag:"Kategori terbesar",fakta:big+" adalah kategori terbesarmu di periode ini: "+rp(bigTotal)+" ("+bigPct+"% dari pengeluaran).",proyeksi:"Rata-rata "+rp(Math.round(bigTotal/Math.max(1,vv.totalHari)))+" per hari untuk "+big+".",tindakan:"Coba catat setiap pembelian "+big+" untuk melihat polanya."};
     var insTab;
     if(vv.target>0){var pctTab=vv.gaji>0?Math.round(vv.target/vv.gaji*100):0;insTab={tag:"Tabungan",fakta:"Target tabunganmu "+rp(vv.target)+" ("+pctTab+"% dari gaji) sudah dipisahkan di awal.",proyeksi:"Jatah harianmu tetap "+rp(vv.jatah)+" karena tabungan tidak ikut terpakai.",tindakan:"Cek lagi target ini di Riwayat bila gajimu berubah."};}
@@ -3033,7 +3041,7 @@ function daftarTxHTML(list,arsipAktif){
    Semua = 3 seksi (3 Inputan / Pemasukan / Pengeluaran);
    Setup = kartu Uang (dari Akun); Pengeluaran & Pemasukan = uang bebas
    (pengeluaran tanpa transfer Tabungan) + pemasukan di luar gaji. */
-function renderRiwayat(v,hariAgg,arsipAktif,tanggalLihat){
+function renderRiwayat(v,hariAgg,arsipAktif){
   var dasar=hariAgg?hariAgg.tx:(v&&v.tx?v.tx:[]);
   var list=dasar.slice().sort(function(a,b){
     if(a.tanggal!==b.tanggal)return a.tanggal<b.tanggal?1:-1;
@@ -3153,7 +3161,7 @@ function geserSeg(segEl,jenis){
 }
 function setJenisCatat(jenis){
   jenisCatat=jenis;
-  chipTerpilih=jenis==="in"?"Gaji":"Makan";
+  chipTerpilih=jenis==="in"?"Lainnya":"Makan";
   $("f-seg").querySelectorAll("button").forEach(function(b){
     b.classList.toggle("on",b.getAttribute("data-jenis")===jenis);
   });
@@ -3217,11 +3225,9 @@ function akhiranPeriodeSimpan(tgl){
   if(!np.diLuar)return "";
   return np.label?(" Masuk "+np.label+"."):" \u2014 tanggal di luar periode yang dilihat.";
 }
-/* Tanggal default form Catat (revisi fleksibel 30 Nov 2026): tanggal
-   terpilih bila ada; kalau tidak, awal periode yang dilihat bila hari ini
-   di luar periode itu; kalau tidak, hari ini. */
+/* Tanggal default form Catat (revisi fleksibel 30 Nov 2026): awal periode
+   yang dilihat bila hari ini di luar periode itu; kalau tidak, hari ini. */
 function tanggalDefaultCatat(){
-  if(tanggalLihat)return tanggalLihat;
   var v=terakhirVView;
   if(v){
     var hariIniISO=iso(hariIni());
@@ -3380,12 +3386,12 @@ $("pk-simpan").addEventListener("click",function(){
   if(!gajiPk||gajiPk<=0){pesan.textContent="Isi gaji periode ini dengan angka lebih dari Rp0.";$("pk-gaji").focus();return;}
   var tagihanPk=num($("pk-tagihan").value), targetPk=num($("pk-target").value);
   var ada=(state.periodeKustom||[]).find(function(k){return k.mulai===mulai&&k.selesai===selesai;});
-  if(ada){ada.gaji=gajiPk;ada.tagihan=tagihanPk;ada.target=targetPk;save();tampilToast("Periode diperbarui: gaji "+rp(gajiPk)+", tagihan "+rp(tagihanPk)+", target "+rp(targetPk)+".",{sukses:true});periodeLihat="k:"+ada.id;tanggalLihat=null;tutupModalPeriode();render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();return;}
+  if(ada){ada.gaji=gajiPk;ada.tagihan=tagihanPk;ada.target=targetPk;save();tampilToast("Periode diperbarui: gaji "+rp(gajiPk)+", tagihan "+rp(tagihanPk)+", target "+rp(targetPk)+".",{sukses:true});periodeLihat="k:"+ada.id;tutupModalPeriode();render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();return;}
   var id="k"+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36); /* acak: Date.now saja bisa kembar bila dua periode disimpan dalam milidetik yang sama */
   if(!Array.isArray(state.periodeKustom))state.periodeKustom=[];
   state.periodeKustom.push({id:id,mulai:mulai,selesai:selesai,gaji:gajiPk,tagihan:tagihanPk,target:targetPk});
   save();
-  periodeLihat="k:"+id;tanggalLihat=null;
+  periodeLihat="k:"+id;
   tutupModalPeriode();
   render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();
 });
@@ -3418,7 +3424,7 @@ $("pk-daftar").addEventListener("click",function(e){
   var id=b.getAttribute("data-hapus-periode");
   state.periodeKustom=(state.periodeKustom||[]).filter(function(k){return k.id!==id;});
   save();
-  if(periodeLihat==="k:"+id){periodeLihat="berjalan";tanggalLihat=null;}
+  if(periodeLihat==="k:"+id){periodeLihat="berjalan";}
   renderDaftarPeriodeKustom();
   render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();
 });
@@ -3828,10 +3834,32 @@ $("set-simpan").addEventListener("click",function(){
   var g=num($("set-gaji").value), t=num($("set-tgl").value);
   if(!g||g<=0){$("set-pesan").textContent="Isi gaji dengan angka lebih dari Rp0.";$("set-pesan").className="msg err";return;}
   if(t<1||t>31){$("set-pesan").textContent="Tanggal gajian harus 1 sampai 31.";$("set-pesan").className="msg err";return;}
+  /* Perbaikan audit S-1 (2 Des 2026): bila tanggal gajian baru menggeser
+     siklusMulai MAJU, arsipkan dulu sisa siklus lama [mulai lama, mulai baru)
+     supaya transaksinya tetap terlihat di arsip — jangan sembunyikan tanpa
+     jejak. Bentuk entri arsip sama seperti rollover. */
+  var mulaiLama=state.siklusMulai;
+  var mulaiBaru=iso(lastPayday(t,hariIni()));
+  var arsipBaru=null;
+  if(mulaiBaru>mulaiLama){
+    var keluarLama=0, masukLama=0;
+    state.transaksi.forEach(function(tx){
+      if(tx.tanggal>=mulaiLama&&tx.tanggal<mulaiBaru){
+        if(isPemasukan(tx)){masukLama+=tx.nominal;return;}
+        if(tx.kategori!=="Tabungan")keluarLama+=tx.nominal;
+      }
+    });
+    arsipBaru={gaji:state.gaji,mulai:mulaiLama,selesai:iso(addDays(parseISO(mulaiBaru),-1)),pengeluaran:keluarLama,pemasukan:masukLama,uangBebas:state.gaji+masukLama-totalTagihan(state)-targetAmount(state),tagihan:totalTagihan(state),target:targetAmount(state)};
+    state.arsip.unshift(arsipBaru);
+  }
   state.gaji=g;state.tanggalGajian=t;
-  state.siklusMulai=iso(lastPayday(t,hariIni()));
+  state.siklusMulai=mulaiBaru;
   save();render();
-  $("set-pesan").textContent="Tersimpan. Jatah dihitung ulang.";
+  if(arsipBaru){
+    $("set-pesan").textContent="Tersimpan. Periode "+fmtTglISO(arsipBaru.mulai)+" s.d. "+fmtTglISO(arsipBaru.selesai)+" diarsipkan. Jatah dihitung ulang.";
+  }else{
+    $("set-pesan").textContent="Tersimpan. Jatah dihitung ulang.";
+  }
   $("set-pesan").className="msg ok";
 });
 $("at-nominal").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
@@ -4058,7 +4086,7 @@ $("hapus-ya").addEventListener("click",async function(){
   $("hapus-pilihan").hidden=true;
   btn.disabled=false;btn.textContent="Ya, hapus akunku";
   tampilkanLogin();
-  tampilToast("Akun dan semua datamu sudah dihapus.",{sukses:true});
+  tampilToast("Semua datamu sudah dihapus dan kamu sudah keluar. Akun login (email) masih terdaftar \u2014 hubungi pengelola bila ingin akun login dihapus sepenuhnya.",{sukses:true});
 });
 
 /* ---------- Navigasi tab: tiap tab halaman sendiri ----------
@@ -4178,6 +4206,7 @@ function tampilkanPin(){
   $("keluar").hidden=true;
   $("bottomnav").hidden=true;
   $("nav-plus").hidden=true;
+  aturSidebar(false);
   $("pin").hidden=false;
   $("pin-input").value="";
   $("pin-pesan").textContent="";
@@ -4264,7 +4293,8 @@ function gambarGrafikBeranda(v){
   }
   var box=$("beranda-chart"), boxD=$("beranda-chart-desk");
   if(!jalan){
-    if(box)box.innerHTML=""; if(boxD)boxD.innerHTML="";
+    var pesanKosong='<p class="fade-masuk" style="margin:0">Belum ada pengeluaran di periode ini.</p>';
+    if(box)box.innerHTML=pesanKosong; if(boxD)boxD.innerHTML=pesanKosong;
     return;
   }
   var maks=Math.max(jalan,fair*n,1);
@@ -4281,7 +4311,12 @@ function gambarGrafikBeranda(v){
         s+='<line x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'" stroke="var(--line)" stroke-width="1"/><text x="'+(PL-6)+'" y="'+(y+3)+'" font-size="10" fill="var(--muted)" text-anchor="end">'+rpSingkat(val)+'</text>';
       });
     }
-    s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(n-1)+'" y2="'+Y(fair*n)+'" stroke="#B26A00" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    /* Garis batas: satu titik per hari, Y(fair*(i+1)) — batas kumulatif setelah
+       hari ke-i+1 (perbaikan off-by-one audit 2 Des 2026; dulu garis lurus dari
+       (0,0) ke (n-1, fair*n) sehingga tampil terlalu rendah di awal siklus). */
+    var ptsBatas=[];
+    for(var bi=0;bi<n;bi++){ptsBatas.push(X(bi).toFixed(1)+" "+Y(fair*(bi+1)).toFixed(1));}
+    s+='<path d="M'+ptsBatas.join(" L")+'" fill="none" stroke="#B26A00" stroke-width="1.5" stroke-dasharray="5 4"/>';
     var pts=kum.map(function(a,i){return X(i).toFixed(1)+","+Y(a).toFixed(1);}).join(" ");
     s+='<polyline points="'+pts+'" fill="none" stroke="#2F6FED" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
     s+='<circle cx="'+X(n-1)+'" cy="'+Y(jalan)+'" r="4" fill="#2F6FED"/>';
@@ -4336,7 +4371,7 @@ function tulisInsightPreview(list){
     }else{
       var k1,k2;
       var s0=list[0], s1=list[1];
-      if(s0.tag==="Kamu hemat dari batas")k1="<b>Kamu hemat.</b> Jatah hari ini naik karena pengeluaran di bawah batas.";
+      if(s0.tag==="Kamu hemat dari batas")k1="<b>Kamu hemat.</b> Jatah hari ini tetap terjaga karena pengeluaran di bawah batas.";
       else if(s0.tag==="Kamu di atas batas")k1="<b>Kamu di atas batas.</b> Kurangi pengeluaran supaya cukup sampai gajian.";
       else k1="<b>"+esc(s0.tag)+":</b> "+esc(s0.fakta);
       if(s1&&/paling besar$/.test(s1.tag)){
@@ -4613,7 +4648,7 @@ function renderAnalytics(){
       if(subOcr)subOcr.textContent="";
     }
   }
-  /* Median ketukan: alur Catat cepat memang 3 ketukan (nominal cepat →
+  /* Ketukan alur Catat cepat: alur Catat cepat memang 3 ketukan (nominal cepat →
      kategori → Simpan) — nilai alur, bukan hasil ukur. */
   el=$("an-ketukan");
   if(el){
