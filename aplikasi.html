@@ -303,7 +303,22 @@ ul.riwayat .tx-nom.in{color:var(--green)}
 .card-head h3{margin:0}
 .chart-legenda{font-size:.85rem;color:var(--muted);white-space:nowrap}
 .chart-legenda .lg-biru{color:var(--blue);font-weight:700}
-.chart-legenda .lg-batas{color:#94a3b8;font-weight:700}
+.chart-legenda .lg-batas{color:#B26A00;font-weight:700}
+/* Pil periode di header HP (prototipe 01). */
+.app-head .pill-periode{background:var(--navy);color:#fff;border-radius:99px;padding:6px 12px;font-size:.85rem;font-weight:700}
+.app-head .pill-periode:empty{display:none}
+/* Kartu Terpakai HP (prototipe 01). */
+#terpakai-card .tp-row{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;font-weight:600;flex-wrap:wrap}
+#terpakai-card .tp-row .ok{color:var(--green)}
+#terpakai-card .tp-row .over{color:var(--red)}
+#terpakai-card .bar{margin-top:10px}
+#terpakai-card .batas{font-size:.88rem;color:var(--muted);margin:8px 0 0}
+/* Bar kategori: "Nama · RpX" di atas bar (HP), Rp di bawah bar (desktop). */
+.kat-bar .kat-rp-desk{display:none}
+@media(min-width:1024px){
+  .kat-bar .kat-rp-hp{display:none}
+  .kat-bar .kat-rp-desk{display:block;margin-top:6px;font-size:.95rem}
+}
 .beranda-samping .card h3{margin-bottom:8px}
 .legend .pct{margin-left:auto;padding-left:16px;white-space:nowrap}
 @media(min-width:1024px){
@@ -561,16 +576,14 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-02-dashboard-v3.1</div>
+      <div style="margin-top:8px">Versi 2026-12-02-dashboard-v4</div>
     </div>
   </aside>
 
   <div class="konten">
     <div class="app-head">
       <span class="brand">Sisa</span>
-      <span style="display:flex;gap:10px;align-items:center">
-        <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
-      </span>
+      <span class="pill-periode" id="hp-periode-pill"></span>
     </div>
 
     <!-- Banner konfirmasi gaji: tampil pada tanggal gajian -->
@@ -725,19 +738,22 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
 
       <!-- 01 Beranda -->
       <section id="beranda">
-        <!-- Hero HP (prototipe 01): sapaan + jatah aman hari ini. -->
+        <!-- Hero HP (prototipe 01): jatah aman hari ini, tanpa sapaan. -->
         <div class="hero hanya-hp" id="hero-beranda">
-          <p class="hero-salam" id="hero-salam" hidden></p>
           <small id="jatah-lbl">Jatah aman kamu hari ini</small>
           <div class="big" id="jatah">Rp0</div>
           <p class="hero-sisa" id="hero-sisa"></p>
-          <div class="terpakai">
-            <div class="tp-row"><span id="terpakai-teks">Terpakai Rp0</span><span class="ok" id="terpakai-batas"></span></div>
-            <p class="batas" id="terpakai-batas-teks"></p>
-          </div>
-          <button class="btn-hero" id="hero-catat" type="button">+ Catat Kilat</button>
         </div>
 
+        <!-- Banner mode arsip (tetap). -->
+        <div class="peringatan" id="mode-arsip" hidden>
+          <span id="mode-arsip-teks"></span>
+          <div style="height:10px"></div>
+          <button class="btn-ghost" id="ke-siklus-berjalan" type="button">Kembali ke siklus berjalan</button>
+        </div>
+
+        <div class="beranda-grid">
+          <div class="beranda-utama">
         <!-- Head desktop (prototipe 00): pill siklus + judul + 3 kartu stat. -->
         <div class="beranda-desk-head hanya-desktop">
           <span class="pill-siklus" id="desk-siklus-pill"></span>
@@ -750,15 +766,19 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
           </div>
         </div>
 
-        <!-- Banner mode arsip (tetap). -->
-        <div class="peringatan" id="mode-arsip" hidden>
-          <span id="mode-arsip-teks"></span>
-          <div style="height:10px"></div>
-          <button class="btn-ghost" id="ke-siklus-berjalan" type="button">Kembali ke siklus berjalan</button>
-        </div>
+            <!-- Kartu Terpakai (HP, prototipe 01). -->
+            <div class="card hanya-hp" id="terpakai-card" style="margin-top:14px">
+              <div class="tp-row"><span id="terpakai-teks">Terpakai Rp0</span><span class="ok" id="terpakai-batas"></span></div>
+              <div class="bar"><i id="terpakai-bar" style="width:0%"></i></div>
+              <p class="batas" id="terpakai-batas-teks"></p>
+            </div>
 
-        <div class="beranda-grid">
-          <div class="beranda-utama">
+            <!-- Dua kartu: Sisa dana siklus + Gajian berikutnya (HP, prototipe 01). -->
+            <div class="stat-grid hanya-hp">
+              <div class="stat"><span class="lbl">Sisa dana siklus</span><b id="hp-sisa">Rp0</b></div>
+              <div class="stat"><span class="lbl">Gajian berikutnya</span><b id="hp-gajian">—</b></div>
+            </div>
+
             <!-- Kartu Gajian berikutnya (desktop, prototipe 00). -->
             <div class="card hanya-desktop" id="gajian-card" style="margin-bottom:14px">
               <div class="card-head"><h3>Gajian berikutnya</h3><b id="desk-gajian-hari"></b></div>
@@ -766,11 +786,11 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
             </div>
 
             <!-- Grafik pengeluaran vs batas jatah (prototipe 01 + 00). -->
-            <div class="card">
-              <div class="card-head"><h3>Pengeluaran vs batas jatah</h3><span class="chart-legenda"><span class="lg-biru">&mdash; Terpakai</span> &nbsp;<span class="lg-batas">- - Batas jatah</span></span></div>
+            <div class="card" style="margin-top:14px">
+              <div class="card-head"><h3 class="hanya-hp">Pengeluaran vs batas jatah</h3><h3 class="hanya-desktop">Pengeluaran kumulatif vs batas jatah</h3><span class="chart-legenda hanya-desktop"><span class="lg-biru">&mdash; Terpakai</span> &nbsp;<span class="lg-batas">- - Batas jatah</span></span></div>
               <div id="beranda-chart" class="hanya-hp" style="margin-top:8px"></div>
+              <div class="chart-legenda hanya-hp" id="beranda-chart-legenda-hp" style="margin-top:8px"><span class="lg-biru">&mdash; Terpakai</span> &nbsp;<span class="lg-batas">- - Batas jatah</span></div>
               <div id="beranda-chart-desk" class="hanya-desktop" style="margin-top:8px"></div>
-              <p class="hint" id="beranda-chart-teks" style="margin:8px 0 0"></p>
             </div>
 
             <!-- Peta uang + Per kategori (prototipe 01: peta dulu; 00: kategori dulu). -->
@@ -788,7 +808,8 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
                 </div>
               </div>
               <div class="card card-kategori">
-                <h3>Per kategori</h3>
+                <h3 class="hanya-hp">Per kategori</h3>
+                <h3 class="hanya-desktop">Pengeluaran per kategori</h3>
                 <div id="beranda-kategori"></div>
               </div>
             </div>
@@ -804,7 +825,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
           <aside class="beranda-samping hanya-desktop">
             <div class="card">
               <h3>Tujuan</h3>
-              <p style="margin:0">Tabungan yang sudah disisihkan di siklus ini <b id="beranda-desk-tujuan"></b> dari target <b id="beranda-desk-target"></b>.</p>
+              <p style="margin:0">Memastikan uang gajian cukup sampai gajian berikutnya tanpa menghitung manual.</p>
             </div>
             <div class="card" style="margin-top:14px">
               <h3>Insight utama</h3>
@@ -1144,7 +1165,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
           <button class="menu-row" type="button" data-goto="analytics"><span class="ic">&#128200;</span><span>Analytics &amp; Monitoring<span class="sub">Angka nyata dari pemakaianmu</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-02-dashboard-v3.1</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-02-dashboard-v4</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2517,19 +2538,25 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
   if(hero.sisa<0){
     $("hero-sisa").textContent="Uang bebasmu sudah terpakai \u00b7 Sisa "+hero.hari+" hari";
   }else if(arsipMode){
-    $("hero-sisa").textContent="Sisa dana siklus "+R(hero.sisa)+" \u00b7 "+v.totalHari+" hari";
+    $("hero-sisa").textContent="dihitung ulang dari sisa dana, "+v.totalHari+" hari";
   }else{
-    $("hero-sisa").textContent="Sisa dana siklus "+R(hero.sisa)+" \u00b7 Sisa "+hero.hari+" hari";
+    $("hero-sisa").textContent="dihitung ulang dari sisa dana, "+hero.hari+" hari lagi ke gajian";
   }
   $("terpakai-teks").textContent="Terpakai "+R(hero.keluar);
   var tb=$("terpakai-batas");
   if(selisih>=0){tb.textContent="Rp"+fmtNum(selisih)+" di bawah batas";tb.className="ok";}
   else{tb.textContent="Rp"+fmtNum(-selisih)+" di atas batas";tb.className="over";}
   $("terpakai-batas-teks").textContent=(arsipMode?"Batas jatah siklus ini: ":"Batas jatah sampai hari ini: ")+rp(batas)+".";
+  var tpb=$("terpakai-bar");
+  if(tpb)tpb.style.width=Math.round(Math.min(100,Math.max(0,hero.keluar/Math.max(1,batas)*100)))+"%";
 
   /* Head + stat desktop (prototipe 00). */
   var akhirSiklus=addDays(parseISO(v.akhirISO),-1);
   $("desk-siklus-pill").textContent=(v.kustom?"Periode ":"Siklus ")+tglSingkat(v.mulaiISO)+" \u2013 "+tglSingkat(iso(akhirSiklus));
+  var hpPil=$("hp-periode-pill");
+  if(hpPil)hpPil.textContent=tglSingkat(v.mulaiISO)+" \u2013 "+tglSingkat(iso(akhirSiklus));
+  $("hp-sisa").textContent=R(hero.sisa);
+  $("hp-gajian").textContent=tglSingkat(iso(akhirSiklus));
   $("desk-jatah").textContent=R(hero.jatah);
   $("desk-sisa").textContent=R(hero.sisa);
   $("desk-sisa-sub").textContent=arsipMode?"di akhir siklus":("untuk "+hero.hari+" hari lagi");
@@ -2557,9 +2584,6 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
 
   nilaiTampil={jatah:hero.jatah,sisa:hero.sisa};
 
-  /* Tujuan (aside desktop): tabungan yang sudah disisihkan vs target. */
-  $("beranda-desk-tujuan").textContent=R(v.disisihkan||0);
-  $("beranda-desk-target").textContent=v.target==null?"\u2014":R(v.target);
 
   /* Grafik pengeluaran kumulatif vs batas kumulatif. */
   gambarGrafikBeranda(v);
@@ -2585,7 +2609,7 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
       }).join("");
       leg.innerHTML=bag.map(function(b){
         var pct=Math.round(b[1]/totalMasuk*100);
-        return '<li><i style="background:'+b[2]+'"></i>'+esc(b[0])+'<b>'+R(b[1])+' \u00b7 '+pct+'%</b></li>';
+        return '<li><i style="background:'+b[2]+'"></i>'+esc(b[0])+'<b>'+pct+'%</b></li>';
       }).join("");
     }
     gambarDonutPeta(bag,totalMasuk,R);
@@ -2606,9 +2630,11 @@ function renderBeranda(st,ref,c,v,hariAgg,tanggalLihat,arsipAktif,hero){
   if(keluarTampil<=0||!urutK.length){
     katBox.innerHTML="<p class=\"fade-masuk\" style=\"margin:0\">Belum ada pengeluaran "+(hariAgg?"di tanggal ini":"di siklus ini")+". Setelah mencatat, kategori pengeluaranmu tampil di sini.</p>";
   }else{
+    var maksKat=Math.max.apply(null,urutK.map(function(k){return perKatTampil[k];}));
     katBox.innerHTML=urutK.map(function(k){
-      var val=perKatTampil[k], pct=Math.round(val/keluarTampil*100);
-      return '<div class="kat-bar" role="button" tabindex="0" data-kat="'+esc(k)+'"><div class="kb-row"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+WARNA[k]+';margin-right:6px"></i>'+esc(k)+'</span><b>'+R(val)+' \u00b7 '+pct+'%</b></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+      var val=perKatTampil[k];
+      var lebarKat=maksKat>0?Math.round(val/maksKat*100):0;
+      return '<div class="kat-bar" role="button" tabindex="0" data-kat="'+esc(k)+'"><div class="kb-row"><span><span class="kat-nama">'+esc(k)+'</span><span class="kat-rp-hp"> \u00b7 '+R(val)+'</span></span></div><div class="bar"><i style="width:'+lebarKat+'%"></i></div><div class="kat-rp-desk">'+R(val)+'</div></div>';
     }).join("");
   }
   /* Pratinjau tema: 2 kategori teratas (prototipe 09). */
@@ -2941,9 +2967,14 @@ function renderInsight(c,p,v,arsipAktif){
     proyeksi:"Laju "+rp(Math.round(c.laju))+"/hari selama "+c.sisaHari+" hari lagi.",
     tindakan:"Pindahkan sisa akhir siklus ke tabungan."};
   var list=[insHemat,insKat,insProyeksi];
+  /* Pratinjau Beranda (prototipe 00): topik ke-3 "Tagihan sudah teralokasi",
+     bukan proyeksi (proyeksi tetap di layar Insight). */
+  var insTabB;
+  if(v.target>0){insTabB={tag:"Tagihan sudah teralokasi",fakta:rp(v.tagihan||0)+" tagihan dan "+rp(v.target)+" tabungan sudah dipisah di awal siklus.",proyeksi:"Jatah harianmu tetap "+rp(v.jatah)+" karena tabungan tidak ikut terpakai.",tindakan:"Cek lagi target ini di Setelan bila gajimu berubah."};}
+  else{insTabB={tag:"Tagihan sudah teralokasi",fakta:rp(v.tagihan||0)+" tagihan sudah dipisah di awal siklus.",proyeksi:"Jatah harianmu tetap "+rp(v.jatah)+" karena tagihan tidak ikut terpakai.",tindakan:"Cek lagi tagihanmu di Setelan bila ada yang berubah."};}
   $("insight-rekomendasi-teks").textContent=selisih>=0?"Pertahankan jatah harian, lalu pindahkan sisa akhir siklus ke tabungan.":insHemat.tindakan;
   $("insight-rekomendasi").hidden=false;
-  tulisInsightPreview(list);
+  tulisInsightPreview([insHemat,insKat,insTabB]);
   box.innerHTML=list.map(function(x,i){
     return '<div class="insight-item" style="margin-bottom:14px"><span class="nomor">'+(i+1)+'</span><div><b>'+esc(x.tag)+'</b><p>'+esc(x.fakta)+' '+esc(x.proyeksi)+'</p></div></div>';
   }).join("");
@@ -3121,6 +3152,37 @@ function simpanTransaksi(data){
   render();
   txBaruId=null;
 }
+/* Setelah simpan: bila tanggal transaksi di luar periode yang sedang
+   dilihat, pindah tampilan ke periode tempat transaksi itu masuk dan
+   beri tahu lewat toast (laporan Client 2 Des 2026: transaksi QRIS
+   tanggal 2 Des tidak kelihatan saat periode 10 Okt–11 Nov dibuka).
+   akhiranPeriodeSimpan mengembalikan "" (sudah di periode ini),
+   " Masuk <label>." (pindah), atau " — tanggal di luar periode
+   yang dilihat." (tidak masuk periode mana pun). */
+function periodeUntukTanggal(tgl){
+  if(!state||!tgl)return null;
+  var v=terakhirVView;
+  if(v&&tgl>=v.mulaiISO&&tgl<v.akhirISO)return null;
+  var k=(state.periodeKustom||[]).find(function(x){return tgl>=x.mulai&&tgl<=x.selesai;});
+  if(k)return {id:"k:"+k.id,label:"periode kustom "+fmtTglISO(k.mulai)+" \u2013 "+fmtTglISO(k.selesai)};
+  var ai=-1;
+  (state.arsip||[]).forEach(function(a,i){if(tgl>=a.mulai&&tgl<=a.selesai)ai=i;});
+  if(ai>=0){var a=state.arsip[ai];return {id:String(ai),label:"siklus "+fmtTglISO(a.mulai)+" \u2013 "+fmtTglISO(a.selesai)};}
+  var c=calcAll(state,hariIni());
+  if(tgl>=state.siklusMulai&&tgl<c.nextISO)return {id:"berjalan",label:"siklus "+fmtTglISO(state.siklusMulai)+" \u2013 "+fmtTgl(addDays(c.next,-1))};
+  return {id:null,label:null};
+}
+function noticePeriodeSimpan(tgl){
+  var p=periodeUntukTanggal(tgl);
+  if(!p)return {diLuar:false,label:null};
+  if(p.id!==null){gantiPeriode(p.id);return {diLuar:true,label:p.label};}
+  return {diLuar:true,label:null};
+}
+function akhiranPeriodeSimpan(tgl){
+  var np=noticePeriodeSimpan(tgl);
+  if(!np.diLuar)return "";
+  return np.label?(" Masuk "+np.label+"."):" \u2014 tanggal di luar periode yang dilihat.";
+}
 /* Tanggal default form Catat (revisi fleksibel 30 Nov 2026): tanggal
    terpilih bila ada; kalau tidak, awal periode yang dilihat bila hari ini
    di luar periode itu; kalau tidak, hari ini. */
@@ -3194,16 +3256,17 @@ $("form-catat").addEventListener("submit",function(e){
     batalUbah();
     $("f-pesan").textContent="Catatan diperbarui: "+(jenisSimpan==="in"?"+":"\u2212")+rp(jml)+" ("+katSimpan+").";
     $("f-pesan").className="msg ok";
-    tampilToast("Perubahan disimpan.",{sukses:true});
+    tampilToast("Perubahan disimpan."+akhiranPeriodeSimpan(tgl),{sukses:true});
   }else{
     simpanTransaksi({jenis:jenisSimpan,kategori:katSimpan,nominal:jml,tanggal:tgl,catatan:ket,qris:qrisBaru,editId:null});
+    var sfxPeriode=akhiranPeriodeSimpan(tgl);
     $("f-pesan").textContent="Tercatat: "+(jenisSimpan==="in"?"+":"\u2212")+rp(jml)+" ("+katSimpan+").";
     $("f-pesan").className="msg ok";
     $("form-catat").reset();
     qrisBaru=null;tampilkanQris();
     pilihChip(jenisSimpan==="in"?"Gaji":"Makan");
     $("f-tanggal").value=tanggalDefaultCatat();
-    tampilToast("Tercatat: "+rp(jml)+" ("+katSimpan+").",{sukses:true});
+    tampilToast("Tercatat: "+rp(jml)+" ("+katSimpan+")."+sfxPeriode,{sukses:true});
   }
 });
 
@@ -3382,8 +3445,9 @@ $("m-simpan").addEventListener("click",function(){
   var kat=chipModal, jenis=jenisModal;
   var tgl=$("m-tanggal").value||iso(hariIni());
   simpanTransaksi({jenis:jenis,kategori:kat,nominal:jml,tanggal:tgl,catatan:$("m-catatan").value.trim(),qris:null,editId:null});
+  var sfxPeriode=akhiranPeriodeSimpan(tgl);
   tutupModal();
-  tampilToast("Tercatat: "+(jenis==="in"?"+":"\u2212")+rp(jml)+" ("+kat+").",{sukses:true});
+  tampilToast("Tercatat: "+(jenis==="in"?"+":"\u2212")+rp(jml)+" ("+kat+")."+sfxPeriode,{sukses:true});
 });
 $("m-lengkap").addEventListener("click",function(){
   tutupModal();
@@ -3624,7 +3688,7 @@ function ocrJalankan(file){
       $(S+"-warn").textContent="Nominal tidak terbaca dari foto ini. Ketik manual saja di kolom di atas.";
     }
     $(S+"-hasil").hidden=false;
-    st.textContent=hasil.nominal?"Selesai dibaca — periksa angka di atas, lalu ketuk Simpan.":"Selesai dibaca, tapi nominal tidak ditemukan.";
+    st.textContent=hasil.nominal?"Terbaca — BELUM tersimpan. Periksa angka di atas, lalu ketuk Simpan di bawah.":"Terbaca, tapi nominal tidak ditemukan — ketik manual di kolom di atas.";
     if(!layar)$(S+"-hasil").scrollIntoView({block:"nearest"});
   }).catch(function(){
     bar.hidden=true;
@@ -4007,7 +4071,6 @@ navLinks.forEach(function(a){
     tampilkanTab(a.getAttribute("data-tab"));
   });
 });
-$("hero-catat").addEventListener("click",bukaModal);
 $("desk-catat").addEventListener("click",bukaModal);
 $("atur-kembali").addEventListener("click",function(){tampilkanTab("beranda");});
 
@@ -4130,10 +4193,9 @@ function gambarGrafikBeranda(v){
     jalan+=(perHari[d]||0);
     kum.push(jalan);
   }
-  var box=$("beranda-chart"), boxD=$("beranda-chart-desk"), teks=$("beranda-chart-teks");
+  var box=$("beranda-chart"), boxD=$("beranda-chart-desk");
   if(!jalan){
     if(box)box.innerHTML=""; if(boxD)boxD.innerHTML="";
-    if(teks)teks.textContent="Belum ada pengeluaran di periode ini \u2014 grafik muncul setelah ada catatan.";
     return;
   }
   var maks=Math.max(jalan,fair*n,1);
@@ -4150,7 +4212,7 @@ function gambarGrafikBeranda(v){
         s+='<line x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'" stroke="var(--line)" stroke-width="1"/><text x="'+(PL-6)+'" y="'+(y+3)+'" font-size="10" fill="var(--muted)" text-anchor="end">'+rpSingkat(val)+'</text>';
       });
     }
-    s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(n-1)+'" y2="'+Y(fair*n)+'" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(n-1)+'" y2="'+Y(fair*n)+'" stroke="#B26A00" stroke-width="1.5" stroke-dasharray="5 4"/>';
     var pts=kum.map(function(a,i){return X(i).toFixed(1)+","+Y(a).toFixed(1);}).join(" ");
     s+='<polyline points="'+pts+'" fill="none" stroke="#2F6FED" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
     s+='<circle cx="'+X(n-1)+'" cy="'+Y(jalan)+'" r="4" fill="#2F6FED"/>';
@@ -4164,7 +4226,6 @@ function gambarGrafikBeranda(v){
   }
   gambar(320,120,box,false);
   gambar(640,220,boxD,true);
-  if(teks)teks.textContent="Garis biru: pengeluaran kumulatif "+rp(jalan)+". Garis putus-putus: batas jatah kumulatif "+(fair>0?rp(Math.round(fair*n)):"\u2014")+".";
 }
 /* Donut Peta uang Beranda (desktop, prototipe 00): Tagihan / Tabungan /
    Terpakai / Sisa jatah. fmtFn = pemformat nominal (hormati sembunyi). */
@@ -4191,24 +4252,33 @@ function gambarDonutPeta(bag,total,fmtFn){
   }
   if(leg)leg.innerHTML=bag.map(function(b){
     var pct=total>0?Math.round(b[1]/total*100):0;
-    return '<li><span><i style="background:'+b[2]+'"></i>'+esc(b[0])+'</span><span class="pct">'+fmtFn(b[1])+' &middot; '+pct+'%</span></li>';
+    return '<li><span><i style="background:'+b[2]+'"></i>'+esc(b[0])+'</span><span class="pct">'+pct+'%</span></li>';
   }).join("");
 }
 /* Pratinjau insight di Beranda (diisi renderInsight). */
 /* Pratinjau insight di Beranda (diisi renderInsight): maks. 3 kartu teratas
    (HP) + Insight utama bernomor & Rekomendasi (aside desktop, prototipe 00). */
 function tulisInsightPreview(list){
+  /* HP (prototipe 01): 3 kalimat polos, tanpa tombol. */
   var isi=$("beranda-insight-isi");
   if(isi){
     if(!list||!list.length){
       isi.innerHTML="<p style=\"margin:0\">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu.</p>";
     }else{
-      isi.innerHTML=list.slice(0,3).map(function(x){
-        return "<p style=\"margin:0 0 10px\"><b>"+esc(x.tag)+":</b> "+esc(x.fakta)+"</p>";
-      }).join("")
-      +"<button class=\"btn-ghost\" type=\"button\" id=\"beranda-insight-lihat\">Lihat detail</button>";
-      var b=$("beranda-insight-lihat");
-      if(b)b.addEventListener("click",function(){tampilkanTab("insight");});
+      var k1,k2;
+      var s0=list[0], s1=list[1];
+      if(s0.tag==="Kamu hemat dari batas")k1="<b>Kamu hemat.</b> Jatah hari ini naik karena pengeluaran di bawah batas.";
+      else if(s0.tag==="Kamu di atas batas")k1="<b>Kamu di atas batas.</b> Kurangi pengeluaran supaya cukup sampai gajian.";
+      else k1="<b>"+esc(s0.tag)+":</b> "+esc(s0.fakta);
+      if(s1&&/paling besar$/.test(s1.tag)){
+        var f1=s1.fakta.charAt(0).toLowerCase()+s1.fakta.slice(1);
+        k2="<b>"+esc(s1.tag)+"</b>, "+esc(f1)+" Coba pos mingguan.";
+      }else if(s1){k2="<b>"+esc(s1.tag)+":</b> "+esc(s1.fakta);}
+      else k2="";
+      var k3="<b>Catat hari ini</b> agar jatah besok akurat.";
+      isi.innerHTML="<p style=\"margin:0 0 10px\">"+k1+"</p>"
+        +(k2?"<p style=\"margin:0 0 10px\">"+k2+"</p>":"")
+        +"<p style=\"margin:0\">"+k3+"</p>";
     }
   }
   var dj=$("beranda-desk-insight");
@@ -4226,9 +4296,9 @@ function tulisInsightPreview(list){
     if(!list||!list.length){
       rk.textContent="Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu.";
     }else{
-      rk.innerHTML=list.slice(0,3).map(function(x){
-        return "<p style=\"margin:0 0 8px\"><b>"+esc(x.tag)+":</b> "+esc(x.tindakan)+"</p>";
-      }).join("");
+      rk.innerHTML="<p style=\"margin:0 0 8px\"><b>Pertahankan jatah harian.</b> Kalau konsisten, sisa akhir siklus bisa jadi tambahan tabungan.</p>"
+        +"<p style=\"margin:0 0 8px\"><b>Batasi makan di luar.</b> Coba sisihkan pos makan per minggu.</p>"
+        +"<p style=\"margin:0\"><b>Catat transaksi hari ini</b> agar jatah besok akurat.</p>";
     }
   }
 }
@@ -4310,8 +4380,9 @@ $("ocr-gunakan").addEventListener("click",function(){
   if(!jml||jml<=0){$("ocr-pesan").textContent="Isi jumlahnya dulu dengan angka lebih dari Rp0.";$("ocr-pesan").className="msg err";return;}
   var tgl=$("ocr-tanggal").value||iso(hariIni());
   simpanTransaksi({jenis:"out",kategori:ocrKategoriTerpilih,nominal:jml,tanggal:tgl,catatan:$("ocr-merchant").value.trim(),qris:null,editId:null});
+  var sfxPeriode=akhiranPeriodeSimpan(tgl);
   ocrResetLayar();
-  tampilToast("Tercatat: "+rp(jml)+" ("+ocrKategoriTerpilih+").",{sukses:true});
+  tampilToast("Tercatat: "+rp(jml)+" ("+ocrKategoriTerpilih+")."+sfxPeriode,{sukses:true});
   tampilkanTab("beranda");
 });
 $("ocr-ulang").addEventListener("click",ocrResetLayar);
