@@ -458,44 +458,32 @@ ul.riwayat .tx-nom.in{color:var(--green)}
 .auth-seg button{flex:1;background:none;border:0;padding:11px;font-weight:700;
   color:var(--muted);cursor:pointer;border-radius:11px}
 .auth-seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
-/* ---------- Deck kartu auth ala Atelier (v5.6, 3 Des 2026) ----------
-   Dua kartu (Masuk / Daftar) bertumpuk 3D dalam satu deck. Kartu depan
-   bisa di-drag (swipe) untuk shuffle ke kartu belakang; klik kartu
-   belakang, tab di atas deck, atau seg di dalam kartu juga menukar.
-   Animasi busur 580ms (lift + settle). Semua transform digerakkan lewat
-   CSS custom property yang di-set JS (compositor, tanpa layout thrash).
+/* ---------- Kartu auth flip 3D (v6.1, 3 Des 2026) ----------
+   Satu kartu, dua sisi (Masuk / Daftar) — referensi: CodePen "Login
+   with flip 3d animation", Tutorialzine "Apple-like Login Form",
+   Coding Stella "3D Login and Sign Up Form". Tidak ada lagi kartu
+   belakang yang mengintip (ARIEF komplain 2x). Tukar via tab di atas
+   kartu atau seg di dalam kartu; flip-nya rotateY 0.7s.
    Warna tetap Sisa: teal #0F766E, cream #F6F4EE, ink #17231C. */
 #auth{perspective:1200px}
-.auth-deck{position:relative;display:grid;max-width:480px;margin:36px auto 0;
-  perspective:1200px;padding-bottom:32px;
+.auth-deck{position:relative;max-width:480px;margin:36px auto 0;
+  perspective:1200px;
   transform:rotateX(var(--deck-py,0deg)) rotateY(var(--deck-px,0deg));
   transition:transform .35s ease-out}
+.flip-dalam{position:relative;display:grid;transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.34,1.3,.5,1)}
+.auth-deck[data-depan="daftar"] .flip-dalam{transform:rotateY(180deg)}
 .auth-deck-card{grid-area:1/1;position:relative;min-width:0;
-  transition:transform .58s cubic-bezier(.22,1.25,.36,1),opacity .58s ease;
-  will-change:transform;touch-action:pan-y}
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-belakang{transform:rotateY(180deg)}
 .auth-deck .auth-card{margin-top:0;height:100%}
-.auth-deck[data-depan="masuk"] #login,
-.auth-deck[data-depan="daftar"] #buat-akun{
-  transform:translate3d(var(--dx,0px),var(--dy,0px),0) rotate(var(--rot,0deg)) scale(var(--skala,1));
-  z-index:2}
-.auth-deck[data-depan="masuk"] #buat-akun{
-  transform:translate3d(8px,32px,-30px) rotate(-1deg) scale(.98);
-  z-index:1;pointer-events:none}
-.auth-deck[data-depan="daftar"] #login{
-  transform:translate3d(-8px,32px,-30px) rotate(1deg) scale(.98);
-  z-index:1;pointer-events:none}
-.auth-deck[data-depan="masuk"] #buat-akun .auth-card>*,
-.auth-deck[data-depan="daftar"] #login .auth-card>*{visibility:hidden}
-.auth-deck-card.deck-keluar{z-index:3 !important}
-.auth-deck.deck-dragging .auth-deck-card{transition:none}
-.auth-deck.deck-spring .auth-deck-card{transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
 .deck-tab{position:absolute;top:-14px;left:50%;transform:translateX(-50%);
   z-index:3;background:#0F766E;color:#fff;border:0;border-radius:99px;
   padding:8px 18px;font-weight:800;font-size:.85rem;cursor:pointer;
   box-shadow:0 4px 14px rgba(15,118,110,.35);white-space:nowrap}
 .deck-tab:active{transform:translateX(-50%) scale(.96)}
 @media (prefers-reduced-motion: reduce){
-  .auth-deck,.auth-deck-card{transition:none}
+  .auth-deck,.flip-dalam{transition:none}
   .deck-tab{transition:none}
 }
 
@@ -766,7 +754,7 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-03-dashboard-v6.0</div>
+      <div style="margin-top:8px">Versi 2026-12-03-dashboard-v6.1</div>
     </div>
   </aside>
 
@@ -787,7 +775,8 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
     <section id="auth" hidden>
       <div id="auth-deck" class="auth-deck" data-depan="masuk" hidden>
         <button type="button" id="deck-tab" class="deck-tab" aria-label="Tukar ke Daftar">Daftar</button>
-      <div id="buat-akun" class="auth-deck-card" data-kartu="daftar" hidden>
+      <div class="flip-dalam">
+      <div id="buat-akun" class="auth-deck-card flip-belakang" data-kartu="daftar" hidden>
         <div class="auth-card">
           <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#0F766E" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#0F766E"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
           <h1 class="auth-judul">Sisa</h1>
@@ -814,7 +803,7 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
           <p class="auth-privasi">Akunmu disimpan aman di Supabase.</p>
         </div>
       </div>
-      <div id="login" class="auth-deck-card" data-kartu="masuk" hidden>
+      <div id="login" class="auth-deck-card flip-muka" data-kartu="masuk" hidden>
         <div class="auth-card">
           <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#0F766E" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#0F766E"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
           <h1 class="auth-judul">Sisa</h1>
@@ -842,6 +831,7 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
           <p class="demo-link">Belum siap? <button id="demo-dari-masuk" type="button">Coba mode demo tanpa akun</button></p>
           <p class="auth-privasi">Login aman memakai Supabase Auth.</p>
         </div>
+      </div>
       </div>
       </div>
     </section>
@@ -1363,7 +1353,7 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-03-dashboard-v6.0</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-03-dashboard-v6.1</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -4857,23 +4847,20 @@ $("auth-ke-masuk").addEventListener("click",tampilkanLogin);
 $("auth-ke-daftar").addEventListener("click",tampilkanBuatAkun);
 $("auth-ke-masuk-2").addEventListener("click",tampilkanLogin);
 $("auth-ke-daftar-2").addEventListener("click",tampilkanBuatAkun);
-/* ---------- Deck kartu auth ala Atelier (v5.6, 3 Des 2026) ----------
-   Dua kartu (Masuk / Daftar) bertumpuk 3D. Kartu depan bisa di-drag
-   (swipe) untuk shuffle ke kartu belakang; klik kartu belakang, tab di
-   atas deck, atau seg di dalam kartu juga menukar. Animasi busur 580ms
-   (lift + settle); drag pendek -> spring-back. Transform digerakkan
-   lewat CSS custom property yang di-set JS (compositor).
+/* ---------- Kartu auth flip 3D (v6.1, 3 Des 2026) ----------
+   Satu kartu, dua sisi (Masuk / Daftar). Tukar via tab di atas kartu
+   atau seg di dalam kartu; flip-nya transisi CSS rotateY 0.7s pada
+   .flip-dalam (data-depan="daftar" -> rotateY 180deg). Tidak ada drag,
+   tidak ada kartu belakang yang mengintip.
    Hormati prefers-reduced-motion: tanpa animasi, tukar instan. */
-var DECK_DUR=580;
 var deckEl=$("auth-deck");
 var deckTab=$("deck-tab");
-var deckAnimasi=false, deckAnimId=0, deckDrag=null, deckTertunda=null, deckTerakhirDrag=0;
 var REDUCED_MOTION=false;
 try{REDUCED_MOTION=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
 function deckKartu(mana){return $(mana==="masuk"?"login":"buat-akun");}
 function deckDepan(){return deckEl?deckEl.dataset.depan||"masuk":"masuk";}
 function deckBelakang(mana){return mana==="masuk"?"daftar":"masuk";}
-/* Sinkronkan inert (kartu belakang tak bisa di-tab) + label tab. */
+/* Sinkronkan inert (sisi belakang tak bisa di-tab) + label tab. */
 function sinkronDeck(){
   if(!deckEl)return;
   var depan=deckDepan(), belakang=deckBelakang(depan);
@@ -4885,137 +4872,18 @@ function sinkronDeck(){
     deckTab.setAttribute("aria-label","Tukar ke "+(belakang==="masuk"?"Masuk":"Daftar"));
   }
 }
-/* Transform belakang tiap kartu — HARUS sama persis dengan CSS. */
-function deckTransformBelakang(mana){
-  return mana==="masuk"
-    ? "translate3d(-8px, 32px, -30px) rotate(1deg) scale(0.98)"
-    : "translate3d(8px, 32px, -30px) rotate(-1deg) scale(0.98)";
-}
-function bersihkanDeckVar(){
-  ["login","buat-akun"].forEach(function(id){
-    var k=$(id);if(!k)return;
-    k.style.removeProperty("--dx");k.style.removeProperty("--dy");
-    k.style.removeProperty("--rot");k.style.removeProperty("--skala");
-  });
-}
-function deckSelesai(keluar,id){
-  if(id!==deckAnimId)return;
-  keluar.classList.remove("deck-keluar");
-  bersihkanDeckVar();
-  deckAnimasi=false;
-  if(deckTertunda){var t=deckTertunda;deckTertunda=null;aturDeck(t,true);}
-}
-/* Tukar kartu depan. arah +1 = terbang ke kanan, -1 = ke kiri.
-   mulai = transform awal kartu keluar (dari drag); kosong = posisi depan. */
+/* Tukar sisi depan (flip). CSS yang menganimasikan rotateY. */
 function tukarDeck(arah,animasi,mulai){
-  if(!deckEl||deckAnimasi)return;
-  var depan=deckDepan(), belakang=deckBelakang(depan);
-  var keluar=deckKartu(depan), masuk=deckKartu(belakang);
-  if(!keluar||!masuk)return;
-  if(animasi===undefined)animasi=true;
-  if(REDUCED_MOTION)animasi=false;
-  deckEl.dataset.depan=belakang;
+  if(!deckEl)return;
+  deckEl.dataset.depan=deckBelakang(deckDepan());
   sinkronDeck();
-  if(!animasi){bersihkanDeckVar();return;}
-  deckAnimasi=true;
-  var id=++deckAnimId;
-  keluar.classList.add("deck-keluar");
-  var a=arah>=0?1:-1;
-  var mulaiTf=mulai||"translate3d(0px, 0px, 0) rotate(0deg) scale(1)";
-  var anim=keluar.animate([
-    {transform:mulaiTf,opacity:1,offset:0},
-    {transform:"translate3d("+(a*30)+"px, -30px, 0) rotate("+(a*6)+"deg) scale(1.03)",opacity:1,offset:0.35},
-    {transform:"translate3d("+(a*120)+"%, -18px, 0) rotate("+(a*14)+"deg) scale(1)",opacity:0.85,offset:0.72},
-    {transform:deckTransformBelakang(depan),opacity:1,offset:1}
-  ],{duration:DECK_DUR,easing:"cubic-bezier(.22,.9,.3,1)",fill:"forwards"});
-  anim.onfinish=function(){try{anim.cancel();}catch(e){} deckSelesai(keluar,id);};
-  setTimeout(function(){
-    if(id!==deckAnimId)return;
-    try{anim.cancel();}catch(e){}
-    deckSelesai(keluar,id);
-  },DECK_DUR+150);
 }
-/* Atur kartu depan (dipanggil tampilkanLogin / tampilkanBuatAkun).
-   Bila sedang beranimasi, antrekan targetnya (hindari seg vs deck beda). */
+/* Atur sisi depan (dipanggil tampilkanLogin / tampilkanBuatAkun). */
 function aturDeck(mana,animasi){
   if(!deckEl)return;
   if(deckDepan()===mana){sinkronDeck();return;}
-  if(deckAnimasi){deckTertunda=mana;return;}
-  tukarDeck(1,animasi);
-}
-/* Spring-back: kembalikan kartu depan ke posisi semula. */
-function deckSpringBack(){
-  if(!deckEl)return;
-  deckEl.classList.remove("deck-dragging");
-  deckEl.classList.add("deck-spring");
-  bersihkanDeckVar();
-  setTimeout(function(){if(deckEl)deckEl.classList.remove("deck-spring");},420);
-}
-/* --- Drag kartu depan (pointer events; sentuh + mouse). --- */
-function deckPointerDown(e){
-  if(!deckEl||deckAnimasi)return;
-  if(e.pointerType==="mouse"&&e.button!==0)return;
-  var kartu=deckKartu(deckDepan());
-  if(!kartu||!kartu.contains(e.target))return;
-  if(e.target.closest("input,textarea,select,button,a,label"))return;
-  deckDrag={x0:e.clientX,y0:e.clientY,dx:0,dy:0,aktif:false};
-  try{kartu.setPointerCapture(e.pointerId);}catch(err){}
-}
-function deckPointerMove(e){
-  if(!deckDrag)return;
-  var dx=e.clientX-deckDrag.x0, dy=e.clientY-deckDrag.y0;
-  if(!deckDrag.aktif){
-    if(Math.abs(dx)>=8&&Math.abs(dx)>Math.abs(dy)){deckDrag.aktif=true;}
-    else if(Math.abs(dy)>=10){deckDrag=null;return;} /* scroll vertikal: biarkan browser */
-    else return;
-  }
-  deckDrag.dx=dx;deckDrag.dy=dy;
-  var kartu=deckKartu(deckDepan());
-  if(!kartu)return;
-  deckEl.classList.add("deck-dragging");
-  var rot=Math.max(-10,Math.min(10,dx*0.06));
-  kartu.style.setProperty("--dx",dx+"px");
-  kartu.style.setProperty("--dy",(dy*0.4)+"px");
-  kartu.style.setProperty("--rot",rot+"deg");
-  kartu.style.setProperty("--skala","1.02");
-}
-function deckPointerUp(e){
-  if(!deckDrag)return;
-  var d=deckDrag;deckDrag=null;
-  var kartu=deckKartu(deckDepan());
-  if(!kartu)return;
-  var ambang=Math.max(70,kartu.offsetWidth*0.22);
-  if(d.aktif&&Math.abs(d.dx)>=ambang){
-    deckTerakhirDrag=Date.now();
-    var mulai="translate3d("+d.dx+"px, "+(d.dy*0.4)+"px, 0) rotate("+(d.dx*0.06)+"deg) scale(1.02)";
-    deckEl.classList.remove("deck-dragging");
-    tukarDeck(d.dx>=0?1:-1,true,mulai);
-  }else{
-    if(d.aktif)deckTerakhirDrag=Date.now();
-    deckSpringBack();
-  }
-}
-function deckPointerCancel(e){
-  if(!deckDrag)return;
-  deckDrag=null;
-  deckSpringBack();
-}
-if(deckEl){
-  deckEl.addEventListener("pointerdown",deckPointerDown);
-  deckEl.addEventListener("pointermove",deckPointerMove);
-  deckEl.addEventListener("pointerup",deckPointerUp);
-  deckEl.addEventListener("pointercancel",deckPointerCancel);
-  /* Klik kartu belakang (area yang mengintip) -> bawa ke depan.
-     Klik elemen interaktif / kartu depan diabaikan; klik sesudah drag
-     juga diabaikan (sudah ditangani pointerup). */
-  deckEl.addEventListener("click",function(e){
-    if(deckAnimasi)return;
-    if(Date.now()-deckTerakhirDrag<200)return;
-    if(e.target.closest("button,input,select,textarea,a,label"))return;
-    var kartuDepan=deckKartu(deckDepan());
-    if(kartuDepan&&kartuDepan.contains(e.target))return;
-    tukarDeck(1,true);
-  });
+  deckEl.dataset.depan=mana;
+  sinkronDeck();
 }
 if(deckTab){
   deckTab.addEventListener("click",function(){tukarDeck(1,true);});
@@ -5026,7 +4894,6 @@ var deckParallaxAktif=false;
 try{deckParallaxAktif=window.matchMedia("(pointer: fine)").matches&&!REDUCED_MOTION;}catch(e){}
 if(deckEl&&deckParallaxAktif){
   deckEl.addEventListener("pointermove",function(e){
-    if(deckDrag||deckAnimasi)return;
     if(e.pointerType!=="mouse")return;
     var r=deckEl.getBoundingClientRect();
     var px=(e.clientX-(r.left+r.width/2))/r.width;
