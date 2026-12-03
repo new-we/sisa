@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Sisa — Aplikasi</title>
 <meta name="description" content="Sisa: perencana gajian. Isi gaji dan tanggal gajian, lihat jatah hari ini supaya cukup sampai gajian berikutnya.">
 <style>
@@ -282,7 +283,6 @@ ul.riwayat .tx-nom.in{color:var(--green)}
 .periode-row select{flex:1}
 .tgl-row{display:flex;gap:10px;align-items:center;margin-top:10px}
 .tgl-row input{flex:1}
-
 
 /* ---------- Beranda baru (prototipe Dashboard, 1 Des 2026) ---------- */
 .hanya-desktop{display:none!important}
@@ -581,6 +581,134 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
 .ak-label{flex:1;background:none;border:0;padding:0;font-size:.72rem;color:var(--muted);text-align:center;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ak-label small{display:block;font-weight:700;color:var(--ink)}
 
+/* ===== v5.5 — Port prototipe 7-nav (3 Des 2026) =====
+   Sidebar prototipe: 230px di desktop, bar atas horizontal di HP.
+   Kelas baru diambil dari prototipe; yang bertabrakan dengan kelas live
+   (.bar progress, .row flex) diberi nama baru (.alokasi-bar, .tx-row). */
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(max-width:1023px){
+  .shell{flex-direction:column}
+  /* Styling visual sidebar (navy/teks/ikon) hanya ada di blok
+     min-width:1024px aslinya — di HP sidebar jadi bar atas tanpa gaya
+     (latar transparan, nav block, ikon SVG raksasa). Lengkap di sini. */
+  .sidebar{display:flex;flex-direction:column;position:static;width:auto;height:auto;padding:14px 10px;background:var(--navy);color:#fff}
+  .sidebar .brand{font-size:1.25rem;padding:2px 10px 0;color:#fff}
+  .sidebar .brand-sub{padding:0 10px 10px;color:#9db1d6}
+  .sidebar nav{display:flex;flex-direction:row;overflow-x:auto;margin-top:10px}
+  .sidebar nav a{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 12px;border-radius:12px;color:#c6d4ec;font-weight:600;text-decoration:none}
+  .sidebar nav a svg{width:20px;height:20px;flex:none}
+  .sidebar nav a.on{background:var(--blue);color:#fff}
+  .sidebar .side-bawah{display:none}
+  .konten{padding:14px 16px 32px}
+}
+.app-head{display:none!important}
+.sidebar nav .nav-pemisah{height:1px;background:rgba(255,255,255,.18);margin:8px 6px}
+@media(max-width:1023px){.sidebar nav .nav-pemisah{width:1px;height:auto;margin:6px 4px}}
+/* --- Tata letak prototipe --- */
+.top5{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.grid5{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start}
+.col5{display:flex;flex-direction:column;gap:12px;min-width:0}
+@media(max-width:1000px){.grid5{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi .l{font-size:13px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:25px;font-weight:800;letter-spacing:-.02em;margin:2px 0}
+.kpi .v.big{color:var(--blue)}
+.kpi .how{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.kpi .how b{color:var(--ink)}
+.gaj5{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.gaj5 b{font-size:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.kpis,.two{grid-template-columns:1fr}}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.tx-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tx-row .d{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.tot{display:flex;justify-content:space-between;margin-top:8px;padding:10px 12px;border-radius:10px;font-weight:800}
+.tot-in{background:var(--green-soft);color:var(--green)}
+.tot-out{background:var(--yellow);color:var(--yellow-ink)}
+.tag5{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;background:var(--yellow);color:var(--yellow-ink)}
+.tag5.g{background:var(--green-soft);color:var(--green)}
+.tag5.r{background:var(--red-soft);color:var(--red)}
+.alokasi-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--track);margin:12px 0 8px}
+.alokasi-bar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.leg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:6px}
+.cat{margin:10px 0}
+.cat .t{display:flex;justify-content:space-between;font-size:13.5px}
+.cat .b{height:8px;border-radius:99px;background:var(--track);margin-top:4px;overflow:hidden}
+.cat .b i{display:block;height:100%;background:var(--blue)}
+.goal{background:var(--blue-soft);border-color:transparent}
+.ins{border:2px solid #e0a800}
+.rec{border:2px solid #e0a800;background:var(--yellow)}
+.ins li{list-style:none;margin:0 0 12px;display:flex;gap:10px}
+.ins ul,.rec ul{padding:0;margin:10px 0 0}
+.ins .i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.ins li b{display:block;font-size:14px}
+.ins li span{display:block;font-size:13px;color:var(--muted)}
+.rec li{font-size:13px;color:var(--muted)}
+.rec li{list-style:none;margin-bottom:8px}
+.rec li b{color:var(--ink)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.quick input,.quick select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-width:0}
+.quick input{flex:1 1 130px}
+.fld{margin:14px 0}
+.fld label{display:block;font-weight:700}
+.fld .h{font-size:12.5px;color:var(--muted);margin:0 0 6px}
+.fld input{width:100%}
+.pre{background:var(--blue-soft);border-radius:12px;padding:14px;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pre small{display:block;color:var(--muted);font-size:12px}
+.pre b{font-size:20px}
+.pre .f{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+.acts{display:flex;gap:8px;justify-content:flex-end}
+.stack{display:flex;flex-direction:column;gap:12px;max-width:820px}
+.eq{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.eq small{display:block;color:var(--muted);font-size:12px}
+.eq b{font-size:20px}
+.eq>span{color:var(--muted);font-size:20px}
+.eq .r b{color:var(--blue);font-size:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.stats.s3{grid-template-columns:repeat(3,1fr)}
+.stats div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stats small{display:block;color:var(--muted);font-size:12px}
+.stats b{font-size:16px}
+@media(max-width:760px){.stats,.stats.s3{grid-template-columns:1fr 1fr}}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;position:relative;margin-top:12px}
+.bw{flex:1;height:100%;display:flex;align-items:flex-end}
+.bw i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--blue);min-height:2px}
+.bw i.o{background:#b45309}
+.lim{position:absolute;left:0;right:0;border-top:2px dashed #b45309;pointer-events:none}
+.bl{display:flex;gap:8px;margin-top:4px}
+.bl span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.pbar{height:10px;border-radius:99px;background:var(--track);overflow:hidden;margin:4px 0 10px}
+.pbar i{display:block;height:100%}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.addrow input,.addrow select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-width:0;flex:1 1 120px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}}
+.tiles button,.amts button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 8px;cursor:pointer;font-weight:700}
+.tiles button[aria-pressed=true],.amts button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.amts button{padding:9px 16px}
+.bigin{width:100%;font-size:34px;font-weight:800;border:0;border-bottom:2px solid var(--line);background:transparent;padding:6px 0;letter-spacing:-.02em;border-radius:0}
+.ok2{background:var(--green-soft);color:var(--green);border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:600;font-size:13.5px}
+.donut5{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.donut5 .lg{flex:1 1 240px}
+.wf{display:grid;grid-template-columns:130px 1fr 130px;gap:10px;align-items:center;padding:7px 0;font-size:13.5px}
+.wf .t{text-align:right;font-weight:700}
+.wf .k{height:12px;border-radius:99px;background:var(--track);overflow:hidden}
+.wf .k i{display:block;height:100%}
+@media(max-width:760px){.wf{grid-template-columns:90px 1fr 100px}}
+.insg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.insg{grid-template-columns:1fr}}
+.insg .card b{display:block;margin:8px 0 4px}
+.insg .card p{margin:0;font-size:13px;color:var(--muted)}
+.out2{background:var(--blue-soft);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13.5px}
+.warn{color:var(--red)}
+.chart-svg{width:100%;height:auto;display:block;margin-top:6px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(520px,94vw);padding:20px}
+dialog::backdrop{background:rgba(8,14,32,.55)}
+.hero-salam{color:var(--muted);font-weight:600;font-size:.95rem;margin:0 0 4px}
+.nav-pill-desk{transition:top .25s ease,height .25s ease,left .25s ease,width .25s ease}
+
 </style>
 </head>
 <body>
@@ -589,26 +717,26 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
   <aside class="sidebar" aria-label="Menu utama">
     <div class="brand">Sisa</div>
     <div class="brand-sub">Perencana gajian</div>
-    <nav>
+    <nav id="nav">
       <span class="nav-pill-desk" id="nav-pill-desk" aria-hidden="true"></span>
       <a href="#beranda" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>Beranda</a>
-      <a href="#riwayat" data-tab="riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Riwayat</a>
-      <a href="#peta" data-tab="peta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/></svg>Peta Uang &amp; Insight</a>
-      <a href="#analytics" data-tab="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Analystic &amp; Monitoring</a>
-      <a href="#akun" data-tab="akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Akun &amp; Lainnya</a>
+      <a href="#jatah-harian" data-tab="jatah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8h14M5 16h14"/></svg>Jatah Harian</a>
+      <a href="#catat" data-tab="catat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Catat Kilat</a>
+      <a href="#riwayat" data-tab="riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5l3 2M3 12a9 9 0 1 0 3-6.7"/></svg>Riwayat</a>
+      <a href="#peta" data-tab="peta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Peta Uang</a>
+      <a href="#insight" data-tab="insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/></svg>Insight</a>
+      <a href="#siklus-gajian" data-tab="siklus-gajian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg>Siklus Gajian</a>
+      <span class="nav-pemisah" aria-hidden="true"></span>
+      <a href="#akun" data-tab="akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Akun</a>
     </nav>
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-03-dashboard-v5.4</div>
+      <div style="margin-top:8px">Versi 2026-12-03-dashboard-v5.5</div>
     </div>
   </aside>
 
   <div class="konten">
-    <div class="app-head">
-      <span class="brand">Sisa</span>
-      <span class="pill-periode" id="hp-periode-pill"></span>
-    </div>
 
     <!-- Banner konfirmasi gaji: tampil pada tanggal gajian -->
     <div id="banner-gaji" class="banner" hidden>
@@ -759,117 +887,141 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
     <main id="app" hidden>
 
       <!-- 01 Beranda -->
+            <!-- 01 Beranda (port prototipe 3 Des 2026) -->
       <section id="beranda">
-        <!-- Hero HP (prototipe 01): jatah aman hari ini, tanpa sapaan. -->
-        <div class="hero hanya-hp" id="hero-beranda">
-          <small id="jatah-lbl">Jatah aman kamu hari ini</small>
-          <div class="big" id="jatah">Rp0</div>
-          <p class="hero-sisa" id="hero-sisa"></p>
-        </div>
-
+        <p class="hero-salam" id="hero-salam" hidden></p>
         <!-- Banner mode arsip (tetap). -->
         <div class="peringatan" id="mode-arsip" hidden>
           <span id="mode-arsip-teks"></span>
           <div style="height:10px"></div>
           <button class="btn-ghost" id="ke-siklus-berjalan" type="button">Kembali ke siklus berjalan</button>
         </div>
-
-        <div class="beranda-grid">
-          <div class="beranda-utama">
-        <!-- Head desktop (prototipe 00): pill siklus + judul + 3 kartu stat. -->
-        <div class="beranda-desk-head hanya-desktop">
-          <span class="pill-siklus" id="desk-siklus-pill"></span>
-          <h1>Berapa yang aman kamu pakai per hari sampai gajian?</h1>
-          <p class="sub">Sisa membagi uang setelah tagihan dan tabungan menjadi jatah harian, lalu menghitung ulang setiap kamu mencatat.</p>
-          <div class="stat-grid-3">
-            <div class="stat"><span class="lbl">Jatah hari ini</span><b id="desk-jatah">Rp0</b><span class="sub" id="desk-jatah-sub">dihitung ulang dari sisa dana</span></div>
-            <div class="stat"><span class="lbl">Sisa dana siklus</span><b id="desk-sisa">Rp0</b><span class="sub" id="desk-sisa-sub"></span></div>
-            <div class="stat"><span class="lbl">Terpakai</span><b id="desk-terpakai">Rp0</b><span class="sub" id="desk-terpakai-sub"></span></div>
+        <div class="top5">
+          <div>
+            <span class="pill" id="cycle"></span>
+            <h1>Berapa yang aman kamu pakai per hari sampai gajian?</h1>
+            <p class="sub">Sisa membagi uang setelah tabungan dan tagihan menjadi jatah harian, lalu menghitung ulang setiap kamu mencatat.</p>
           </div>
+          <div><button class="btn-ghost" data-edit>Ubah modal gajian</button></div>
         </div>
-
-            <!-- Kartu Terpakai (HP, prototipe 01). -->
-            <div class="card hanya-hp" id="terpakai-card" style="margin-top:14px">
+        <div class="grid5">
+          <div class="col5">
+            <div class="kpis" id="kpis">
+              <div class="card kpi"><div class="l">Jatah hari ini</div><div class="v big" id="jatah">Rp0</div><div class="how" id="hero-sisa"></div></div>
+              <div class="card kpi"><div class="l">Terpakai</div><div class="v" id="kp-terpakai">Rp0</div><div class="how" id="kp-terpakai-how"></div></div>
+              <div class="card kpi"><div class="l">Sisa dana siklus</div><div class="v" id="kp-sisa">Rp0</div><div class="how" id="kp-sisa-how"></div></div>
+            </div>
+            <div class="card gaj5" id="gaj">
+              <div><div class="sub">Gajian berikutnya</div><b id="gaj-hari">&mdash;</b><div class="sub" id="gaj-tgl"></div></div>
+              <button class="btn-ghost" data-edit>Ubah tanggal</button>
+            </div>
+            <section class="card" id="chartCard">
+              <h2>Pengeluaran kumulatif vs batas jatah</h2>
+              <p class="sub">Garis biru di bawah garis putus-putus berarti kamu masih aman.</p>
+              <div class="leg" style="margin-top:8px"><span style="--c:var(--blue)">Terpakai</span><span style="--c:#b45309">Batas jatah</span></div>
+              <div id="beranda-chart" style="margin-top:8px"></div>
+            </section>
+            <div class="card" id="terpakai-card" style="margin-top:0">
               <div class="tp-row"><span id="terpakai-teks">Terpakai Rp0</span><span class="ok" id="terpakai-batas"></span></div>
               <div class="bar"><i id="terpakai-bar" style="width:0%"></i></div>
               <p class="batas" id="terpakai-batas-teks"></p>
             </div>
-
-            <!-- Dua kartu: Sisa dana siklus + Gajian berikutnya (HP, prototipe 01). -->
-            <div class="stat-grid hanya-hp">
-              <div class="stat"><span class="lbl">Sisa dana siklus</span><b id="hp-sisa">Rp0</b></div>
-              <div class="stat"><span class="lbl">Gajian berikutnya</span><b id="hp-gajian">—</b></div>
+            <div class="two">
+              <section class="card" id="inCard"></section>
+              <section class="card" id="outCard"></section>
             </div>
-
-            <!-- Kartu Gajian berikutnya (desktop, prototipe 00). -->
-            <div class="card hanya-desktop" id="gajian-card" style="margin-bottom:14px">
-              <div class="card-head"><h3>Gajian berikutnya</h3><b id="desk-gajian-hari"></b></div>
-              <p class="hint" style="margin:6px 0 0" id="desk-gajian-tgl"></p>
-            </div>
-
-            <!-- Grafik pengeluaran vs batas jatah (prototipe 01 + 00). -->
-            <div class="card" style="margin-top:14px">
-              <div class="card-head"><h3 class="hanya-hp">Pengeluaran vs batas jatah</h3><h3 class="hanya-desktop">Pengeluaran kumulatif vs batas jatah</h3><span class="chart-legenda hanya-desktop"><span class="lg-biru">&mdash; Terpakai</span> &nbsp;<span class="lg-batas">- - Batas jatah</span></span></div>
-              <div id="beranda-chart" class="hanya-hp" style="margin-top:8px"></div>
-              <div class="chart-legenda hanya-hp" id="beranda-chart-legenda-hp" style="margin-top:8px"><span class="lg-biru">&mdash; Terpakai</span> &nbsp;<span class="lg-batas">- - Batas jatah</span></div>
-              <div id="beranda-chart-desk" class="hanya-desktop" style="margin-top:8px"></div>
-            </div>
-
-            <!-- Peta uang + Per kategori (prototipe 01: peta dulu; 00: kategori dulu). -->
-            <div class="beranda-bawah">
-              <div class="card card-peta">
-                <h3 id="beranda-peta-judul">Peta uang gaji</h3>
-                <div class="peta-bar hanya-hp" id="beranda-peta-bar" style="margin-top:12px"></div>
-                <ul class="peta-legenda hanya-hp" id="beranda-peta-legenda" style="margin-top:10px"></ul>
-                <div class="donut-wrap hanya-desktop" style="margin-top:12px">
-                  <svg class="donut" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Donut peta uang">
-                    <g id="beranda-donut-seg"></g>
-                    <text id="beranda-donut-tengah"></text>
-                  </svg>
-                  <ul class="legend" id="beranda-donut-legenda"></ul>
-                </div>
-              </div>
-              <div class="card card-kategori">
-                <h3 class="hanya-hp">Per kategori</h3>
-                <h3 class="hanya-desktop">Pengeluaran per kategori</h3>
-                <div id="beranda-kategori"></div>
-              </div>
-            </div>
-
-            <!-- Insight & rekomendasi (kuning, prototipe 01; di desktop ada di aside). -->
-            <div class="insight-kuning hanya-hp" id="beranda-insight" style="margin-top:14px">
-              <h3>Insight &amp; rekomendasi</h3>
-              <div id="beranda-insight-isi"></div>
+            <div class="two">
+              <section class="card" id="cats"></section>
+              <section class="card" id="alloc"></section>
             </div>
           </div>
-
-          <!-- Kolom kanan desktop (prototipe 00): Tujuan + Insight utama + Rekomendasi. -->
-          <aside class="beranda-samping hanya-desktop">
-            <div class="card">
-              <h3>Tujuan</h3>
-              <p style="margin:0">Memastikan uang gajian cukup sampai gajian berikutnya tanpa menghitung manual.</p>
-            </div>
-            <div class="card" style="margin-top:14px">
-              <h3>Insight utama</h3>
-              <div id="beranda-desk-insight"></div>
-            </div>
-            <div class="insight-kuning" style="margin-top:14px">
-              <h3>Rekomendasi</h3>
-              <div id="beranda-desk-rekomendasi"></div>
-              <button class="btn btn-block" id="desk-catat" type="button" style="margin-top:12px">Catat Kilat</button>
-            </div>
-          </aside>
+          <div class="col5">
+            <section class="card goal"><h2>Tujuan</h2><p class="sub">Memastikan uang gajian cukup sampai gajian berikutnya tanpa menghitung manual.</p></section>
+            <section class="card ins" id="ins"></section>
+            <section class="card rec" id="rec"></section>
+            <section class="card" id="quickCard">
+              <h2>Catat kilat</h2>
+              <p class="sub">Setiap pengeluaran yang kamu catat menambah Terpakai dan mengurangi jatah hari ini.</p>
+              <div class="quick">
+                <input id="qa" type="number" inputmode="numeric" min="0" step="1000" placeholder="Nominal, mis. 25000" aria-label="Nominal pengeluaran">
+                <select id="qc" aria-label="Kategori"></select>
+                <button class="btn" id="qb">Catat</button>
+              </div>
+              <div style="margin-top:10px"><button class="btn-ghost btn-block" id="quick-ocr" type="button">Pindai struk (OCR)</button></div>
+            </section>
+          </div>
         </div>
       </section>
 
-      <!-- 02 Catat cepat -->
-      <section id="catat" hidden>
+
+      <!-- Jatah Harian (port prototipe 3 Des 2026) -->
+      <section id="jatah-harian" hidden>
         <div class="layar-head">
           <div>
-            <h1>Catat cepat</h1>
+            <h1>Jatah Harian</h1>
+            <p class="sub">Batas aman yang bisa kamu pakai hari ini, dihitung dari sisa dana dan sisa hari.</p>
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
+        <div class="stack">
+          <section class="card"><h2>Cara jatahmu dihitung</h2>
+            <div class="eq"><div><small>Sisa dana siklus</small><b id="jatah-eq-sisa">Rp0</b></div><span>&divide;</span><div><small>Sisa hari</small><b id="jatah-eq-hari">&mdash;</b></div><span>=</span><div class="r"><small>Jatah hari ini</small><b id="jatah-eq-jatah">Rp0</b></div></div>
+            <div class="stats s3"><div><small>Dicatat hari ini</small><b id="jatah-hari-ini">Rp0</b></div><div><small>Rata-rata terpakai per hari</small><b id="jatah-rata">Rp0</b></div><div><small>Batas rata-rata per hari</small><b id="jatah-batas-hari">Rp0</b></div></div>
+            <p class="sub" style="margin-top:10px">Jatah dihitung ulang setiap kamu mencatat, jadi hemat hari ini menaikkan jatah besok.</p>
+          </section>
+          <section class="card"><h2 id="jatah-bars-judul">Pengeluaran 10 hari terakhir</h2><p class="sub" id="jatah-bars-sub"></p>
+            <div class="bars" id="jatah-bars"></div>
+            <div class="bl" id="jatah-bars-labels"></div>
+          </section>
+          <section class="card"><h2>Coba simulasi</h2>
+            <div class="fld"><label for="sx">Kalau aku belanja sekarang</label><p class="h">Lihat dampaknya ke jatah harianmu.</p><input id="sx" type="number" inputmode="numeric" min="0" step="10000" placeholder="mis. 150000"></div><div class="out2" id="so" aria-live="polite"></div>
+            <div class="fld"><label for="ax">Kalau pengeluaran harianku rata-rata</label><p class="h">Lihat perkiraan sisa uangmu saat gajian.</p><input id="ax" type="number" inputmode="numeric" min="0" step="5000" placeholder="mis. 100000"></div><div class="out2" id="ao" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+
+      <!-- 02 Catat cepat -->
+            <!-- Catat Kilat (port prototipe 3 Des 2026) -->
+      <section id="catat" hidden>
+        <div class="layar-head">
+          <div>
+            <h1>Catat Kilat</h1>
+            <p class="sub">Isi nominal dan kategori, lalu catat. Jatah hari ini langsung dihitung ulang.</p>
+          </div>
+          <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
+        </div>
+        <div class="stack">
+          <section class="card">
+            <div class="fld" style="margin-top:0"><label for="ka">Nominal pengeluaran</label><input class="bigin" id="ka" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
+            <div class="amts" id="kilat-amts">
+              <button type="button" data-amt="10000">Rp10.000</button>
+              <button type="button" data-amt="20000">Rp20.000</button>
+              <button type="button" data-amt="50000">Rp50.000</button>
+              <button type="button" data-amt="100000">Rp100.000</button>
+            </div>
+            <p class="sub" style="margin-top:16px"><b>Kategori</b></p>
+            <div class="tiles" id="kilat-tiles"></div>
+            <div class="out2" id="kp" aria-live="polite"></div>
+            <button class="btn btn-block" id="kb" style="margin-top:14px">Catat pengeluaran</button>
+            <div class="ok2" id="kilat-ok" role="status" hidden></div>
+            <div style="margin-top:10px"><button class="btn-ghost btn-block" id="kilat-ocr" type="button">Pindai struk (OCR)</button></div>
+            <div style="margin-top:10px"><button class="btn-ghost btn-block" id="kilat-lengkap" type="button">Catat lengkap (tanggal, catatan, pemasukan)</button></div>
+            <p class="msg" id="kilat-pesan" role="status" aria-live="polite"></p>
+          </section>
+          <section class="card"><h2>Baru dicatat</h2><div id="kilat-terbaru"></div></section>
+        </div>
+      </section>
+
+
+<section id="catat-lengkap" hidden>
+        <div class="layar-head">
+          <div>
+            <h1>Catat lengkap</h1>
+          </div>
+          <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
+        </div>
+        <button class="btn-ghost" id="f-kembali" type="button" style="margin-bottom:12px">&larr; Kembali ke Catat Kilat</button>
         <form class="card" id="form-catat" novalidate>
           <div class="seg" id="f-seg" role="group" aria-label="Jenis catatan">
             <span class="seg-thumb" aria-hidden="true"></span>
@@ -946,11 +1098,12 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
       </section>
 
       <!-- 04 Riwayat -->
+            <!-- Riwayat (port prototipe 3 Des 2026) -->
       <section id="riwayat" hidden>
         <div class="layar-head">
           <div>
             <h1>Riwayat</h1>
-            <p class="sub">Semua catatanmu di periode ini.</p>
+            <p class="sub" id="rw-jumlah">Semua pengeluaran yang kamu catat di siklus ini.</p>
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
@@ -958,28 +1111,33 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
           <label for="riwayat-periode">Pilih Periode</label>
           <select id="riwayat-periode" aria-label="Pilih periode siklus"></select>
         </div>
-        <div class="rw-tabs" role="tablist" aria-label="Tampilan riwayat">
-          <button type="button" class="rw-tab on" data-rwtab="semua">Semua</button>
-          <button type="button" class="rw-tab" data-rwtab="setup">Set Up Inputan</button>
-          <button type="button" class="rw-tab" data-rwtab="bebas">Pengeluaran &amp; Pemasukan</button>
+        <section class="card" style="margin-top:14px"><h2>Tambah transaksi</h2>
+          <div class="addrow">
+            <input id="rd" type="date" aria-label="Tanggal">
+            <input id="ra" type="number" inputmode="numeric" min="0" step="1000" placeholder="Nominal" aria-label="Nominal">
+            <select id="rc" aria-label="Kategori"></select>
+            <button class="btn" id="rb">Tambah</button>
+          </div>
+          <p class="msg" id="rw-pesan" role="status" aria-live="polite"></p>
+        </section>
+        <section class="card" style="margin-top:14px">
+          <div class="hd"><h2>Daftar transaksi</h2><span class="a" id="rw-total">Rp0</span></div>
+          <div class="chips" id="rw-chips" role="group" aria-label="Filter kategori"></div>
+          <div id="rw-list"></div>
+        </section>
+      </section>
+
+
+      <!-- Set Up Inputan (dulu tab di Riwayat, kini layar sendiri, v5.5) -->
+      <section id="setup-panel" hidden>
+        <div class="layar-head">
+          <div>
+            <h1>Set Up Inputan</h1>
+            <p class="sub">Gaji, tagihan tetap, dan target tabungan untuk siklus ini.</p>
+          </div>
+          <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <!-- Panel Semua: 3 seksi (sketsa Client 2 Des 2026). -->
-        <div id="rw-panel-semua">
-          <div class="card" style="margin-top:14px">
-            <div class="card-head"><h3>3 Inputan</h3><button class="btn-ghost" id="rw-ke-setup" type="button">Ubah</button></div>
-            <ul class="riwayat" id="rw-inputan-list"></ul>
-          </div>
-          <div class="card" style="margin-top:14px">
-            <h3>Pemasukan</h3>
-            <ul class="riwayat" id="rw-masuk-list"></ul>
-          </div>
-          <div class="card" style="margin-top:14px">
-            <div class="card-head"><h3>Pengeluaran</h3><span class="hint" id="rw-keluar-hitung" style="margin:0"></span></div>
-            <ul class="riwayat" id="rw-keluar-list"></ul>
-          </div>
-        </div>
-        <!-- Panel Set Up Inputan: kartu Uang pindah dari Akun (v5). -->
-        <div id="rw-panel-setup" hidden>
+        <button class="btn-ghost" id="setup-kembali" type="button" style="margin-bottom:12px">&larr; Kembali ke Riwayat</button>
           <p class="hint" id="rw-uang-hint" style="margin-top:14px" hidden></p>
         <div class="card" style="margin-top:14px">
           <h3>Gaji &amp; tanggal gajian</h3>
@@ -1044,19 +1202,15 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
             <p class="hitung-basis" id="hitung-basis"></p>
           </div>
         </div>
-        </div>
-        <!-- Panel Pengeluaran & Pemasukan: uang bebas + pemasukan di luar gaji. -->
-        <div id="rw-panel-bebas" hidden>
-          <div class="card" style="margin-top:14px"><p class="hint" id="riwayat-total" style="margin:0 0 12px"></p><ul class="riwayat" id="riwayat-list"></ul></div>
-        </div>
       </section>
 
       <!-- 05 Peta Uang & Insight (Insight digabung ke sini, v5) -->
+            <!-- Peta Uang (port prototipe 3 Des 2026) -->
       <section id="peta" hidden>
         <div class="layar-head">
           <div>
             <h1>Peta Uang</h1>
-            <p class="sub">Ke mana uangmu pergi di siklus ini.</p>
+            <p class="sub">Lihat ke mana setiap rupiah pemasukanmu dibagi di siklus ini.</p>
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
@@ -1064,89 +1218,68 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
           <label for="peta-periode">Pilih Periode</label>
           <select id="peta-periode" aria-label="Pilih periode siklus"></select>
         </div>
-        <div class="card" style="margin-top:14px">
-          <div id="peta-kosong" class="fade-masuk" hidden>
-            <div class="kosong">
-              <div class="kosong-ikon">&#128188;</div>
-              <h3>Belum ada pengeluaran di siklus ini</h3>
-              <p>Tenang, mulai saja dari satu catatan. Peta uangmu akan muncul di sini begitu ada transaksi.</p>
-              <button class="btn" id="peta-catat-pertama" type="button">Catat pengeluaran pertama</button>
-            </div>
-          </div>
-          <div id="peta-isi">
-            <p class="hint" id="peta-sub" style="margin:0 0 4px"></p>
-            <div style="font-size:2rem;font-weight:800;letter-spacing:-.02em" id="peta-total">Rp0</div>
-            <h3 style="margin-top:18px">Per kategori, terbesar dulu</h3>
-            <div id="budget-list"></div>
-            <p class="hint" id="budget-penjelasan" style="margin:12px 0 0"></p>
-            <div class="disisihkan" id="disisihkan" style="margin-top:14px"></div>
+        <div class="card fade-masuk" id="peta-kosong" style="margin-top:14px" hidden>
+          <div class="kosong">
+            <div class="kosong-ikon">&#128188;</div>
+            <h3>Belum ada pemasukan di siklus ini</h3>
+            <p>Tenang, mulai saja dari satu catatan. Peta uangmu akan muncul di sini begitu ada transaksi.</p>
+            <button class="btn" id="peta-catat-pertama" type="button">Catat pengeluaran pertama</button>
           </div>
         </div>
-        <div class="card" style="margin-top:14px">
-          <h3>Insight</h3>
-          <div id="insight-list"></div>
-          <div class="insight-kuning" id="insight-rekomendasi" style="margin-top:14px" hidden>
-            <h3>Rekomendasi</h3>
-            <p id="insight-rekomendasi-teks" style="margin:0"></p>
-          </div>
+        <div class="stack" id="peta-konten" style="max-width:none">
+          <section class="card" style="margin-top:14px">
+            <h2>Pembagian pemasukan</h2>
+            <div class="donut5"><svg width="170" height="170" viewBox="0 0 160 160" role="img" aria-label="Pembagian pemasukan"><circle cx="80" cy="80" r="60" fill="none" stroke="var(--track)" stroke-width="22"/><g id="peta-donut-seg"></g><text id="peta-donut-tengah"></text></svg>
+            <div class="lg" id="peta-donut-legenda"></div></div>
+          </section>
+          <section class="card"><h2>Alur uang</h2><p class="sub">Uang bebasmu = pemasukan &minus; tabungan &minus; tagihan tetap.</p><div id="peta-alur"></div></section>
+          <section class="card"><h2>Terpakai per kategori</h2><p class="sub" id="peta-kategori-sub"></p><div id="budget-list"></div><p class="hint" id="budget-penjelasan" style="margin:12px 0 0"></p><div class="disisihkan" id="disisihkan" style="margin-top:14px"></div></section>
+          <section class="card"><h2>Kemana uangmu akan pergi?</h2><div id="kemana-list"></div></section>
         </div>
       </section>
 
 
       <!-- 10 Analytics & Monitoring -->
-      <section id="analytics" hidden>
+            <!-- Insight (port prototipe 3 Des 2026) -->
+      <section id="insight" hidden>
         <div class="layar-head">
           <div>
-            <h1>Analytics &amp; Monitoring</h1>
-            <p class="sub">Angka nyata dari pemakaianmu — bukan contoh.</p>
+            <h1>Insight</h1>
+            <p class="sub" id="insight-sub">Ringkasan kebiasaan pengeluaranmu di siklus ini, dihitung dari transaksi yang kamu catat.</p>
           </div>
-          <span class="chip on" style="cursor:default" id="an-badge">Data asli</span>
+          <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <div class="card">
-          <div class="bar-pilihan"><div><b>Status sistem</b><span class="sub" id="an-status-sub">Sinkronisasi Supabase</span></div><b id="an-status" style="color:var(--green)">Normal</b></div>
+        <div class="periode-row" style="margin-top:0">
+          <label for="insight-periode">Pilih Periode</label>
+          <select id="insight-periode" aria-label="Pilih periode siklus"></select>
         </div>
-        <div class="stat-grid" style="margin-top:14px">
-          <div class="stat"><span class="lbl">Ketukan alur Catat cepat</span><b id="an-ketukan">Belum ada data</b><span class="sub" id="an-ketukan-sub"></span></div>
-          <div class="stat"><span class="lbl">OCR berhasil</span><b id="an-ocr">Belum ada data</b><span class="sub" id="an-ocr-sub"></span></div>
-          <div class="stat"><span class="lbl">Catatan / hari</span><b id="an-catatan">Belum ada data</b><span class="sub" id="an-catatan-sub"></span></div>
-          <div class="stat"><span class="lbl">Tingkat error</span><b id="an-error">Belum ada data</b><span class="sub" id="an-error-sub"></span></div>
-        </div>
-        <div class="card" style="margin-top:14px">
-          <h3>Corong aktivasi</h3>
-          <div id="an-corong"></div>
-        </div>
-        <div class="card" style="margin-top:14px">
-          <h3>Alokasi gaji</h3>
-          <p class="hint" id="alokasi-sub" style="margin:0 0 12px"></p>
-          <div class="donut-wrap">
-            <svg class="donut" width="190" height="190" viewBox="0 0 160 160" role="img" aria-label="Donut alokasi gaji per siklus">
-              <circle cx="80" cy="80" r="60" fill="none" stroke="var(--track)" stroke-width="24"></circle>
-              <g id="alokasi-seg"></g>
-              <text x="80" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)" id="alokasi-total">Rp0</text>
-              <text x="80" y="98" text-anchor="middle" font-size="10" fill="var(--muted)">total masuk</text>
-            </svg>
-            <ul class="legend" id="alokasi-legend"></ul>
+        <div class="stack" style="max-width:none">
+          <section class="card" style="margin-top:14px"><h2>Kapan kamu paling boros?</h2><p class="sub" id="insight-wf-sub">Pola 4 minggu terakhir, dihitung dari transaksi yang tercatat.</p><div id="insight-wf"></div></section>
+          <section class="card"><h2>Kamu lebih boros ke mana?</h2><div class="insg">
+            <div class="card" id="ins-lemah"></div>
+            <div class="card" id="ins-kategori"></div>
           </div>
-        </div>
-        <div class="card" style="margin-top:14px">
-          <h3>Uang bebas per kategori</h3>
-          <p class="hint" id="batang-sub" style="margin:0 0 12px"></p>
-          <div id="analitik-batang"></div>
-        </div>
-        <div class="card" id="prediksi-card" style="margin-top:14px">
-          <h3>Prediksi tanggal habis</h3>
-          <p style="margin:0" id="prediksi-teks"></p>
-        </div>
-        <div class="card" style="margin-top:14px">
-          <h3>Kemana uangmu akan pergi?</h3>
-          <div id="kemana-list"></div>
-          <div style="margin-top:12px"><button class="btn-ghost btn-block" id="ke-budget" type="button">Lihat Peta Uang</button></div>
-        </div>
-        <div class="card" style="margin-top:14px">
-          <h3>Peristiwa terbaru</h3>
-          <p style="margin:0" id="an-peristiwa">Belum ada data</p>
+          <div class="out2" id="ins-out" aria-live="polite"></div>
+          <p class="sub" style="margin-top:12px">Makan &amp; Belanja punya jatah gabungan sendiri (terbatas 60% dari jatah harian).</p></section>
+          <section class="card"><h2>Bagaimana pengeluaranmu berubah?</h2><div id="insight-sv"></div></section>
+          <section class="card"><h2>Ringkasan</h2><div id="insight-ringkas"></div></section>
+          <section class="card" id="prediksi-card"><h2>Prediksi tanggal habis</h2><p style="margin:0" id="prediksi-teks"></p></section>
+          <section class="card"><h2>Monitoring</h2>
+            <div class="bar-pilihan"><div><b>Status sistem</b><span class="sub" id="an-status-sub">Sinkronisasi Supabase</span></div><b id="an-status" style="color:var(--green)">Normal</b></div>
+            <div class="stats" style="margin-top:12px">
+              <div><small>Ketukan alur Catat cepat</small><b id="an-ketukan">Belum ada data</b><small id="an-ketukan-sub"></small></div>
+              <div><small>OCR berhasil</small><b id="an-ocr">Belum ada data</b><small id="an-ocr-sub"></small></div>
+              <div><small>Catatan / hari</small><b id="an-catatan">Belum ada data</b><small id="an-catatan-sub"></small></div>
+              <div><small>Tingkat error</small><b id="an-error">Belum ada data</b><small id="an-error-sub"></small></div>
+            </div>
+            <h2 style="margin-top:16px">Corong aktivasi</h2>
+            <div id="an-corong"></div>
+            <h2 style="margin-top:16px">Peristiwa terbaru</h2>
+            <p style="margin:0" id="an-peristiwa">Belum ada data</p>
+          </section>
         </div>
       </section>
+
 
       <!-- Akun & Lainnya (Profil + menu Lainnya; Uang pindah ke Riwayat, Siklus jadi layar sendiri, v5) -->
       <section id="akun" hidden>
@@ -1180,17 +1313,16 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
         </div>
 
 
-
         <div class="card" style="margin-top:14px">
           <h3>Lainnya</h3>
           <button class="menu-row" type="button" data-goto="sinkron"><span class="ic">&#128260;</span><span>Akun &amp; Sinkronisasi<span class="sub">Status sinkron, perangkat, pindah data demo</span></span><span class="panah">&#8250;</span></button>
           <button class="menu-row" type="button" data-goto="privasi"><span class="ic">&#128274;</span><span>Privasi<span class="sub">Sembunyikan nominal, kunci PIN, ekspor &amp; hapus data</span></span><span class="panah">&#8250;</span></button>
           <button class="menu-row" type="button" data-goto="pengingat"><span class="ic">&#128276;</span><span>Pengingat<span class="sub">Tagihan, belum mencatat, jatah hampir habis</span></span><span class="panah">&#8250;</span></button>
-          <button class="menu-row" type="button" data-goto="siklus"><span class="ic">&#128197;</span><span>Siklus Gajian<span class="sub">Siklus aktif &amp; arsip periode</span></span><span class="panah">&#8250;</span></button>
+          <button class="menu-row" type="button" data-goto="siklus-gajian"><span class="ic">&#128197;</span><span>Siklus Gajian<span class="sub">Siklus aktif &amp; arsip periode</span></span><span class="panah">&#8250;</span></button>
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-03-dashboard-v5.4</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-03-dashboard-v5.5</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -1205,21 +1337,33 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
       </section>
 
       <!-- Siklus Gajian (dari Akun, v5) -->
-      <section id="siklus" hidden>
+            <!-- Siklus Gajian (port prototipe 3 Des 2026) -->
+      <section id="siklus-gajian" hidden>
         <div class="layar-head">
           <div>
             <h1>Siklus Gajian</h1>
-            <p class="sub">Siklus aktif dan arsip periode sebelumnya.</p>
+            <p class="sub">Tanggal gajian, periode siklus, dan riwayat siklus sebelumnya.</p>
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <button class="btn-ghost" id="siklus-kembali" type="button" style="margin-bottom:12px">&larr; Kembali ke Akun &amp; Lainnya</button>
-        <div class="card" style="margin-top:14px">
-          <p id="siklus-aktif" style="margin:0 0 12px"></p>
-          <h3 style="margin-bottom:6px">Arsip siklus sebelumnya</h3>
-          <ul class="arsip" id="arsip-list"></ul>
+        <div class="stack">
+          <section class="card"><h2>Tanggal gajian</h2>
+            <div class="fld" style="margin-top:0"><label for="sg">Gajian tiap tanggal</label><p class="h">Pilih tanggal gaji masuk (1&ndash;31). Periode berikutnya dihitung dari tanggal ini.</p><input id="sg" type="number" min="1" max="31" step="1" inputmode="numeric"></div>
+            <div class="out2" id="so2" aria-live="polite"></div>
+            <div class="acts" style="margin-top:12px"><button class="btn" id="sgb">Simpan</button></div>
+          </section>
+          <section class="card"><h2>Siklus berjalan</h2><div id="siklus-berjalan"></div></section>
+          <section class="card"><h2>Siklus sebelumnya</h2><div id="siklus-prev"></div></section>
+          <section class="card"><h2>Tutup siklus</h2><p class="sub">Arsipkan siklus berjalan ke riwayat, kosongkan transaksi, lalu mulai siklus baru. Saldo rollover tetap tersimpan di pemasukan bulan depan.</p><div class="acts"><button class="btn" id="tutup-siklus">Tutup siklus sekarang</button></div><p class="msg" id="tutup-pesan" role="status" aria-live="polite"></p></section>
+          <dialog id="dlg-tutup-siklus">
+            <h2 style="margin-top:0">Tutup siklus?</h2>
+            <p class="sub">Siklus berjalan akan diarsipkan ke riwayat, daftar transaksi dikosongkan, dan siklus baru dimulai dari tanggal gajian berikutnya. Saldo rollover tetap tersimpan di pemasukan bulan depan.</p>
+            <p class="msg" id="dlg-tutup-pesan" role="status" aria-live="polite"></p>
+            <div class="acts"><button class="btn-ghost" id="dlg-tutup-batal" type="button">Batal</button><button class="btn" id="dlg-tutup-ya" type="button">Ya, tutup siklus</button></div>
+          </dialog>
         </div>
       </section>
+
 
       <!-- 08 Privasi -->
       <section id="privasi" hidden>
@@ -1343,15 +1487,6 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
   </div>
 </div>
 
-<button class="fab" id="nav-plus" type="button" aria-label="Catat transaksi">+</button>
-<nav class="bottomnav" id="bottomnav"><div class="nav-in">
-  <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
-  <a href="#beranda" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>Beranda</a>
-  <a href="#riwayat" data-tab="riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Riwayat</a>
-  <a href="#peta" data-tab="peta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/></svg>Peta Uang &amp; Insight</a>
-  <a href="#analytics" data-tab="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Analystic &amp; Monitoring</a>
-  <a href="#akun" data-tab="akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Akun &amp; Lainnya</a>
-</div></nav>
 
 <!-- Modal cepat -->
 <div class="modal" id="modal-cepat" role="dialog" aria-modal="true" aria-label="Catat cepat">
@@ -2152,7 +2287,7 @@ function tampilkanBuatAkun(){
   $("app").hidden=true;
   $("banner-gaji").hidden=true;
   $("keluar").hidden=true;
-  $("bottomnav").hidden=true;
+  aturNavBawah(false);
   aturSidebar(false);
   $("ba-pesan").textContent="";
   $("ba-pesan").className="msg";
@@ -2168,8 +2303,7 @@ function tampilkanLogin(){
   $("app").hidden=true;
   $("banner-gaji").hidden=true;
   $("keluar").hidden=true;
-  $("bottomnav").hidden=true;
-  $("nav-plus").hidden=true;
+  aturNavBawah(false);
   aturSidebar(false);
   $("lg-pesan").textContent="";
   $("lg-pesan").className="msg";
@@ -2188,8 +2322,7 @@ function tampilkanResetSandi(){
   $("app").hidden=true;
   $("banner-gaji").hidden=true;
   $("keluar").hidden=true;
-  $("bottomnav").hidden=true;
-  $("nav-plus").hidden=true;
+  aturNavBawah(false);
   aturSidebar(false);
   $("rs-pesan").textContent="";
   $("rs-pesan").className="msg";
@@ -2331,7 +2464,7 @@ function tampilkanOnboarding(){
   $("app").hidden=true;
   $("banner-gaji").hidden=true;
   $("keluar").hidden=false;
-  $("bottomnav").hidden=false;
+  aturNavBawah(true);
 }
 /* Sapaan Beranda (27 Nov 2026, maunya Client — contoh "Halo, Kia"):
    nama dari Profil (state.nama) atau nama akun Google; bila tidak ada nama,
@@ -2376,8 +2509,7 @@ function tampilkanApp(){
   $("onboarding").hidden=true;
   $("app").hidden=false;
   $("keluar").hidden=false;
-  $("bottomnav").hidden=false;
-  $("nav-plus").hidden=false;
+  aturNavBawah(true);
   aturSidebar(true);
   renderProfil();
   tampilkanTab(tabDariHash());
@@ -2501,7 +2633,6 @@ function render(){
   /* Beranda (revisi mockup client 26 Nov 2026 + tanggal 27 Nov 2026) */
   renderSalam();
   renderBeranda(state,ref,c,vView,hariAgg,arsipAktif,hero);
-  renderAnalitik(vView,hariAgg);
 
   /* Prediksi — siklus berjalan saja; di tampilan arsip/kustom diganti
      rata-rata pengeluaran harian periode yang dilihat (revisi fleksibel
@@ -2510,10 +2641,10 @@ function render(){
   if(arsipAktif){
     var lajuArsip=Math.round(vView.keluar/Math.max(1,vView.totalHari));
     $("prediksi-teks").textContent="Rata-rata pengeluaran harian di periode ini "+rp(lajuArsip)+" (dari "+vView.jumlahCatatan+" catatan, "+vView.totalHari+" hari).";
-    $("prediksi-card").querySelector("h3").textContent="Rata-rata pengeluaran harian";
+    $("prediksi-card").querySelector("h2").textContent="Rata-rata pengeluaran harian";
   }else{
   p=prediksi(state,ref,c);
-  $("prediksi-card").querySelector("h3").textContent="Prediksi tanggal habis";
+  $("prediksi-card").querySelector("h2").textContent="Prediksi tanggal habis";
   if(!p){
     if((c.hariData>=3||c.jumlahCatatan>=5)&&c.sisaUang<=0){
       $("prediksi-teks").textContent="Uang bebasmu sudah terpakai, jadi tidak ada prediksi tanggal habis untuk siklus ini.";
@@ -2532,7 +2663,11 @@ function render(){
   renderBudget(vView,hariAgg);
   renderPeta(vView,hariAgg);
   renderInsight(c,p,vView,arsipAktif);
+  renderAnalytics();
   renderRiwayat(vView,hariAgg,arsipAktif);
+  renderJatah(vView);
+  renderKilat(vView);
+  renderSiklusForm();
   renderAtur(c);
   renderArsip(c);
   renderRwUang(vView);
@@ -2568,29 +2703,35 @@ function isiOpsiPeriode(sel,st,c){
    grafik kumulatif, peta uang 4 segmen, per kategori, insight.
    Susunan mengikuti prototipe 01 (HP) dan 00 (desktop); semua angka dari
    state asli (v = siklus yang dilihat, hero = angka hari ini/siklus). */
+/* ---------- Beranda v5.5 (port prototipe 3 Des 2026) ----------
+   Kartu KPI + Gajian + grafik + Terpakai + Pemasukan/Pengeluaran +
+   Per kategori + Alokasi + Insight/Rekomendasi + Catat kilat.
+   Angka tetap dari rumus live (hariBatas, batas 21 hari, jatah ÷sisaHari). */
 function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   var arsipMode=arsipAktif;
   var sembunyi=!!(st.privasi&&st.privasi.sembunyi);
   function R(n){return sembunyi?"Rp \u2022\u2022\u2022":rp(n);}
   function tglSingkat(s){var d=parseISO(s);return d.getDate()+" "+BULAN[d.getMonth()];}
 
-  /* Dropdown periode di layar Peta + Riwayat (dulu juga ada di Beranda). */
+  /* Dropdown periode di Peta + Riwayat + Insight. */
   isiOpsiPeriode($("peta-periode"),st,c);
   isiOpsiPeriode($("riwayat-periode"),st,c);
+  isiOpsiPeriode($("insight-periode"),st,c);
 
   /* Mode arsip: banner tetap (hanya teks + tombol kembali). */
   $("mode-arsip").hidden=!arsipMode;
   if(arsipMode)$("mode-arsip-teks").textContent=(v.kustom?"Periode kustom ":"Siklus arsip ")+tglSingkat(v.mulaiISO)+" \u2013 "+tglSingkat(iso(addDays(parseISO(v.akhirISO),-1)))+" \u00b7 "+v.totalHari+" hari";
 
-  /* Batas kumulatif sampai hari ini: jatah awal x hari yang sudah lewat
-     SEBELUM hari ini (hariBatas). Hari ini masih sisa (dihitung di sisaHari
-     untuk jatah), jadi tidak ikut di batas. Dulu memakai hariBerjalan (22)
-     sehingga 22+9=31 untuk siklus 30 hari (dobel-hitung, 3 Des 2026).
-     Arsip: batas siklus itu (hariBatas = hariBerjalan, semua hari lewat). */
+  /* Batas kumulatif sampai hari ini (hariBatas, v5.4): jatah awal x hari
+     yang sudah lewat SEBELUM hari ini. Arsip: batas siklus itu. */
   var batas=batasWajar(v.bebas,v.totalHari,hariBatas(v));
   var selisih=batas-hero.keluar;
 
-  /* Hero HP. */
+  /* Pill siklus: berjalan = sampai tanggal gajian; arsip/kustom = sampai
+     hari terakhir periode (akhirISO eksklusif, jadi -1 hari). */
+  var akhirSiklus=addDays(parseISO(v.akhirISO),-1);
+  var akhirPill=arsipMode?akhirSiklus:parseISO(v.akhirISO);
+  $("cycle").textContent="Siklus "+tglSingkat(v.mulaiISO)+" \u2013 "+tglSingkat(iso(akhirPill));
   if(sembunyi)$("jatah").textContent="Rp \u2022\u2022\u2022";
   else animasiAngka($("jatah"),hero.jatah);
   if(hero.sisa<0){
@@ -2600,6 +2741,18 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   }else{
     $("hero-sisa").textContent="dihitung ulang dari sisa dana, "+hero.hari+" hari lagi ke gajian";
   }
+  $("kp-terpakai").textContent=R(hero.keluar);
+  $("kp-terpakai-how").textContent="Total pengeluaran yang kamu catat. Tidak termasuk tabungan dan tagihan tetap.";
+  $("kp-sisa").textContent=R(hero.sisa);
+  $("kp-sisa").classList.toggle("warn",hero.sisa<0);
+  $("kp-sisa-how").textContent="Gaji \u2212 tabungan \u2212 tagihan tetap, dikurangi yang sudah terpakai.";
+
+  /* Gajian berikutnya. */
+  $("gaj-hari").textContent=arsipMode?v.totalHari+" hari":hero.hari+" hari lagi";
+  var tglGajian=arsipMode?akhirSiklus:parseISO(v.akhirISO);
+  $("gaj-tgl").textContent=HARI[tglGajian.getDay()]+", "+tglGajian.getDate()+" "+BULAN[tglGajian.getMonth()];
+
+  /* Kartu Terpakai. */
   $("terpakai-teks").textContent="Terpakai "+R(hero.keluar);
   var tb=$("terpakai-batas");
   if(selisih>=0){tb.textContent="Rp"+fmtNum(selisih)+" di bawah batas";tb.className="ok";}
@@ -2608,29 +2761,7 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   var tpb=$("terpakai-bar");
   if(tpb)tpb.style.width=Math.round(Math.min(100,Math.max(0,hero.keluar/Math.max(1,batas)*100)))+"%";
 
-  /* Head + stat desktop (prototipe 00). */
-  var akhirSiklus=addDays(parseISO(v.akhirISO),-1);
-  $("desk-siklus-pill").textContent=(v.kustom?"Periode ":"Siklus ")+tglSingkat(v.mulaiISO)+" \u2013 "+tglSingkat(iso(akhirSiklus));
-  var hpPil=$("hp-periode-pill");
-  if(hpPil)hpPil.textContent=tglSingkat(v.mulaiISO)+" \u2013 "+tglSingkat(iso(akhirSiklus));
-  $("hp-sisa").textContent=R(hero.sisa);
-  /* "Gajian berikutnya" = tanggal gajian (v.akhirISO) untuk siklus
-     berjalan; mode arsip tetap hari terakhir siklus. (3 Des 2026:
-     11 Des hari terakhir, 12 Des tanggal gajian.) */
-  $("hp-gajian").textContent=arsipMode?tglSingkat(iso(akhirSiklus)):tglSingkat(v.akhirISO);
-  $("desk-jatah").textContent=R(hero.jatah);
-  $("desk-sisa").textContent=R(hero.sisa);
-  $("desk-sisa-sub").textContent=arsipMode?"di akhir siklus":("untuk "+hero.hari+" hari lagi");
-  $("desk-terpakai").textContent=R(hero.keluar);
-  var dts=$("desk-terpakai-sub");
-  if(selisih>=0){dts.textContent="Rp"+fmtNum(selisih)+" di bawah batas";dts.className="sub ok";}
-  else{dts.textContent="Rp"+fmtNum(-selisih)+" di atas batas";dts.className="sub over";}
-  $("desk-gajian-hari").textContent=(arsipMode?v.totalHari:hero.hari)+" hari";
-  var tglGajian=arsipMode?akhirSiklus:parseISO(v.akhirISO);
-  $("desk-gajian-tgl").textContent=HARI[tglGajian.getDay()]+", "+tglGajian.getDate()+" "+BULAN[tglGajian.getMonth()];
-
-  /* Tabel hitung (kini di Akun, di bawah rumus) — nilainya tetap dihitung
-     di sini karena elemennya hidup di DOM yang sama. */
+  /* Tabel hitung (kini di Set Up Inputan) — nilainya tetap dihitung di sini. */
   $("h-gaji").textContent=R(v.gaji);
   $("row-pemasukan").hidden=!(v.pemasukan>0);
   $("h-pemasukan").textContent=R(v.pemasukan);
@@ -2642,64 +2773,57 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   $("h-hari").textContent=(arsipMode?v.totalHari:hero.hari)+" hari";
   $("h-jatah").textContent=R(hero.jatah);
   var txBasis=v.tx||[];
-  $("hitung-basis").textContent="Berdasarkan "+txBasis.length+" catatan di "+(v.kustom?"periode ini":"siklus ini")+ ".";
+  $("hitung-basis").textContent="Berdasarkan "+txBasis.length+" catatan di "+(v.kustom?"periode ini":"siklus ini")+".";
 
   nilaiTampil={jatah:hero.jatah,sisa:hero.sisa};
-
 
   /* Grafik pengeluaran kumulatif vs batas kumulatif. */
   gambarGrafikBeranda(v);
 
-  /* Peta uang gaji: Tagihan / Tabungan / Terpakai / Sisa jatah. */
-  (function(){
-    var totalMasuk=v.gaji+(v.pemasukan||0);
-    var bag=[
-      ["Tagihan",v.tagihan==null?0:v.tagihan,"#14284B"],
-      ["Tabungan",v.target==null?0:v.target,"#1E9E6A"],
-      ["Terpakai",hero.keluar,"#B26A00"],
-      ["Sisa jatah",Math.max(0,hero.sisa),"#2F6FED"]
-    ];
-    $("beranda-peta-judul").textContent="Peta uang gaji "+rp(totalMasuk);
-    var bar=$("beranda-peta-bar"), leg=$("beranda-peta-legenda");
-    if(totalMasuk<=0){
-      bar.innerHTML="";
-      leg.innerHTML="<li>Belum ada gaji di periode ini.</li>";
-    }else{
-      bar.innerHTML=bag.map(function(b){
-        var w=Math.max(0,b[1]/totalMasuk*100);
-        return w>0?'<i style="width:'+w+'%;background:'+b[2]+'"></i>':"";
-      }).join("");
-      leg.innerHTML=bag.map(function(b){
-        var pct=Math.round(b[1]/totalMasuk*100);
-        return '<li><i style="background:'+b[2]+'"></i>'+esc(b[0])+'<b>'+pct+'%</b></li>';
-      }).join("");
-    }
-    gambarDonutPeta(bag,totalMasuk,R);
-  })();
+  /* Pemasukan (inCard) + Pengeluaran (outCard), seperti prototipe. */
+  var totalMasuk=v.gaji+(v.pemasukan||0);
+  $("inCard").innerHTML='<div class="hd"><div><h2>Pemasukan</h2><p class="sub">Semua uang yang masuk siklus ini.</p></div><button class="btn-ghost" data-edit>Ubah</button></div>'
+    +'<div class="tx-row"><div><b>Saldo gaji</b><span class="d">Gaji utama</span></div><b>'+R(v.gaji)+'</b></div>'
+    +'<div class="tx-row"><div><b>Lainnya</b><span class="d">Bonus, freelance, tambahan</span></div><b>'+R(v.pemasukan||0)+'</b></div>'
+    +'<div class="tot tot-in"><span>Total pemasukan</span><span>'+R(totalMasuk)+'</span></div>';
+  $("outCard").innerHTML='<div class="hd"><div><h2>Pengeluaran</h2><p class="sub">Ke mana pemasukanmu dibagi.</p></div><button class="btn-ghost" data-edit>Ubah</button></div>'
+    +'<div class="tx-row"><div><b>Saldo tabungan</b><span class="d">Disisihkan di awal</span></div><b>'+R(v.target==null?0:v.target)+'</b></div>'
+    +'<div class="tx-row"><div><b>Tagihan tetap</b><span class="d">Tidak ikut jatah harian</span></div><b>'+R(v.tagihan==null?0:v.tagihan)+'</b></div>'
+    +'<div class="tx-row"><div><b>Uang bebasmu <span class="tag5">jatah harian</span></b><span class="d">Terpakai '+R(hero.keluar)+'</span></div><b>'+R(v.bebas)+'</b></div>'
+    +'<div class="tot tot-out"><span>Total pengeluaran</span><span>'+R(totalMasuk)+'</span></div>';
+
+  /* Per kategori (cats) + Alokasi (alloc), seperti prototipe. */
+  var perKatTampil=hariAgg?hariAgg.perKat:v.perKat;
+  var keluarTampil=hariAgg?hariAgg.keluar:v.keluar;
+  var urutK=KATEGORI.filter(function(k){return k!=="Tabungan"&&(perKatTampil[k]||0)>0;})
+    .sort(function(a,b){return (perKatTampil[b]||0)-(perKatTampil[a]||0);});
+  var catsBox=$("cats");
+  if(keluarTampil<=0||!urutK.length){
+    catsBox.innerHTML='<h2>Terpakai per kategori</h2><p class="fade-masuk sub" style="margin:8px 0 0">Belum ada pengeluaran '+(hariAgg?"di tanggal ini":"di siklus ini")+'. Setelah mencatat, kategori pengeluaranmu tampil di sini.</p>';
+  }else{
+    var maksKat=Math.max.apply(null,urutK.map(function(k){return perKatTampil[k];}));
+    catsBox.innerHTML="<h2>Terpakai per kategori</h2>"+urutK.map(function(k){
+      var val=perKatTampil[k];
+      var lebarKat=maksKat>0?Math.round(val/maksKat*100):0;
+      return '<div class="cat" role="button" tabindex="0" data-kat="'+esc(k)+'"><div class="t"><span>'+esc(k)+'</span><b>'+R(val)+'</b></div><div class="b"><i style="width:'+lebarKat+'%"></i></div></div>';
+    }).join("");
+  }
+  var allocBox=$("alloc");
+  var tagihanA=v.tagihan==null?0:v.tagihan, targetA=v.target==null?0:v.target;
+  if(totalMasuk<=0){
+    allocBox.innerHTML='<h2>Peta uang</h2><p class="fade-masuk sub" style="margin:8px 0 0">Belum ada gaji di siklus ini.</p>';
+  }else{
+    var p=function(x){return Math.max(0,x/totalMasuk*100).toFixed(1);};
+    allocBox.innerHTML='<h2>Peta uang '+rp(totalMasuk)+'</h2><p class="sub">Bagian biru masih bisa kamu pakai.</p>'
+      +'<div class="alokasi-bar" role="img" aria-label="Pembagian pemasukan"><i style="width:'+p(tagihanA)+'%;background:#13224a"></i><i style="width:'+p(targetA)+'%;background:#0f7a4d"></i><i style="width:'+p(hero.keluar)+'%;background:#b45309"></i><i style="width:'+p(Math.max(0,hero.sisa))+'%;background:#2563eb"></i></div>'
+      +'<div class="leg"><span style="--c:#13224a">Tagihan '+p(tagihanA)+'%</span><span style="--c:#0f7a4d">Tabungan '+p(targetA)+'%</span><span style="--c:#b45309">Terpakai '+p(hero.keluar)+'%</span><span style="--c:#2563eb">Sisa jatah '+p(Math.max(0,hero.sisa))+'%</span></div>';
+  }
 
   /* Pratinjau tema (layar Mode gelap): angka asli, bukan contoh. */
   var tcJ=$("tema-contoh-jatah"); if(tcJ)tcJ.textContent=R(hero.jatah);
   var tcH=$("tema-contoh-sisa-hari"); if(tcH)tcH.textContent=(arsipMode?v.totalHari:hero.hari)+" hari lagi ke gajian";
   var tcS=$("tema-contoh-sisa"); if(tcS)tcS.textContent=R(hero.sisa);
   var tcT=$("tema-contoh-terpakai"); if(tcT)tcT.textContent=R(hero.keluar);
-
-  /* Per kategori: semua kategori yang ada pengeluarannya, terbesar dulu. */
-  var perKatTampil=hariAgg?hariAgg.perKat:v.perKat;
-  var keluarTampil=hariAgg?hariAgg.keluar:v.keluar;
-  var urutK=KATEGORI.filter(function(k){return k!=="Tabungan"&&(perKatTampil[k]||0)>0;})
-    .sort(function(a,b){return (perKatTampil[b]||0)-(perKatTampil[a]||0);});
-  var katBox=$("beranda-kategori");
-  if(keluarTampil<=0||!urutK.length){
-    katBox.innerHTML="<p class=\"fade-masuk\" style=\"margin:0\">Belum ada pengeluaran "+(hariAgg?"di tanggal ini":"di siklus ini")+". Setelah mencatat, kategori pengeluaranmu tampil di sini.</p>";
-  }else{
-    var maksKat=Math.max.apply(null,urutK.map(function(k){return perKatTampil[k];}));
-    katBox.innerHTML=urutK.map(function(k){
-      var val=perKatTampil[k];
-      var lebarKat=maksKat>0?Math.round(val/maksKat*100):0;
-      return '<div class="kat-bar" role="button" tabindex="0" data-kat="'+esc(k)+'"><div class="kb-row"><span><span class="kat-nama">'+esc(k)+'</span><span class="kat-rp-hp"> \u00b7 '+R(val)+'</span></span></div><div class="bar"><i style="width:'+lebarKat+'%"></i></div><div class="kat-rp-desk">'+R(val)+'</div></div>';
-    }).join("");
-  }
-  /* Pratinjau tema: 2 kategori teratas (prototipe 09). */
   var tcK=$("tema-contoh-kategori");
   if(tcK){
     tcK.innerHTML=urutK.slice(0,2).map(function(k){
@@ -2708,6 +2832,279 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
     }).join("");
   }
 }
+
+/* Grafik Beranda (prototipe 01 + 00): pengeluaran kumulatif (biru) vs batas
+   jatah kumulatif (putus-putus), dari awal siklus s.d. HARI INI. Satu grafik
+   lebar (560x230, grid + label) yang diskalakan CSS di HP (v5.5). */
+function gambarGrafikBeranda(v){
+  var fair=(v.bebas>0&&v.totalHari>0)?v.bebas/v.totalHari:0;
+  var perHari={};
+  (v.tx||[]).forEach(function(t){
+    if(!isKeluar(t))return;
+    perHari[t.tanggal]=(perHari[t.tanggal]||0)+t.nominal;
+  });
+  var mulai=parseISO(v.mulaiISO);
+  var n=Math.max(1,Math.min(v.hariBerjalan||v.totalHari,v.totalHari));
+  var kum=[], jalan=0;
+  for(var i=0;i<n;i++){
+    var d=iso(addDays(mulai,i));
+    jalan+=(perHari[d]||0);
+    kum.push(jalan);
+  }
+  var box=$("beranda-chart");
+  if(!box)return;
+  if(!jalan){
+    box.innerHTML='<p class="fade-masuk" style="margin:0">Belum ada pengeluaran di periode ini.</p>';
+    return;
+  }
+  var maks=Math.max(jalan,fair*n,1);
+  function tglDM(s){var d=parseISO(s);return d.getDate()+"/"+(d.getMonth()+1);}
+  var W=560,H=230,PL=56,PR=8,PT=10,PB=18;
+  function X(i){return PL+(W-PL-PR)*(n<=1?0:i/(n-1));}
+  function Y(a){return PT+(H-PT-PB)*(1-a/maks);}
+  var s='<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik pengeluaran kumulatif terhadap batas jatah">';
+  [0,0.5,1].forEach(function(f){
+    var val=maks*f, y=Y(val);
+    s+='<line x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'" stroke="var(--line)" stroke-width="1"/><text x="'+(PL-6)+'" y="'+(y+3)+'" font-size="10" fill="var(--muted)" text-anchor="end">'+rpSingkat(val)+'</text>';
+  });
+  /* Garis batas: satu titik per hari, Y(fair*(i+1)) — batas kumulatif setelah
+     hari ke-i+1. Titik terakhir siklus berjalan (hari ini, masih berjalan)
+     memakai fair*(n-1), konsisten dengan label batas (hariBatas). */
+  var ptsBatas=[];
+  for(var bi=0;bi<n;bi++){
+    var bHari=(v.mode==="berjalan"&&bi===n-1)?fair*(n-1):fair*(bi+1);
+    ptsBatas.push(X(bi).toFixed(1)+" "+Y(bHari).toFixed(1));
+  }
+  s+='<path d="M'+ptsBatas.join(" L")+'" fill="none" stroke="#B26A00" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  var pts=kum.map(function(a,i){return X(i).toFixed(1)+","+Y(a).toFixed(1);}).join(" ");
+  s+='<polyline points="'+pts+'" fill="none" stroke="#2F6FED" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<circle cx="'+X(n-1)+'" cy="'+Y(jalan)+'" r="4" fill="#2F6FED"/>';
+  var ticks=[0,Math.floor((n-1)/3),Math.floor(2*(n-1)/3),n-1];
+  ticks.forEach(function(i,ti){
+    var anchor=ti===0?"start":(ti===ticks.length-1?"end":"middle");
+    s+='<text x="'+X(i)+'" y="'+(H-4)+'" font-size="10" fill="var(--muted)" text-anchor="'+anchor+'">'+tglDM(iso(addDays(mulai,i)))+'</text>';
+  });
+  s+='</svg>';
+  box.innerHTML=s;
+}
+
+/* Donut Peta Uang (prototipe): Tagihan / Tabungan / Terpakai / Sisa jatah.
+   fmtFn = pemformat nominal (hormati sembunyi). */
+function gambarDonutPeta(bag,total,fmtFn){
+  var seg=$("peta-donut-seg"), tot=$("peta-donut-tengah"), leg=$("peta-donut-legenda");
+  if(!seg)return;
+  if(!total||total<=0){
+    seg.innerHTML="";
+    if(tot)tot.innerHTML="";
+    if(leg)leg.innerHTML='<p class="sub">Belum ada gaji di siklus ini.</p>';
+    return;
+  }
+  var C=2*Math.PI*60, off=0;
+  seg.innerHTML="";
+  bag.forEach(function(b){
+    if(b[1]<=0)return;
+    var len=C*b[1]/total;
+    var el=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    el.setAttribute("cx","80");el.setAttribute("cy","80");el.setAttribute("r","60");
+    el.setAttribute("fill","none");el.setAttribute("stroke",b[2]);el.setAttribute("stroke-width","22");
+    el.setAttribute("stroke-dasharray",len.toFixed(2)+" "+(C-len).toFixed(2));
+    el.setAttribute("stroke-dashoffset",(-off).toFixed(2));
+    el.setAttribute("transform","rotate(-90 80 80)");
+    seg.appendChild(el);off+=len;
+  });
+  var sisa=bag[3]?bag[3][1]:0;
+  var pctSisa=total>0?Math.round(sisa/total*100):0;
+  if(tot){
+    tot.innerHTML='<tspan x="80" y="76" text-anchor="middle" font-size="11" fill="var(--muted)">Sisa jatah</tspan><tspan x="80" y="97" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">'+pctSisa+'%</tspan>';
+  }
+  if(leg)leg.innerHTML=bag.map(function(b){
+    var pct=total>0?Math.round(b[1]/total*100):0;
+    return '<div class="tx-row"><div><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+b[2]+';margin-right:8px"></i>'+esc(b[0])+'</div><b>'+fmtFn(b[1])+' \u00b7 '+pct+'%</b></div>';
+  }).join("");
+}
+
+/* Pratinjau insight di Beranda (prototipe): kartu Insight utama + Rekomendasi.
+   meta = {hemat:boolean, top:string|null, topPct:number} untuk rekomendasi. */
+function tulisInsightPreview(list,meta){
+  var ins=$("ins"), rec=$("rec");
+  if(!ins||!rec)return;
+  if(!list||!list.length){
+    ins.innerHTML='<h2>Insight utama</h2><p class="sub">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu.</p>';
+    rec.innerHTML='<h2>Rekomendasi</h2><p class="sub">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu.</p>';
+    return;
+  }
+  ins.innerHTML="<h2>Insight utama</h2><ul>"+list.slice(0,3).map(function(x,i){
+    return '<li><span class="i">'+(i+1)+'</span><div><b>'+esc(x.tag)+'</b><span>'+esc(x.fakta)+' '+esc(x.proyeksi)+'</span></div></li>';
+  }).join("")+"</ul>";
+  var m=meta||{};
+  var r1=m.hemat===false
+    ?"<li><b>Kurangi pengeluaran beberapa hari.</b> Supaya jatah harianmu kembali aman.</li>"
+    :"<li><b>Pertahankan jatah harian.</b> Kalau konsisten, sisa akhir siklus bisa jadi tambahan tabungan.</li>";
+  var r2=(m.top&&(m.topPct||0)>40)
+    ?"<li><b>Batasi "+esc(String(m.top).toLowerCase())+" di luar.</b> Coba sisihkan pos "+esc(String(m.top).toLowerCase())+" per minggu.</li>"
+    :"";
+  rec.innerHTML="<h2>Rekomendasi</h2><ul>"+r1+r2+"<li><b>Catat transaksi hari ini</b> agar jatah besok akurat.</li></ul><button class=\"btn btn-block\" id=\"cta\" type=\"button\" style=\"margin-top:12px\">Catat kilat</button>";
+}
+/* Tombol "Catat kilat" di kartu Rekomendasi -> gulir ke Catat kilat Beranda. */
+$("rec").addEventListener("click",function(e){
+  if(e.target&&e.target.id==="cta"){
+    var q=$("quickCard");if(q)q.scrollIntoView({behavior:"smooth",block:"center"});
+    var qa=$("qa");if(qa)qa.focus({preventScroll:true});
+  }
+});
+
+/* ---------- Jatah Harian (port prototipe 3 Des 2026) ---------- */
+function renderJatah(v){
+  var arsipMode=v.mode!=="berjalan";
+  var hariEq=arsipMode?v.totalHari:v.sisaHari;
+  $("jatah-eq-sisa").textContent=rp(Math.max(0,v.sisaUang));
+  $("jatah-eq-hari").textContent=hariEq+" hari";
+  $("jatah-eq-jatah").textContent=rp(v.jatah);
+  var lim=v.totalHari>0?Math.round(v.bebas/v.totalHari):0;
+  /* 10 hari terakhir: berakhir hari ini (berjalan) atau hari terakhir
+     periode (arsip). */
+  var akhirPeriode=addDays(parseISO(v.akhirISO),-1);
+  var ref=hariIni();
+  var ujung=arsipMode?(akhirPeriode<ref?akhirPeriode:ref):ref;
+  var nHari=Math.min(10,Math.max(1,v.hariBerjalan));
+  var ds=[];
+  for(var i=nHari-1;i>=0;i--){
+    var d=iso(addDays(ujung,-i));
+    var tot=0;
+    (v.tx||[]).forEach(function(t){if(t.tanggal===d&&isKeluar(t)&&t.kategori!=="Tabungan")tot+=t.nominal;});
+    ds.push([d,tot]);
+  }
+  var hariIniVal=arsipMode?ds[ds.length-1][1]:(v.keluarHariIni||0);
+  $("jatah-hari-ini").textContent=rp(hariIniVal);
+  $("jatah-rata").textContent=rp(Math.round(v.laju||0));
+  $("jatah-batas-hari").textContent=rp(lim);
+  $("jatah-bars-judul").textContent="Pengeluaran "+ds.length+" hari terakhir";
+  $("jatah-bars-sub").textContent="Batang oranye melewati batas rata-rata "+rp(lim)+" per hari (garis putus-putus).";
+  var mx=Math.max(lim*1.25,1);
+  ds.forEach(function(x){if(x[1]>mx)mx=x[1];});
+  var bars=$("jatah-bars");
+  bars.innerHTML=ds.map(function(x){
+    var h=x[1]>0?Math.max(2,x[1]/mx*100):0;
+    return '<div class="bw" title="'+fmtTglISO(x[0])+': '+rp(x[1])+'"><i class="'+(x[1]>lim?"o":"")+'" style="height:'+h+'%"></i></div>';
+  }).join("")+'<div class="lim" style="bottom:'+(lim/mx*100)+'%"></div>';
+  $("jatah-bars-labels").innerHTML=ds.map(function(x){return "<span>"+parseISO(x[0]).getDate()+"</span>";}).join("");
+  /* Isi awal simulasi rata-rata dengan rata-rata sebenarnya (bila kosong). */
+  var ax=$("ax");
+  if(ax&&document.activeElement!==ax&&!ax.value)ax.value=(v.laju||0)>0?String(Math.round(v.laju)):"";
+  perbaruiSimulasiJatah();
+}
+/* Simulasi Jatah (input sekali di bawah, di luar render). */
+function perbaruiSimulasiJatah(){
+  var v=terakhirVView;if(!v)return;
+  var sx=$("sx"), ax=$("ax"), so=$("so"), ao=$("ao");
+  if(!sx||!ax||!so||!ao)return;
+  if(v.mode!=="berjalan"){
+    so.textContent="Simulasi hanya untuk siklus berjalan.";
+    ao.textContent="Simulasi hanya untuk siklus berjalan.";
+    return;
+  }
+  var x=num(sx.value)||0, a=num(ax.value)||0;
+  var nj=Math.floor(Math.max(0,v.sisaUang-x)/Math.max(1,v.sisaHari));
+  so.innerHTML=x?("Jatah per hari jadi <b>"+rp(nj)+"</b> ("+(nj<v.jatah?"turun ":"naik ")+rp(Math.abs(v.jatah-nj))+")."):"Isi nominal untuk melihat jatah barumu.";
+  var pr=Math.round(v.sisaUang-a*v.sisaHari);
+  ao.innerHTML=a?("Perkiraan sisa saat gajian: <b class=\""+(pr<0?"warn":"")+"\">"+rp(pr)+"</b>. "+(pr>=0?"Kamu masih di jalur aman.":"Uangmu habis sebelum gajian.")):"Isi rata-rata harian untuk melihat perkiraan sisa.";
+}
+$("sx").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";perbaruiSimulasiJatah();});
+$("ax").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";perbaruiSimulasiJatah();});
+
+/* ---------- Catat Kilat (port prototipe 3 Des 2026) ---------- */
+var kilatKat="Makan";
+var kilatTerakhir=null; /* {nominal, kategori, jatahSebelum, jatahSesudah} */
+function bangunKilat(){
+  /* Tiles kategori (8 kategori live) + select kategori kartu cepat Beranda
+     + select kategori form tambah Riwayat. */
+  var tiles=$("kilat-tiles");
+  tiles.innerHTML=KATEGORI.map(function(k){
+    return '<button type="button" data-kc="'+esc(k)+'" aria-pressed="'+(k===kilatKat)+'">'+esc(k)+'</button>';
+  }).join("");
+  var qc=$("qc");
+  qc.innerHTML=KATEGORI.map(function(k){
+    return '<option'+(k==="Makan"?" selected":"")+'>'+esc(k)+'</option>';
+  }).join("");
+  var rc=$("rc");
+  rc.innerHTML=KATEGORI.map(function(k){
+    return '<option'+(k==="Makan"?" selected":"")+'>'+esc(k)+'</option>';
+  }).join("");
+}
+function perbaruiPratinjauKilat(){
+  var v=terakhirVView;if(!v)return;
+  var ka=$("ka"), kp=$("kp");if(!ka||!kp)return;
+  var x=num(ka.value)||0;
+  kp.innerHTML=x?("Jatah hari ini jadi <b>"+rp(Math.floor(Math.max(0,v.sisaUang-x)/Math.max(1,v.sisaHari)))+"</b> setelah dicatat."):"Isi nominal untuk melihat jatah barumu.";
+}
+function renderKilat(v){
+  perbaruiPratinjauKilat();
+  /* Konfirmasi terakhir (tetap tampil sampai ada catatan baru). */
+  var ok=$("kilat-ok");
+  if(ok){
+    if(kilatTerakhir){
+      ok.hidden=false;
+      ok.textContent="Tercatat "+rp(kilatTerakhir.nominal)+" untuk "+kilatTerakhir.kategori+". Jatah hari ini turun dari "+rp(kilatTerakhir.jatahSebelum)+" ke "+rp(kilatTerakhir.jatahSesudah)+".";
+    }else ok.hidden=true;
+  }
+  /* Baru dicatat: 5 transaksi terakhir (dengan Ubah/Hapus). */
+  var box=$("kilat-terbaru");
+  if(box){
+    var list=(state?state.transaksi:[]).slice().sort(function(a,b){
+      if(a.tanggal!==b.tanggal)return a.tanggal<b.tanggal?1:-1;
+      return b.id-a.id;
+    }).slice(0,5);
+    box.innerHTML=list.length?'<ul class="riwayat">'+daftarTxHTML(list,false)+'</ul>':"<p class=\"sub\">Belum ada transaksi.</p>";
+  }
+}
+$("ka").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";perbaruiPratinjauKilat();});
+$("kilat-amts").addEventListener("click",function(e){
+  var b=e.target.closest("[data-amt]");if(!b)return;
+  $("ka").value=fmtNum(+b.getAttribute("data-amt"));
+  $("kilat-amts").querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  perbaruiPratinjauKilat();
+});
+$("kilat-tiles").addEventListener("click",function(e){
+  var b=e.target.closest("[data-kc]");if(!b)return;
+  kilatKat=b.getAttribute("data-kc");
+  $("kilat-tiles").querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-kc")===kilatKat?"true":"false");});
+  perbaruiPratinjauKilat();
+});
+$("kb").addEventListener("click",function(){
+  var v=terakhirVView;
+  var jml=num($("ka").value);
+  var ps=$("kilat-pesan");
+  if(!jml||jml<=0){ps.textContent="Isi nominal dulu dengan angka lebih dari Rp0.";ps.className="msg err";return;}
+  var tgl=tanggalDefaultCatat();
+  var sisaSebelum=v?v.sisaUang:0, hariSebelum=v?Math.max(1,v.sisaHari):1;
+  kilatTerakhir={nominal:jml,kategori:kilatKat,jatahSebelum:v?v.jatah:0,
+    jatahSesudah:Math.floor(Math.max(0,sisaSebelum-jml)/hariSebelum)};
+  simpanTransaksi({jenis:"out",kategori:kilatKat,nominal:jml,tanggal:tgl,catatan:"",qris:null,editId:null});
+  $("ka").value="";
+  ps.textContent="";
+  tampilToast("Tercatat: "+rp(jml)+" ("+kilatKat+")."+akhiranPeriodeSimpan(tgl),{sukses:true});
+});
+/* Ubah/Hapus juga dari daftar "Baru dicatat" di Catat Kilat. */
+$("catat").addEventListener("click",function(e){
+  var ub=e.target.closest("[data-ubah]"), hp=e.target.closest("[data-hapus]");
+  if(ub){mulaiUbah(+ub.getAttribute("data-ubah"));return;}
+  if(hp){mintaHapus(+hp.getAttribute("data-hapus"),hp);}
+});
+/* Kartu Catat kilat di Beranda (quick add). */
+$("qa").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
+$("qb").addEventListener("click",function(){
+  var jml=num($("qa").value);
+  if(!jml||jml<=0){tampilToast("Isi nominal dulu.",{});return;}
+  var kat=$("qc").value||"Makan";
+  var tgl=tanggalDefaultCatat();
+  simpanTransaksi({jenis:"out",kategori:kat,nominal:jml,tanggal:tgl,catatan:"",qris:null,editId:null});
+  $("qa").value="";
+  tampilToast("Tercatat: "+rp(jml)+" ("+kat+")."+akhiranPeriodeSimpan(tgl),{sukses:true});
+});
+$("quick-ocr").addEventListener("click",function(){tampilkanTab("ocr");});
+$("kilat-ocr").addEventListener("click",function(){tampilkanTab("ocr");});
+$("kilat-lengkap").addEventListener("click",function(){tampilkanTab("catat-lengkap");});
+bangunKilat();
 
 function gantiPeriode(val){
   if(val==="tambah"){bukaModalPeriode();render();return;}
@@ -2719,6 +3116,7 @@ function gantiPeriode(val){
 }
 $("peta-periode").addEventListener("change",function(){gantiPeriode(this.value);});
 $("riwayat-periode").addEventListener("change",function(){gantiPeriode(this.value);});
+$("insight-periode").addEventListener("change",function(){gantiPeriode(this.value);});
 $("ke-siklus-berjalan").addEventListener("click",function(){
   periodeLihat="berjalan";
   render();
@@ -2727,12 +3125,11 @@ $("ke-siklus-berjalan").addEventListener("click",function(){
   animasiGantiPeriode();
   window.scrollTo(0,0);
 });
-$("ke-budget").addEventListener("click",function(){tampilkanTab("peta");});
 /* Ganti periode/minggu: daftar cross-fade + angka count-up ulang (dipanggil
    di handler pemilih periode/minggu, di samping animasiMasukBeranda). */
 function animasiGantiPeriode(){
   if(kurangiGerak())return;
-  ["kemana-list","terbaru-list","progres-card","prediksi-card","analitik-alokasi-card","analitik-batang-card"].forEach(function(id,i){
+  ["kemana-list","kilat-terbaru","prediksi-card"].forEach(function(id,i){
     var el=$(id);if(!el)return;
     el.style.animation="fadeUp .3s ease-out "+(i*40)+"ms both";
     setTimeout(function(){el.style.animation="";},700);
@@ -2777,112 +3174,217 @@ function animasiBarBeranda(){
 /* Peta Uang — restyle visual prototype (donut r=60 + legenda baris);
    logika data TIDAK berubah. v = siklus yang dilihat, hariAgg = agregat
    tanggal terpilih (null = seluruh siklus). Segmen donut tergambar masuk. */
+/* ---------- Peta Uang v5.5 (port prototipe 3 Des 2026) ----------
+   Donut pembagian pemasukan + alur uang + Budget per kategori (live) +
+   Kemana (proyeksi). */
 function renderPeta(v,hariAgg){
   var keluar=hariAgg?hariAgg.keluar:v.keluar;
-  var perKat=hariAgg?hariAgg.perKat:v.perKat;
-  var disisihkan=hariAgg?hariAgg.disisihkan:v.disisihkan;
-  var kosong=keluar<=0;
-  $("peta-kosong").hidden=!kosong;
-  $("peta-isi").hidden=kosong;
-  if(kosong)return;
-  $("peta-total").textContent=rp(keluar);
-  $("peta-sub").textContent="Periode "+fmtTglISO(v.mulaiISO)+" s.d. "+fmtTglISO(iso(addDays(parseISO(v.akhirISO),-1)));
-  $("disisihkan").innerHTML=disisihkan>0
-    ? "Tabungan — disisihkan: <b>"+rp(disisihkan)+"</b><br><span style=\"color:var(--muted)\">Tabungan tidak dihitung sebagai pengeluaran, karena sudah dipisahkan di awal lewat target tabungan.</span>"
-    : "Tabungan — disisihkan: <b>Rp0</b><br><span style=\"color:var(--muted)\">Catatan berkategori Tabungan tampil di sini, bukan sebagai pengeluaran.</span>";
-}
-/* ---------- Analitik Beranda (permintaan Client, 30 Nov 2026) ----------
-   1) Donut alokasi gaji per siklus: total masuk (gaji + pemasukan lain)
-      dibagi Tagihan tetap, Target tabungan, Uang bebas.
-   2) Batang pengeluaran uang bebas per kategori — datanya sama dengan
-      Peta Uang, tapi tampil di Beranda; bila tanggal dipilih, hanya
-      tanggal itu yang dihitung (hariAgg), seperti Kemana. */
-var WARNA_ALOKASI={"Tagihan tetap":"#C0392B","Target tabungan":"#0E7490","Uang bebas":"#1FB882"};
-function renderAnalitik(v,hariAgg){
-  /* 1) Donut alokasi gaji — selalu per siklus (gaji/tagihan/target tidak berubah per hari). */
-  var tagihan=v.tagihan==null?0:v.tagihan;
-  var target=v.target==null?0:v.target;
   var totalMasuk=v.gaji+(v.pemasukan||0);
-  var akhirSiklus=iso(addDays(parseISO(v.akhirISO),-1));
-  $("alokasi-sub").textContent="Periode "+fmtTglISO(v.mulaiISO)+" s.d. "+fmtTglISO(akhirSiklus)+".";
-  var seg=$("alokasi-seg");
-  if(totalMasuk<=0){
-    seg.innerHTML="";
-    $("alokasi-total").textContent="Rp0";
-    $("alokasi-legend").innerHTML="<li>Belum ada gaji di siklus ini.</li>";
-  }else{
-    var bagian=[["Tagihan tetap",tagihan],["Target tabungan",target],["Uang bebas",v.bebas]];
-    var totalBag=0;
-    bagian.forEach(function(b){if(b[1]>0)totalBag+=b[1];});
-    var denom=Math.max(totalMasuk,totalBag);
-    var C=2*Math.PI*60, off=0;
-    seg.innerHTML="";
-    bagian.forEach(function(b){
-      if(b[1]<=0)return;
-      var len=C*b[1]/denom;
-      var el=document.createElementNS("http://www.w3.org/2000/svg","circle");
-      el.setAttribute("cx","80");el.setAttribute("cy","80");el.setAttribute("r","60");
-      el.setAttribute("fill","none");el.setAttribute("stroke",WARNA_ALOKASI[b[0]]);el.setAttribute("stroke-width","24");
-      el.setAttribute("stroke-dasharray",len+" "+(C-len));
-      el.setAttribute("stroke-dashoffset",-off);
-      el.setAttribute("transform","rotate(-90 80 80)");
-      seg.appendChild(el);off+=len;
-    });
-    $("alokasi-total").setAttribute("data-nilai","0");
-    animasiAngka($("alokasi-total"),totalMasuk,rpSingkat);
-    $("alokasi-legend").innerHTML=bagian.map(function(b){
-      var pct=Math.round(b[1]/totalMasuk*100);
-      return '<li><span><i style="background:'+WARNA_ALOKASI[b[0]]+'"></i>'+esc(b[0])+'</span>'+
-        '<span class="pct">'+rp(b[1])+' &middot; '+pct+'%</span></li>';
-    }).join("");
-  }
-  /* 2) Batang per kategori — tanggal terpilih bila ada, kalau tidak seluruh siklus. */
-  var perKatTampil=hariAgg?hariAgg.perKat:v.perKat;
-  var keluarTampil=hariAgg?hariAgg.keluar:v.keluar;
-  $("batang-sub").textContent="Pengeluaran siklus ini: "+rp(keluarTampil)+".";
-  var box=$("analitik-batang");
-  if(keluarTampil<=0){
-    box.innerHTML="<p class=\"fade-masuk\" style=\"margin:0\">Belum ada pengeluaran "+(hariAgg?"di tanggal ini":"di siklus ini")+".</p>";
+  var kosong=totalMasuk<=0&&keluar<=0;
+  $("peta-kosong").hidden=!kosong;
+  $("peta-konten").hidden=kosong;
+  if(kosong)return;
+  /* Donut: Tagihan / Tabungan / Terpakai / Sisa jatah. */
+  var tagihan=v.tagihan==null?0:v.tagihan, target=v.target==null?0:v.target;
+  var bag=[
+    ["Tagihan",tagihan,"#3b4f8f"],
+    ["Tabungan",target,"#0f7a4d"],
+    ["Terpakai",keluar,"#b45309"],
+    ["Sisa jatah",Math.max(0,v.sisaUang),"#2563eb"]
+  ];
+  gambarDonutPeta(bag,totalMasuk,rp);
+  /* Alur uang. */
+  var wf=[
+    ["Pemasukan",totalMasuk,"#0f7a4d"," +"],
+    ["Tabungan",target,"#3b4f8f"," \u2212"],
+    ["Tagihan tetap",tagihan,"#3b4f8f"," \u2212"],
+    ["Uang bebasmu",v.bebas,"#2563eb"," ="],
+    ["Terpakai",keluar,"#b45309"," \u2212"],
+    ["Sisa dana siklus",v.sisaUang,"#2563eb"," ="]
+  ];
+  var M=Math.max(1,totalMasuk);
+  $("peta-alur").innerHTML=wf.map(function(w){
+    var persen=Math.max(0,Math.min(100,w[1]/M*100));
+    return '<div class="wf"><span>'+esc(w[0])+'</span><div class="k"><i style="width:'+persen+'%;background:'+w[2]+'"></i></div><span class="t">'+w[3]+' '+rp(w[1])+'</span></div>';
+  }).join("");
+  $("peta-kategori-sub").textContent="Dari uang bebasmu "+rp(v.bebas)+".";
+  renderKemana(v);
+}
+/* Kemana uangmu akan pergi: proyeksi tiap kategori sampai gajian bila ritme
+   sekarang berlanjut + proyeksi sisa saat gajian. */
+function renderKemana(v){
+  var box=$("kemana-list");
+  if(!box)return;
+  if(v.keluar<=0){
+    box.innerHTML='<p class="sub">Belum ada pengeluaran di siklus ini \u2014 proyeksi muncul setelah kamu mencatat.</p>';
     return;
   }
-  var urut=KATEGORI.filter(function(k){return (perKatTampil[k]||0)>0;})
-    .sort(function(a,b){return (perKatTampil[b]||0)-(perKatTampil[a]||0);});
-  /* Tinggi kolom = persen dari total pengeluaran, BUKAN relatif ke kolom
-     terbesar — supaya tinggi yang dilihat mata sama persis dengan persen
-     di labelnya (perbaikan logika 30 Nov 2026). */
-  var pctKat=persenSeratus(urut.map(function(k){return perKatTampil[k];}));
-  var html='<div class="ak-grafik"><div class="ak-area">'+urut.map(function(k,i){
-    var val=perKatTampil[k];
-    var h=pctKat[i];
-    return '<button type="button" class="ak-kolom" data-kat="'+esc(k)+'" aria-label="'+esc(k)+' '+rp(val)+'">'+
-      '<span class="ak-nilai"><span class="cu" data-nilai="0" data-v="'+val+'" data-f="singkat">Rp0</span></span>'+
-      '<span class="ak-batang" style="height:0%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),'+WARNA[k]+';box-shadow:0 6px 16px '+WARNA[k]+'44'+(kurangiGerak()?'':';transition-delay:'+(i*70)+'ms')+'" data-h="'+h+'"></span></button>';
-  }).join("")+'</div><div class="ak-labels">'+urut.map(function(k,i){
-    var pct=pctKat[i];
-    return '<button type="button" class="ak-label" data-kat="'+esc(k)+'">'+esc(k)+'<small>'+pct+'%</small></button>';
-  }).join("")+'</div></div>';
+  var urut=KATEGORI.filter(function(k){return k!=="Tabungan"&&(v.perKat[k]||0)>0;})
+    .sort(function(a,b){return (v.perKat[b]||0)-(v.perKat[a]||0);});
+  var proyeksiAkhir=Math.max(0,Math.round(v.sisaUang-(v.laju||0)*v.sisaHari));
+  var html=urut.slice(0,5).map(function(k){
+    var val=v.perKat[k];
+    var pct=Math.round(val/v.keluar*100);
+    var proy=Math.round(val/Math.max(1,v.hariBerjalan)*(v.hariBerjalan+v.sisaHari));
+    return '<div class="tx-row"><div><b>'+esc(k)+'</b><span class="d">'+pct+'% dari pengeluaran \u00b7 proyeksi '+rp(proy)+' saat gajian</span></div><b>'+rp(val)+'</b></div>';
+  }).join("");
+  html+='<div class="tot tot-out"><span>Proyeksi sisa saat gajian</span><span>'+rp(proyeksiAkhir)+'</span></div>';
   box.innerHTML=html;
-  animasiSemuaCu(box);
-  var kolomBatang=box.querySelectorAll(".ak-batang");
-  if(kurangiGerak()){
-    kolomBatang.forEach(function(b){b.style.height=b.getAttribute("data-h")+"%";});
-  }else{
-    void box.offsetWidth;
-    kolomBatang.forEach(function(b){b.style.height=b.getAttribute("data-h")+"%";});
-  }
 }
-$("analitik-batang").addEventListener("click",function(e){
-  var b=e.target.closest("[data-kat]");if(!b)return;
-  setFilter(b.getAttribute("data-kat"));
-});
+
+/* ---------- Insight v5.5 (port prototipe 3 Des 2026) ----------
+   Kapan boros (pola hari) + Ke mana (hari & kategori terboros) +
+   Bagaimana berubah (tren harian) + Ringkasan (3 insight live) +
+   Prediksi + Monitoring (dari Analytics lama). */
+function renderInsight(c,p,v,arsipAktif){
+  var txs=(v.tx||[]).filter(function(t){return isKeluar(t)&&t.kategori!=="Tabungan";});
+  var ref=hariIni();
+  /* --- Kapan kamu paling boros? (pola 4 minggu terakhir / periode dilihat) --- */
+  var sejak=iso(addDays(ref,-27));
+  var wfTx=arsipAktif?txs:txs.filter(function(t){return t.tanggal>=sejak;});
+  var perHariNama=["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
+  var perHari=[0,0,0,0,0,0,0];
+  wfTx.forEach(function(t){
+    var d=parseISO(t.tanggal);
+    var idx=(d.getDay()+6)%7; /* Senin=0 */
+    perHari[idx]+=t.nominal;
+  });
+  var wfBox=$("insight-wf");
+  $("insight-wf-sub").textContent=arsipAktif?"Pola hari di periode ini, dihitung dari transaksi yang tercatat.":"Pola 4 minggu terakhir, dihitung dari transaksi yang tercatat.";
+  if(wfTx.length<3){
+    wfBox.innerHTML='<p class="sub">Catat minimal 3 pengeluaran supaya pola harimu terlihat. Saat ini ada '+wfTx.length+' catatan.</p>';
+  }else{
+    var mxHari=Math.max.apply(null,perHari.concat([1]));
+    wfBox.innerHTML=perHari.map(function(val,i){
+      var persen=Math.round(val/mxHari*100);
+      return '<div class="wf"><span>'+perHariNama[i]+'</span><div class="k"><i style="width:'+persen+'%;background:'+(val===mxHari&&val>0?"#b45309":"var(--blue)")+'"></i></div><span class="t">'+rp(val)+'</span></div>';
+    }).join("");
+  }
+  /* --- Kamu lebih boros ke mana? --- */
+  var urutK=KATEGORI.filter(function(k){return k!=="Tabungan"&&(v.perKat[k]||0)>0;})
+    .sort(function(a,b){return (v.perKat[b]||0)-(v.perKat[a]||0);});
+  var big=urutK[0]||null, bigTotal=big?v.perKat[big]:0;
+  var bigPct=v.keluar>0?Math.round(bigTotal/v.keluar*100):0;
+  /* Hari paling boros (tanggal dengan pengeluaran terbesar). */
+  var perTgl={};
+  txs.forEach(function(t){perTgl[t.tanggal]=(perTgl[t.tanggal]||0)+t.nominal;});
+  var hariTop=null, hariTopVal=0;
+  Object.keys(perTgl).forEach(function(d){if(perTgl[d]>hariTopVal){hariTopVal=perTgl[d];hariTop=d;}});
+  var lim=v.totalHari>0?Math.round(v.bebas/v.totalHari):0;
+  var lemah=$("ins-lemah"), katEl=$("ins-kategori");
+  if(!txs.length){
+    lemah.innerHTML='<span class="tag5">Belum ada data</span><b>Hari paling boros</b><p>Catat pengeluaran dulu supaya polanya terlihat.</p>';
+    katEl.innerHTML='<span class="tag5">Belum ada data</span><b>Kategori paling besar</b><p>Catat pengeluaran dulu supaya polanya terlihat.</p>';
+  }else{
+    var hariTopNama=hariTop?HARI[parseISO(hariTop).getDay()]+", "+fmtTglISO(hariTop):"\u2014";
+    lemah.innerHTML='<span class="tag5 '+(hariTopVal>lim*1.5?"r":"g")+'">'+(hariTopVal>lim*1.5?"Perhatian":"Aman")+'</span><b>Hari paling boros: '+esc(hariTopNama)+'</b><p>'+rp(hariTopVal)+' di hari itu, '+(hariTopVal>lim?rp(hariTopVal-lim)+" di atas":"masih di bawah")+' batas harian '+rp(lim)+'.</p>';
+    katEl.innerHTML='<span class="tag5 '+(bigPct>50?"r":"g")+'">'+(bigPct>50?"Perhatian":"Aman")+'</span><b>'+esc(big||"\u2014")+' paling besar</b><p>'+rp(bigTotal)+' atau '+bigPct+'% dari pengeluaran. '+(bigPct>50?"Coba beri batas mingguan untuk pos ini.":"Porsinya masih seimbang.")+'</p>';
+  }
+  /* Makan + Belanja gabungan vs 60% jatah. */
+  var gab=(v.perKat["Makan"]||0)+(v.perKat["Belanja"]||0);
+  var gabHari=v.hariBerjalan>0?Math.round(gab/v.hariBerjalan):0;
+  var batasGab=Math.round(v.jatah*0.6);
+  $("ins-out").textContent="Makan & Belanja gabungan rata-rata "+rp(gabHari)+"/hari, batas gabungannya "+rp(batasGab)+"/hari ("+(gabHari>batasGab?"di atas batas \u2014 coba kurangi salah satunya.":"masih aman.")+")";
+  /* --- Bagaimana pengeluaranmu berubah? (tren harian 14 hari terakhir) --- */
+  var svBox=$("insight-sv");
+  var akhirSv=arsipAktif?addDays(parseISO(v.akhirISO),-1):ref;
+  var nSv=Math.min(14,Math.max(1,v.hariBerjalan));
+  var dsSv=[];
+  for(var i=nSv-1;i>=0;i--){
+    var dSv=iso(addDays(akhirSv,-i));
+    dsSv.push([dSv,perTgl[dSv]||0]);
+  }
+  var maxSv=Math.max.apply(null,dsSv.map(function(x){return x[1];}).concat([1]));
+  var minSv=Math.min.apply(null,dsSv.map(function(x){return x[1];}));
+  var avgSv=Math.round(dsSv.reduce(function(s,x){return s+x[1];},0)/Math.max(1,dsSv.length));
+  var Wsv=560,Hsv=150,PLsv=8,PRsv=8,PTsv=10,PBsv=18;
+  function Xsv(i){return PLsv+(Wsv-PLsv-PRsv)*(dsSv.length<=1?0:i/(dsSv.length-1));}
+  function Ysv(a){return PTsv+(Hsv-PTsv-PBsv)*(1-a/maxSv);}
+  var svgSv='<svg class="chart-svg" viewBox="0 0 '+Wsv+' '+Hsv+'" role="img" aria-label="Tren pengeluaran harian">';
+  svgSv+='<polyline points="'+dsSv.map(function(x,i){return Xsv(i).toFixed(1)+","+Ysv(x[1]).toFixed(1);}).join(" ")+'" fill="none" stroke="#2F6FED" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  dsSv.forEach(function(x,i){
+    svgSv+='<circle cx="'+Xsv(i)+'" cy="'+Ysv(x[1])+'" r="3" fill="#2F6FED"><title>'+fmtTglISO(x[0])+': '+rp(x[1])+'</title></circle>';
+  });
+  svgSv+='</svg>';
+  svBox.innerHTML=svgSv+'<div class="stats s3" style="margin-top:10px"><div><small>Rata-rata / hari</small><b>'+rp(avgSv)+'</b></div><div><small>Tertinggi</small><b>'+rp(maxSv)+'</b></div><div><small>Terendah</small><b>'+rp(minSv)+'</b></div></div>';
+  /* --- Ringkasan: 3 insight live (logika lama, wadah baru) --- */
+  var ringkas=$("insight-ringkas");
+  function isiRingkas(list){
+    ringkas.innerHTML=list.map(function(x,i){
+      return '<div class="insight-item" style="margin-bottom:14px"><span class="nomor">'+(i+1)+'</span><div><b>'+esc(x.tag)+'</b><p>'+esc(x.fakta)+' '+esc(x.proyeksi)+'</p></div></div>';
+    }).join("");
+  }
+  /* Tampilan arsip/kustom: gambaran dari periode yang dilihat. */
+  if(arsipAktif&&v){
+    var vv=v;
+    if(txs.length<3){
+      ringkas.innerHTML='<p class="fade-masuk" style="margin:0">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu. Saat ini ada '+txs.length+' catatan di periode ini.</p>';
+      tulisInsightPreview(null);
+      return;
+    }
+    var urutKA=KATEGORI.filter(function(k){return k!=="Tabungan"&&(vv.perKat[k]||0)>0;}).sort(function(a,b){return (vv.perKat[b]||0)-(vv.perKat[a]||0);});
+    var bigA=urutKA[0], bigTotalA=vv.perKat[bigA], bigPctA=Math.round(bigTotalA/vv.keluar*100);
+    var lajuV=Math.round(vv.keluar/Math.max(1,vv.totalHari));
+    var insLaju={tag:"Laju vs jatah",fakta:"Laju pengeluaranmu "+rp(lajuV)+"/hari, "+(lajuV>vv.jatah?"di atas":"di bawah")+" jatah "+rp(vv.jatah)+".",proyeksi:"Selama "+vv.totalHari+" hari di periode ini, total keluar "+rp(vv.keluar)+".",tindakan:"Bandingkan dengan jatah harianmu untuk melihat ritme periode ini."};
+    var insKatA={tag:"Kategori terbesar",fakta:bigA+" adalah kategori terbesarmu di periode ini: "+rp(bigTotalA)+" ("+bigPctA+"% dari pengeluaran).",proyeksi:"Rata-rata "+rp(Math.round(bigTotalA/Math.max(1,vv.totalHari)))+" per hari untuk "+bigA+".",tindakan:"Coba catat setiap pembelian "+bigA+" untuk melihat polanya."};
+    var insTabA;
+    if(vv.target>0){var pctTab=vv.gaji>0?Math.round(vv.target/vv.gaji*100):0;insTabA={tag:"Tabungan",fakta:"Target tabunganmu "+rp(vv.target)+" ("+pctTab+"% dari gaji) sudah dipisahkan di awal.",proyeksi:"Jatah harianmu tetap "+rp(vv.jatah)+" karena tabungan tidak ikut terpakai.",tindakan:"Cek lagi target ini di Riwayat bila gajimu berubah."};}
+    else{insTabA={tag:"Tabungan",fakta:"Kamu belum menetapkan target tabungan di periode ini.",proyeksi:"Tanpa target, seluruh gaji masuk ke uang bebas dan jatah harianmu "+rp(vv.jatah)+".",tindakan:"Coba tetapkan target tabungan di Riwayat, misalnya 10% dari gaji."};}
+    var listA=(lajuV>vv.jatah&&vv.jatah>0)?[insLaju,insKatA,insTabA]:[insKatA,insLaju,insTabA];
+    tulisInsightPreview(listA,{hemat:lajuV<=vv.jatah,top:bigA,topPct:bigPctA});
+    isiRingkas(listA);
+    return;
+  }
+  var cyc=cycleTx(state,hariIni()).filter(function(t){return isKeluar(t);});
+  if(cyc.length<3){
+    ringkas.innerHTML='<p class="fade-masuk" style="margin:0">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu. Saat ini ada '+cyc.length+' catatan di siklus ini.</p>';
+    tulisInsightPreview(null);
+    return;
+  }
+  var urutKB=KATEGORI.filter(function(k){return k!=="Tabungan"&&(c.perKat[k]||0)>0;})
+    .sort(function(a,b){return (c.perKat[b]||0)-(c.perKat[a]||0);});
+  var bigB=urutKB[0], bigTotalB=c.perKat[bigB], bigPctB=Math.round(bigTotalB/c.keluar*100);
+  var proyBig=Math.round(bigTotalB+(bigTotalB/c.hariBerjalan)*c.sisaHari);
+  /* Tiga insight prototipe 07 (data asli): hemat dari batas kumulatif,
+     kategori paling besar, proyeksi sisa saat gajian. */
+  var batas=batasWajar(v.bebas,v.totalHari,hariBatas(v));
+  var selisih=batas-v.keluar;
+  var insHemat;
+  if(selisih>=0){
+    insHemat={tag:"Kamu hemat dari batas",
+      fakta:"Pengeluaran "+hariBatas(v)+" hari Rp"+fmtNum(selisih)+" di bawah batas jatah.",
+      proyeksi:"",
+      tindakan:"Pertahankan ritme ini sampai gajian."};
+  }else{
+    insHemat={tag:"Kamu di atas batas",
+      fakta:"Pengeluaran "+hariBatas(v)+" hari Rp"+fmtNum(-selisih)+" di atas batas jatah.",
+      proyeksi:"",
+      tindakan:"Coba kurangi sekitar "+rp(Math.round(c.laju-c.jatah))+" per hari supaya cukup sampai gajian."};
+  }
+  var insKatB={tag:bigB+" paling besar",
+    fakta:"Sekitar "+bigPctB+"% dari pengeluaran siklus ini.",
+    proyeksi:"",
+    tindakan:"Coba catat setiap pembelian "+bigB+" minggu ini untuk melihat polanya."};
+  var sisaAkhir=Math.max(0,Math.round(v.sisaUang-c.laju*c.sisaHari));
+  var insProyeksi={tag:"Proyeksi akhir siklus",
+    fakta:"Dengan ritme sekarang, sisa sekitar "+rp(sisaAkhir)+" saat gajian.",
+    proyeksi:"Laju "+rp(Math.round(c.laju))+"/hari selama "+c.sisaHari+" hari lagi.",
+    tindakan:"Pindahkan sisa akhir siklus ke tabungan."};
+  var list=[insHemat,insKatB,insProyeksi];
+  /* Pratinjau Beranda (prototipe 00): topik ke-3 "Tagihan sudah teralokasi",
+     bukan proyeksi (proyeksi tetap di layar Insight). */
+  var insTabB;
+  if(v.target>0){insTabB={tag:"Tagihan sudah teralokasi",fakta:rp(v.tagihan||0)+" tagihan dan "+rp(v.target)+" tabungan sudah dipisah di awal siklus.",proyeksi:"Jatah harianmu tetap "+rp(v.jatah)+" karena tabungan tidak ikut terpakai.",tindakan:"Cek lagi target ini di Riwayat bila gajimu berubah."};}
+  else{insTabB={tag:"Tagihan sudah teralokasi",fakta:rp(v.tagihan||0)+" tagihan sudah dipisah di awal siklus.",proyeksi:"Jatah harianmu tetap "+rp(v.jatah)+" karena tagihan tidak ikut terpakai.",tindakan:"Cek lagi tagihanmu di Riwayat bila ada yang berubah."};}
+  tulisInsightPreview([insHemat,insKatB,insTabB],{hemat:selisih>=0,top:bigB,topPct:bigPctB});
+  isiRingkas(list);
+}
+/* Klik kategori di Beranda/Peta membuka Riwayat terfilter kategori itu. */
 function setFilter(k){
-  /* Filter kategori dihapus (sketsa Client 2 Des 2026): klik kategori di
-     Beranda/Analytics membuka tab Pengeluaran & Pemasukan di Riwayat. */
-  riwayatTab="bebas";
+  rwFilter=k;
   render();
   tampilkanTab("riwayat");
 }
-
 /* ---------- Budget Kategori (model Budggt + prototype 2.0) ----------
    Batas wajar = uang bebas ÷ panjang siklus (hari) × hari berjalan.
    Siklus berjalan: hari berjalan sampai hari ini; minggu terpilih: 7 hari;
@@ -2971,87 +3473,6 @@ $("budget-list").addEventListener("keydown",function(e){
 });
 
 /* ---------- Paham (insight) ---------- */
-function renderInsight(c,p,v,arsipAktif){
-  var box=$("insight-list");
-  /* Tampilan arsip/kustom: gambaran dari periode yang dilihat, bukan
-     siklus berjalan (revisi fleksibel 30 Nov 2026). */
-  if(arsipAktif&&v){
-    var vv=v;
-    var txs=(vv.tx||[]).filter(function(t){return isKeluar(t)&&t.kategori!=="Tabungan";});
-    if(txs.length<3){
-      box.innerHTML="<p class=\"fade-masuk\" style=\"margin:0\">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu. Saat ini ada "+txs.length+" catatan di periode ini.</p>";
-      $("insight-rekomendasi-teks").textContent="Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu.";
-      $("insight-rekomendasi").hidden=false;
-      tulisInsightPreview(null);
-      return;
-    }
-    var urutK=KATEGORI.filter(function(k){return k!=="Tabungan"&&(vv.perKat[k]||0)>0;}).sort(function(a,b){return (vv.perKat[b]||0)-(vv.perKat[a]||0);});
-    var big=urutK[0], bigTotal=vv.perKat[big], bigPct=Math.round(bigTotal/vv.keluar*100);
-    var lajuV=Math.round(vv.keluar/Math.max(1,vv.totalHari));
-    var insLaju={tag:"Laju vs jatah",fakta:"Laju pengeluaranmu "+rp(lajuV)+"/hari, "+(lajuV>vv.jatah?"di atas":"di bawah")+" jatah "+rp(vv.jatah)+".",proyeksi:"Selama "+vv.totalHari+" hari di periode ini, total keluar "+rp(vv.keluar)+".",tindakan:"Bandingkan dengan jatah harianmu untuk melihat ritme periode ini."};
-    var insKat={tag:"Kategori terbesar",fakta:big+" adalah kategori terbesarmu di periode ini: "+rp(bigTotal)+" ("+bigPct+"% dari pengeluaran).",proyeksi:"Rata-rata "+rp(Math.round(bigTotal/Math.max(1,vv.totalHari)))+" per hari untuk "+big+".",tindakan:"Coba catat setiap pembelian "+big+" untuk melihat polanya."};
-    var insTab;
-    if(vv.target>0){var pctTab=vv.gaji>0?Math.round(vv.target/vv.gaji*100):0;insTab={tag:"Tabungan",fakta:"Target tabunganmu "+rp(vv.target)+" ("+pctTab+"% dari gaji) sudah dipisahkan di awal.",proyeksi:"Jatah harianmu tetap "+rp(vv.jatah)+" karena tabungan tidak ikut terpakai.",tindakan:"Cek lagi target ini di Riwayat bila gajimu berubah."};}
-    else{insTab={tag:"Tabungan",fakta:"Kamu belum menetapkan target tabungan di periode ini.",proyeksi:"Tanpa target, seluruh gaji masuk ke uang bebas dan jatah harianmu "+rp(vv.jatah)+".",tindakan:"Coba tetapkan target tabungan di Riwayat, misalnya 10% dari gaji."};}
-    var listA=(lajuV>vv.jatah&&vv.jatah>0)?[insLaju,insKat,insTab]:[insKat,insLaju,insTab];
-    $("insight-rekomendasi-teks").textContent=listA[0].tindakan;
-    $("insight-rekomendasi").hidden=false;
-    tulisInsightPreview(listA);
-    box.innerHTML=listA.map(function(x,i){return '<div class="insight-item" style="margin-bottom:14px"><span class="nomor">'+(i+1)+'</span><div><b>'+esc(x.tag)+'</b><p>'+esc(x.fakta)+' '+esc(x.proyeksi)+'</p></div></div>';}).join("");
-    return;
-  }
-  var cyc=cycleTx(state,hariIni()).filter(function(t){return isKeluar(t);});
-  if(cyc.length<3){
-    box.innerHTML="<p class=\"fade-masuk\" style=\"margin:0\">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu. Saat ini ada "+cyc.length+" catatan di siklus ini.</p>";
-    $("insight-rekomendasi-teks").textContent="Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu.";
-      $("insight-rekomendasi").hidden=false;
-    tulisInsightPreview(null);
-    return;
-  }
-  var urutK=KATEGORI.filter(function(k){return k!=="Tabungan"&&(c.perKat[k]||0)>0;})
-    .sort(function(a,b){return (c.perKat[b]||0)-(c.perKat[a]||0);});
-  var big=urutK[0], bigTotal=c.perKat[big], bigPct=Math.round(bigTotal/c.keluar*100);
-  var proyBig=Math.round(bigTotal+(bigTotal/c.hariBerjalan)*c.sisaHari);
-
-  /* Tiga insight prototipe 07 (data asli): hemat dari batas kumulatif,
-     kategori paling besar, proyeksi sisa saat gajian. */
-  var batas=batasWajar(v.bebas,v.totalHari,hariBatas(v));
-  var selisih=batas-v.keluar;
-  var insHemat;
-  if(selisih>=0){
-    insHemat={tag:"Kamu hemat dari batas",
-      fakta:"Pengeluaran "+hariBatas(v)+" hari Rp"+fmtNum(selisih)+" di bawah batas jatah.",
-      proyeksi:"",
-      tindakan:"Pertahankan ritme ini sampai gajian."};
-  }else{
-    insHemat={tag:"Kamu di atas batas",
-      fakta:"Pengeluaran "+hariBatas(v)+" hari Rp"+fmtNum(-selisih)+" di atas batas jatah.",
-      proyeksi:"",
-      tindakan:"Coba kurangi sekitar "+rp(Math.round(c.laju-c.jatah))+" per hari supaya cukup sampai gajian."};
-  }
-  var insKat={tag:big+" paling besar",
-    fakta:"Sekitar "+bigPct+"% dari pengeluaran siklus ini.",
-    proyeksi:"",
-    tindakan:"Coba catat setiap pembelian "+big+" minggu ini untuk melihat polanya."};
-  var sisaAkhir=Math.max(0,Math.round(v.sisaUang-c.laju*c.sisaHari));
-  var insProyeksi={tag:"Proyeksi akhir siklus",
-    fakta:"Dengan ritme sekarang, sisa sekitar "+rp(sisaAkhir)+" saat gajian.",
-    proyeksi:"Laju "+rp(Math.round(c.laju))+"/hari selama "+c.sisaHari+" hari lagi.",
-    tindakan:"Pindahkan sisa akhir siklus ke tabungan."};
-  var list=[insHemat,insKat,insProyeksi];
-  /* Pratinjau Beranda (prototipe 00): topik ke-3 "Tagihan sudah teralokasi",
-     bukan proyeksi (proyeksi tetap di layar Insight). */
-  var insTabB;
-  if(v.target>0){insTabB={tag:"Tagihan sudah teralokasi",fakta:rp(v.tagihan||0)+" tagihan dan "+rp(v.target)+" tabungan sudah dipisah di awal siklus.",proyeksi:"Jatah harianmu tetap "+rp(v.jatah)+" karena tabungan tidak ikut terpakai.",tindakan:"Cek lagi target ini di Riwayat bila gajimu berubah."};}
-  else{insTabB={tag:"Tagihan sudah teralokasi",fakta:rp(v.tagihan||0)+" tagihan sudah dipisah di awal siklus.",proyeksi:"Jatah harianmu tetap "+rp(v.jatah)+" karena tagihan tidak ikut terpakai.",tindakan:"Cek lagi tagihanmu di Riwayat bila ada yang berubah."};}
-  $("insight-rekomendasi-teks").textContent=selisih>=0?"Pertahankan jatah harian, lalu pindahkan sisa akhir siklus ke tabungan.":insHemat.tindakan;
-  $("insight-rekomendasi").hidden=false;
-  tulisInsightPreview([insHemat,insKat,insTabB]);
-  box.innerHTML=list.map(function(x,i){
-    return '<div class="insight-item" style="margin-bottom:14px"><span class="nomor">'+(i+1)+'</span><div><b>'+esc(x.tag)+'</b><p>'+esc(x.fakta)+' '+esc(x.proyeksi)+'</p></div></div>';
-  }).join("");
-}
-
 /* ---------- Riwayat ----------
    Tanpa filter tanggal: catatan pada periode yang dilihat (siklus berjalan
    atau arsip yang dipilih lewat dropdown periode di Beranda/Peta/Riwayat).
@@ -3081,44 +3502,62 @@ function daftarTxHTML(list,arsipAktif){
    Semua = 3 seksi (3 Inputan / Pemasukan / Pengeluaran);
    Setup = kartu Uang (dari Akun); Pengeluaran & Pemasukan = uang bebas
    (pengeluaran tanpa transfer Tabungan) + pemasukan di luar gaji. */
+/* ---------- Riwayat v5.5 (port prototipe 3 Des 2026) ----------
+   Tambah transaksi + filter kategori + daftar dikelompokkan per tanggal.
+   Ubah/Hapus lewat handler delegasi yang sudah ada di #riwayat. */
+var rwFilter="Semua";
 function renderRiwayat(v,hariAgg,arsipAktif){
   var dasar=hariAgg?hariAgg.tx:(v&&v.tx?v.tx:[]);
   var list=dasar.slice().sort(function(a,b){
     if(a.tanggal!==b.tanggal)return a.tanggal<b.tanggal?1:-1;
     return b.id-a.id;
   });
-  ["semua","setup","bebas"].forEach(function(n){
-    var p=$("rw-panel-"+n);if(p)p.hidden=riwayatTab!==n;
-  });
-  document.querySelectorAll("[data-rwtab]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-rwtab")===riwayatTab);});
-  /* --- Tab Semua --- */
-  var masuk=list.filter(function(t){return isPemasukan(t);});
-  var keluar=list.filter(function(t){return isKeluar(t);});
-  var transfer=list.filter(function(t){return !isPemasukan(t)&&t.kategori==="Tabungan";});
-  var inp='<li><div class="tx-tumbuh"><b>Gaji</b><span>Gaji periode ini</span></div><span class="tx-nom">'+rp(v?v.gaji:0)+'</span></li>'+
-    '<li><div class="tx-tumbuh"><b>Tabungan</b><span>Target tabungan periode ini</span></div><span class="tx-nom">'+(v&&v.target!=null?rp(v.target):"\u2014")+'</span></li>'+
-    '<li><div class="tx-tumbuh"><b>Tagihan</b><span>Total tagihan tetap periode ini</span></div><span class="tx-nom">'+(v&&v.tagihan!=null?rp(v.tagihan):"\u2014")+'</span></li>';
-  transfer.forEach(function(t){
-    inp+='<li class="rw-transfer"><div class="tx-tumbuh"><b>'+esc(t.catatan||"Transfer Tabungan")+'</b><span>Tabungan \u00b7 '+fmtTglISO(t.tanggal)+'</span></div><span class="tx-nom">\u2212'+rp(t.nominal)+'</span>'+
-      (arsipAktif?"":'<div class="tx-aksi"><button type="button" data-ubah="'+t.id+'">Ubah</button><button type="button" class="hapus" data-hapus="'+t.id+'">Hapus</button></div>')+'</li>';
-  });
-  $("rw-inputan-list").innerHTML=inp;
-  $("rw-masuk-list").innerHTML=masuk.length?daftarTxHTML(masuk,arsipAktif):'<li class="fade-masuk">Belum ada pemasukan tambahan di periode ini.</li>';
-  $("rw-keluar-hitung").textContent=keluar.length+" catatan";
-  $("rw-keluar-list").innerHTML=keluar.length?daftarTxHTML(keluar,arsipAktif):'<li class="fade-masuk">Belum ada pengeluaran di periode ini.</li>';
-  /* --- Tab Pengeluaran & Pemasukan --- */
-  var bebas=list.filter(function(t){return isKeluar(t)||(isPemasukan(t)&&t.kategori!=="Gaji");});
+  /* Chips filter: Semua + 8 kategori live + Pemasukan. */
+  var chips=$("rw-chips");
+  var semuaChip=["Semua"].concat(KATEGORI,["Pemasukan"]);
+  chips.innerHTML=semuaChip.map(function(k){
+    return '<button type="button" class="chip" data-f="'+esc(k)+'" aria-pressed="'+(k===rwFilter)+'">'+esc(k)+'</button>';
+  }).join("");
+  /* Filter aktif. */
+  var tampil=list;
+  if(rwFilter==="Pemasukan")tampil=list.filter(function(t){return isPemasukan(t);});
+  else if(rwFilter!=="Semua")tampil=list.filter(function(t){return t.kategori===rwFilter;});
   var keluarT=0, masukT=0;
-  bebas.forEach(function(t){if(isPemasukan(t))masukT+=t.nominal;else if(isKeluar(t))keluarT+=t.nominal;});
-  if(!bebas.length){
-    $("riwayat-total").textContent="Belum ada catatan di periode ini.";
-    $("riwayat-list").innerHTML='<li class="fade-masuk">'+(hariAgg?"Belum ada catatan di tanggal ini.":"Belum ada catatan. Catat pengeluaran pertamamu lewat Catat Kilat.")+'</li>';
-    return;
+  tampil.forEach(function(t){if(isPemasukan(t))masukT+=t.nominal;else if(isKeluar(t))keluarT+=t.nominal;});
+  $("rw-jumlah").textContent=list.length+" catatan di "+(arsipAktif?"periode ini":"siklus ini")+". Hapus yang salah, jatahmu dihitung ulang.";
+  $("rw-total").textContent="Total: "+tampil.length+" catatan \u00b7 keluar "+rp(keluarT)+" \u00b7 masuk "+rp(masukT);
+  var box=$("rw-list");
+  if(!tampil.length){
+    box.innerHTML='<p class="fade-masuk sub">Belum ada transaksi'+(rwFilter!=="Semua"?" di kategori "+rwFilter:"")+'. Catat pengeluaran di atas.</p>';
+  }else{
+    box.innerHTML='<ul class="riwayat">'+daftarTxHTML(tampil,arsipAktif)+'</ul>';
   }
-  $("riwayat-total").innerHTML="Total yang ditampilkan: <b>"+bebas.length+" catatan</b> \u00b7 keluar <span class=\"cu\" data-nilai=\"0\" data-v=\""+keluarT+"\">Rp0</span> \u00b7 masuk <span class=\"cu\" data-nilai=\"0\" data-v=\""+masukT+"\">Rp0</span>";
-  animasiSemuaCu($("riwayat-total"));
-  $("riwayat-list").innerHTML=daftarTxHTML(bebas,arsipAktif);
+  /* Tanggal default form tambah (bila kosong) + batas rentang periode. */
+  var rd=$("rd");
+  if(rd&&!rd.value)rd.value=tanggalDefaultCatat();
+  if(rd){rd.min=v.mulaiISO;rd.max=iso(addDays(parseISO(v.akhirISO),-1));}
 }
+$("rw-chips").addEventListener("click",function(e){
+  var b=e.target.closest("[data-f]");if(!b)return;
+  rwFilter=b.getAttribute("data-f");
+  render();
+});
+$("ra").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
+$("rb").addEventListener("click",function(){
+  var jml=num($("ra").value), tgl=$("rd").value;
+  var ps=$("rw-pesan");
+  if(!jml||jml<=0){ps.textContent="Isi nominal dulu dengan angka lebih dari Rp0.";ps.className="msg err";return;}
+  if(!tgl){ps.textContent="Pilih tanggalnya dulu.";ps.className="msg err";return;}
+  simpanTransaksi({jenis:"out",kategori:$("rc").value||"Makan",nominal:jml,tanggal:tgl,catatan:"",qris:null,editId:null});
+  $("ra").value="";
+  ps.textContent="Transaksi ditambahkan.";
+  ps.className="msg ok";
+  tampilToast("Transaksi ditambahkan."+akhiranPeriodeSimpan(tgl),{sukses:true});
+});
+/* Kembali dari Set Up Inputan / Catat lengkap. */
+$("setup-kembali").addEventListener("click",function(){tampilkanTab("riwayat");});
+$("f-kembali").addEventListener("click",function(){tampilkanTab("catat");});
+
 $("riwayat").addEventListener("click",function(e){
   var ub=e.target.closest("[data-ubah]"), hp=e.target.closest("[data-hapus]");
   if(ub){mulaiUbah(+ub.getAttribute("data-ubah"));return;}
@@ -3159,7 +3598,7 @@ function mulaiUbah(id){
   qrisBaru=t.qris||null;tampilkanQris();
   $("f-pesan").textContent="Mengubah catatan "+fmtTglISO(t.tanggal)+" — "+(isPemasukan(t)?"+":"\u2212")+rp(t.nominal)+".";
   $("f-pesan").className="msg";
-  tampilkanTab("catat");
+  tampilkanTab("catat-lengkap");
   $("f-jumlah").focus();
 }
 function hapusTx(id){
@@ -3380,14 +3819,13 @@ function bukaModal(){
   $("m-pesan").className="msg";
   ocrReset();
   $("modal-cepat").classList.add("on");
-  $("nav-plus").classList.add("buka");
+  var npBuka=$("nav-plus");if(npBuka)npBuka.classList.add("buka");
   setTimeout(function(){$("m-jumlah").focus();},400);
 }
 function tutupModal(){
   $("modal-cepat").classList.remove("on");
-  $("nav-plus").classList.remove("buka");
+  var npTutup=$("nav-plus");if(npTutup)npTutup.classList.remove("buka");
 }
-$("nav-plus").addEventListener("click",bukaModal);
 $("modal-tutup").addEventListener("click",tutupModal);
 $("m-batal").addEventListener("click",tutupModal);
 $("modal-cepat").addEventListener("click",function(e){
@@ -3778,7 +4216,7 @@ function ocrJalankan(file){
 
 /* Swipe horizontal di area konten untuk pindah tab (sentuhan/pena saja;
    ambang ~60px dan harus jelas horizontal supaya tidak ganggu scroll). */
-var SWIPE_ORDER=["beranda","catat","riwayat","peta","analytics","akun"];
+var SWIPE_ORDER=["beranda","jatah","catat","riwayat","peta","insight","siklus-gajian"];
 var swipeX=null, swipeY=null, swipeId=null;
 $("app").addEventListener("pointerdown",function(e){
   if(e.pointerType!=="touch"&&e.pointerType!=="pen")return;
@@ -3987,7 +4425,7 @@ $("tab-simpan").addEventListener("click",function(){
    Siklus arsip: riwayat beku, tidak bisa diubah. */
 var RW_UANG_EDIT=["set-gaji","set-tgl","set-simpan","at-nama","at-nominal","at-tanggal","at-tambah","at-batal","tab-nilai","tab-tanggal","tab-simpan","tab-nominal","tab-persen"];
 function renderRwUang(v){
-  var box=$("rw-panel-setup");if(!box)return;
+  var box=$("setup-panel");if(!box)return;
   var jalan=!v||v.mode!=="arsip";
   var hint=$("rw-uang-hint");
   RW_UANG_EDIT.forEach(function(id){var el=$(id);if(el)el.disabled=!jalan;});
@@ -4034,18 +4472,62 @@ $("pg-mingguan-ya").addEventListener("click",function(){aturPengingat("mingguan"
 $("pg-mingguan-tidak").addEventListener("click",function(){aturPengingat("mingguan",false);});
 
 /* ---------- Siklus / arsip ---------- */
+/* ---------- Siklus Gajian v5.5 (port prototipe 3 Des 2026) ---------- */
+function renderSiklusForm(){
+  var sg=$("sg");
+  if(sg&&document.activeElement!==sg)sg.value=state?state.tanggalGajian:"";
+  perbaruiPratinjauSiklus();
+}
+function perbaruiPratinjauSiklus(){
+  var sg=$("sg"), so=$("so2");
+  if(!sg||!so)return;
+  var t=num(sg.value);
+  if(t<1||t>31){so.textContent="Isi tanggal gajian (1\u201331).";return;}
+  var p1=nextPayday(t,hariIni());
+  var p2=nextPayday(t,addDays(p1,1));
+  so.textContent="Gajian berikutnya: "+fmtTgl(p1)+". Periode baru: "+fmtTglISO(iso(p1))+" \u2013 "+fmtTglISO(iso(addDays(p2,-1)))+".";
+}
+$("sg").addEventListener("input",function(){
+  var n=num(this.value);this.value=n?String(n):"";
+  perbaruiPratinjauSiklus();
+});
+$("sgb").addEventListener("click",function(){
+  var t=num($("sg").value);
+  if(t<1||t>31){$("so2").textContent="Tanggal gajian harus 1 sampai 31.";return;}
+  /* Pakai jalur simpan yang sama dengan Set Up Inputan (termasuk arsip
+     bila tanggal baru menggeser siklusMulai maju). */
+  $("set-tgl").value=t;
+  $("set-gaji").value=fmtNum(state.gaji);
+  $("set-simpan").click();
+  var msg=$("set-pesan").textContent;
+  $("so2").textContent=msg||"Tersimpan.";
+});
+/* Siklus berjalan + arsip (dulu renderArsip, wadah baru v5.5). */
 function renderArsip(c){
-  $("siklus-aktif").textContent="Siklus aktif: "+fmtTglISO(state.siklusMulai)+" – "+fmtTgl(addDays(c.next,-1))+" · Gaji "+rp(state.gaji)+" · Pengeluaran siklus "+rp(c.keluar)+" · Uang bebas "+rp(c.bebas)+".";
+  var aktif=$("siklus-berjalan");
+  if(aktif){
+    var totalHariAktif=Math.max(1,diffDays(parseISO(state.siklusMulai),c.next));
+    var pt=Math.round(c.hariBerjalan/totalHariAktif*100);
+    var pu=c.bebas>0?Math.round(c.keluar/c.bebas*100):0;
+    var ok=pu<=pt;
+    aktif.innerHTML='<div class="tx-row"><div><b>Waktu berjalan</b><span class="d">hari ke-'+c.hariBerjalan+' dari '+totalHariAktif+'</span></div><b>'+fmtTglISO(state.siklusMulai)+' \u2013 '+fmtTgl(addDays(c.next,-1))+'</b></div>'
+      +'<div class="pbar" style="margin-top:10px"><i style="width:'+Math.min(100,pt)+'%;background:var(--muted)"></i></div>'
+      +'<div class="tx-row" style="margin-top:12px"><div><b>Uang bebasmu terpakai</b><span class="d">'+rp(c.keluar)+' dari '+rp(c.bebas)+'</span></div><b>'+pu+'%</b></div>'
+      +'<div class="pbar"><i style="width:'+Math.min(100,pu)+'%;background:'+(ok?"var(--blue)":"#b45309")+'"></i></div>'
+      +'<p class="sub" style="margin-top:10px">'+(ok?"Uangmu terpakai lebih lambat dari waktu berjalan, jadi kamu di jalur aman.":"Uangmu terpakai lebih cepat dari waktu berjalan. Kurangi pengeluaran beberapa hari.")+'</p>'
+      +'<div class="stats" style="margin-top:12px"><div><small>Pemasukan</small><b>'+rp(state.gaji+c.pemasukan)+'</b></div><div><small>Uang bebasmu</small><b>'+rp(c.bebas)+'</b></div><div><small>Terpakai</small><b>'+rp(c.keluar)+'</b></div><div><small>Sisa dana siklus</small><b>'+rp(c.sisaUang)+'</b></div></div>';
+  }
+  var prev=$("siklus-prev");
+  if(!prev)return;
   var customs=(state.periodeKustom||[]);
   if(!state.arsip.length&&!customs.length){
-    $("arsip-list").innerHTML="<li class=\"fade-masuk\"><span>Belum ada siklus yang selesai.</span></li>";
+    prev.innerHTML='<p class="sub">Belum ada siklus yang selesai.</p>';
     return;
   }
   var html=state.arsip.map(function(a){
-    return "<li><b>"+fmtTglISO(a.mulai)+" – "+fmtTglISO(a.selesai)+"</b>"+
-      "<span>Gaji "+rp(a.gaji)+" · Pengeluaran "+rp(a.pengeluaran)+" · Uang bebas "+rp(a.uangBebas)+"</span></li>";
+    var s=a.uangBebas-a.pengeluaran;
+    return '<div class="tx-row"><div><b>'+fmtTglISO(a.mulai)+' \u2013 '+fmtTglISO(a.selesai)+'</b><span class="d">Terpakai '+rp(a.pengeluaran)+' dari '+rp(a.uangBebas)+'</span></div><span class="tag5 '+(s>=0?"g":"r")+'">'+(s>=0?"Hemat ":"Lebih ")+rp(Math.abs(s))+'</span></div>';
   }).join("");
-  /* Periode kustom tampil juga di tab Arsip (30 Nov 2026). */
   html+=customs.map(function(k){
     var akhirK=iso(addDays(parseISO(k.selesai),1));
     var agK=agregatSiklus(state,k.mulai,akhirK);
@@ -4053,11 +4535,55 @@ function renderArsip(c){
     var tagK=(typeof k.tagihan==="number"?k.tagihan:totalTagihan(state));
     var tarK=(typeof k.target==="number"?k.target:targetAmount(state));
     var bebasK=gajiK+agK.pemasukan-tagK-tarK;
-    return "<li><b>Periode kustom: "+fmtTglISO(k.mulai)+" – "+fmtTglISO(k.selesai)+"</b>"+
-      "<span>Gaji "+rp(gajiK)+" · Tagihan "+rp(tagK)+" · Target "+rp(tarK)+" · Pengeluaran "+rp(agK.keluar)+" · Uang bebas "+rp(bebasK)+"</span></li>";
+    var sK=bebasK-agK.keluar;
+    return '<div class="tx-row"><div><b>Periode kustom: '+fmtTglISO(k.mulai)+' \u2013 '+fmtTglISO(k.selesai)+'</b><span class="d">Terpakai '+rp(agK.keluar)+' dari '+rp(bebasK)+'</span></div><span class="tag5 '+(sK>=0?"g":"r")+'">'+(sK>=0?"Hemat ":"Lebih ")+rp(Math.abs(sK))+'</span></div>';
   }).join("");
-  $("arsip-list").innerHTML=html;
+  prev.innerHTML=html;
 }
+/* Tutup siklus = rollover manual: arsipkan [siklusMulai, hari ini),
+   mulai siklus baru hari ini. Transaksi lama tetap tersimpan (dipakai
+   tampilan arsip); siklus baru mulai kosong kecuali transaksi hari ini. */
+function tutupSiklus(){
+  var ref=hariIni();
+  var expected=iso(ref);
+  var ps=$("tutup-pesan");
+  if(!state||state.siklusMulai>=expected){
+    if(ps){ps.textContent="Siklus baru sudah dimulai hari ini \u2014 tidak ada yang perlu ditutup.";ps.className="msg err";}
+    return;
+  }
+  var keluar=0, pemasukan=0;
+  state.transaksi.forEach(function(t){
+    if(t.tanggal>=state.siklusMulai&&t.tanggal<expected){
+      if(isPemasukan(t)){pemasukan+=t.nominal;return;}
+      if(t.kategori!=="Tabungan")keluar+=t.nominal;
+    }
+  });
+  state.arsip.unshift({gaji:state.gaji,mulai:state.siklusMulai,selesai:iso(addDays(parseISO(expected),-1)),pengeluaran:keluar,pemasukan:pemasukan,uangBebas:state.gaji+pemasukan-totalTagihan(state)-targetAmount(state),tagihan:totalTagihan(state),target:targetAmount(state)});
+  state.siklusMulai=expected;
+  state.tagihanSiklus=totalTagihan(state);
+  state.targetSiklus=targetAmount(state);
+  state.mintaGajiBaru=true;
+  periodeLihat="berjalan";
+  save();render();
+  if(ps){ps.textContent="Siklus ditutup dan diarsipkan. Siklus baru dimulai hari ini.";ps.className="msg ok";}
+}
+$("tutup-siklus").addEventListener("click",function(){
+  var dlg=$("dlg-tutup-siklus");
+  var ps=$("dlg-tutup-pesan");if(ps)ps.textContent="";
+  if(periodeLihat!=="berjalan"){
+    $("tutup-pesan").textContent="Buka siklus berjalan dulu untuk menutup siklus.";
+    $("tutup-pesan").className="msg err";
+    return;
+  }
+  if(dlg&&dlg.showModal)dlg.showModal();
+});
+$("dlg-tutup-batal").addEventListener("click",function(){
+  var dlg=$("dlg-tutup-siklus");if(dlg)dlg.close();
+});
+$("dlg-tutup-ya").addEventListener("click",function(){
+  tutupSiklus();
+  var dlg=$("dlg-tutup-siklus");if(dlg)dlg.close();
+});
 
 /* ---------- Reset ---------- */
 $("reset").addEventListener("click",function(){
@@ -4133,33 +4659,52 @@ $("hapus-ya").addEventListener("click",async function(){
    Satu halaman panjang diganti tampilan berbasis tab: hanya section tab yang
    aktif yang terlihat, sisanya hidden. Peta Uang = budget + donut + Insight;
    Riwayat = 3 tab (Semua / Set Up Inputan / Pengeluaran & Pemasukan). */
-var HALAMAN={beranda:["beranda"],catat:["catat"],ocr:["ocr"],riwayat:["riwayat"],peta:["peta"],akun:["akun"],privasi:["privasi"],tema:["tema"],analytics:["analytics"],sinkron:["sinkron"],pengingat:["pengingat"],siklus:["siklus"]};
-/* Sub-layar Akun (privasi/tema/sinkron/pengingat/siklus) menyorot tab Akun di nav; analytics kini tab sendiri. */
-var SUB_AKUN=["privasi","tema","sinkron","pengingat","siklus"];
-var SEMUA_SEKSI=["beranda","catat","ocr","riwayat","peta","akun","privasi","tema","analytics","sinkron","pengingat","siklus"];
-/* Urutan tab untuk arah transisi + swipe (beranda → catat → riwayat → peta → analytics → akun). */
-var URUTAN_TAB=["beranda","catat","riwayat","peta","analytics","akun","siklus"];
+/* Nav bawah + FAB "+" sudah diganti sidebar (v5.5): fungsi ini kini no-op
+   bila elemennya tidak ada — pemanggil lama tetap aman. */
+function aturNavBawah(tampil){
+  var b=$("bottomnav");if(b)b.hidden=!tampil;
+  var f=$("nav-plus");if(f)f.hidden=!tampil;
+}
+/* ---------- Navigasi tab: tiap tab halaman sendiri (v5.5: 7 nav prototipe) ----------
+   Satu halaman panjang diganti tampilan berbasis tab: hanya section tab yang
+   aktif yang terlihat, sisanya hidden. Catat lengkap = sub-layar Catat Kilat;
+   Set Up Inputan = sub-layar Riwayat. */
+var HALAMAN={beranda:["beranda"],jatah:["jatah-harian"],catat:["catat"],"catat-lengkap":["catat-lengkap"],ocr:["ocr"],riwayat:["riwayat"],"setup-panel":["setup-panel"],peta:["peta"],insight:["insight"],"siklus-gajian":["siklus-gajian"],akun:["akun"],privasi:["privasi"],tema:["tema"],sinkron:["sinkron"],pengingat:["pengingat"]};
+/* Sub-layar Akun (privasi/tema/sinkron/pengingat) menyorot tab Akun di nav. */
+var SUB_AKUN=["privasi","tema","sinkron","pengingat"];
+var SEMUA_SEKSI=["beranda","jatah-harian","catat","catat-lengkap","ocr","riwayat","setup-panel","peta","insight","siklus-gajian","akun","privasi","tema","sinkron","pengingat"];
+/* Urutan tab untuk arah transisi + swipe (7 nav prototipe + Akun). */
+var URUTAN_TAB=["beranda","jatah","catat","riwayat","peta","insight","siklus-gajian","akun"];
+/* Tombol "Ubah ..." (Beranda + kartu Pemasukan/Pengeluaran) -> Set Up Inputan.
+   Delegasi dokumen karena tombol di kartu dirender ulang tiap render(). */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-edit]");
+  if(b)tampilkanTab("setup-panel");
+});
+
 var tabAktif="beranda";
 var arahToken=0;
 /* Indikator pill tab aktif — bergeser mengikuti tab yang dipilih. */
+/* Indikator pill tab aktif — mengikuti tab yang dipilih di sidebar
+   (vertikal di desktop, horizontal di HP). */
 function posisiPill(){
-  var pill=$("nav-pill"), pillDesk=$("nav-pill-desk");
-  if(!pill&&!pillDesk)return;
-  var desk=window.innerWidth>=1024;
-  var wadah=desk?document.querySelector(".sidebar nav"):document.querySelector("#bottomnav");
+  var pillDesk=$("nav-pill-desk");
+  if(!pillDesk)return;
+  var wadah=document.querySelector(".sidebar nav");
   var aktif=null;
   if(wadah)wadah.querySelectorAll("a[data-tab]").forEach(function(a){if(a.classList.contains("on"))aktif=a;});
-  if(pill)pill.style.opacity=(!desk&&aktif)?"1":"0";
-  if(pillDesk)pillDesk.style.opacity=(desk&&aktif)?"1":"0";
-  if(!aktif)return;
-  if(desk&&pillDesk){
-    /* Laptop: sidebar vertikal — pill mengikuti posisi ATAS tab aktif. */
+  if(!aktif){pillDesk.style.opacity="0";return;}
+  pillDesk.style.opacity="1";
+  if(window.innerWidth>=1024){
     pillDesk.style.top=aktif.offsetTop+"px";
     pillDesk.style.height=aktif.offsetHeight+"px";
-  }else if(pill){
-    /* HP/tablet: nav bawah — pill mengikuti posisi KIRI tab aktif. */
-    pill.style.left=aktif.offsetLeft+"px";
-    pill.style.width=aktif.offsetWidth+"px";
+    pillDesk.style.left="10px";pillDesk.style.right="10px";pillDesk.style.width="auto";
+  }else{
+    pillDesk.style.top=aktif.offsetTop+"px";
+    pillDesk.style.height=aktif.offsetHeight+"px";
+    pillDesk.style.left=aktif.offsetLeft+"px";
+    pillDesk.style.right="auto";
+    pillDesk.style.width=aktif.offsetWidth+"px";
   }
 }
 window.addEventListener("resize",posisiPill);
@@ -4180,7 +4725,7 @@ function tampilkanTab(nama){
     if(token!==arahToken)return;
     HALAMAN[nama].forEach(function(id){var el=$(id);if(el)el.classList.remove("anim-maju","anim-mundur","anim-awal");});
   },400);
-  var navNama=SUB_AKUN.indexOf(nama)>=0?"akun":nama;
+  var navNama=SUB_AKUN.indexOf(nama)>=0?"akun":(nama==="catat-lengkap"?"catat":(nama==="setup-panel"?"riwayat":nama));
   navLinks.forEach(function(a){a.classList.toggle("on",a.getAttribute("data-tab")===navNama);});
   posisiPill();
   window.scrollTo(0,0);
@@ -4190,7 +4735,7 @@ function tampilkanTab(nama){
   if(nama==="akun")ulangCuWadah("akun");
   if(nama==="ocr")ocrResetLayar();
   if(nama==="sinkron")renderSinkron();
-  if(nama==="analytics")renderAnalytics();
+  if(nama==="insight")renderAnalytics();
   if(nama==="privasi")renderPrivasi();
   if(nama==="peta"){
     /* Budget + donut digambar ulang di SETIAP kunjungan tab Peta (bukan hanya
@@ -4207,9 +4752,7 @@ navLinks.forEach(function(a){
     tampilkanTab(a.getAttribute("data-tab"));
   });
 });
-$("desk-catat").addEventListener("click",bukaModal);
 $("atur-kembali").addEventListener("click",function(){tampilkanTab("beranda");});
-$("siklus-kembali").addEventListener("click",function(){tampilkanTab("akun");});
 
 /* ---------- Layar dashboard baru (1 Des 2026) ---------- */
 function setChip(id,on){
@@ -4244,8 +4787,7 @@ function tampilkanPin(){
   $("app").hidden=true;
   $("banner-gaji").hidden=true;
   $("keluar").hidden=true;
-  $("bottomnav").hidden=true;
-  $("nav-plus").hidden=true;
+  aturNavBawah(false);
   aturSidebar(false);
   $("pin").hidden=false;
   $("pin-input").value="";
@@ -4316,175 +4858,33 @@ $("f-ke-ocr").addEventListener("click",function(){tampilkanTab("ocr");});
    sampai akhir siklus (ekor datar setelah hari ini menyesatkan). Versi HP
    (320x120, label tanggal awal/akhir) + versi desktop (640x220, grid + 4
    label tanggal). Tanpa library. */
-function gambarGrafikBeranda(v){
-  var fair=(v.bebas>0&&v.totalHari>0)?v.bebas/v.totalHari:0;
-  var perHari={};
-  (v.tx||[]).forEach(function(t){
-    if(!isKeluar(t))return;
-    perHari[t.tanggal]=(perHari[t.tanggal]||0)+t.nominal;
-  });
-  var mulai=parseISO(v.mulaiISO);
-  var n=Math.max(1,Math.min(v.hariBerjalan||v.totalHari,v.totalHari));
-  var kum=[], jalan=0;
-  for(var i=0;i<n;i++){
-    var d=iso(addDays(mulai,i));
-    jalan+=(perHari[d]||0);
-    kum.push(jalan);
-  }
-  var box=$("beranda-chart"), boxD=$("beranda-chart-desk");
-  if(!jalan){
-    var pesanKosong='<p class="fade-masuk" style="margin:0">Belum ada pengeluaran di periode ini.</p>';
-    if(box)box.innerHTML=pesanKosong; if(boxD)boxD.innerHTML=pesanKosong;
-    return;
-  }
-  var maks=Math.max(jalan,fair*n,1);
-  function tglDM(s){var d=parseISO(s);return d.getDate()+"/"+(d.getMonth()+1);}
-  function gambar(W,H,boxEl,wide){
-    if(!boxEl)return;
-    var PL=wide?56:8, PR=8, PT=10, PB=18;
-    function X(i){return PL+(W-PL-PR)*(n<=1?0:i/(n-1));}
-    function Y(a){return PT+(H-PT-PB)*(1-a/maks);}
-    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik pengeluaran kumulatif terhadap batas jatah">';
-    if(wide){
-      [0,0.5,1].forEach(function(f){
-        var val=maks*f, y=Y(val);
-        s+='<line x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'" stroke="var(--line)" stroke-width="1"/><text x="'+(PL-6)+'" y="'+(y+3)+'" font-size="10" fill="var(--muted)" text-anchor="end">'+rpSingkat(val)+'</text>';
-      });
-    }
-    /* Garis batas: satu titik per hari, Y(fair*(i+1)) — batas kumulatif setelah
-       hari ke-i+1 (perbaikan off-by-one audit 2 Des 2026; dulu garis lurus dari
-       (0,0) ke (n-1, fair*n) sehingga tampil terlalu rendah di awal siklus). */
-    var ptsBatas=[];
-    /* Titik terakhir siklus berjalan (hari ini, masih berjalan) memakai
-       fair*(n-1) = ideal sebelum hari ini, agar konsisten dengan label
-       batas (hariBatas). Arsip: semua titik tetap fair*(i+1). */
-    for(var bi=0;bi<n;bi++){
-      var bHari=(v.mode==="berjalan"&&bi===n-1)?fair*(n-1):fair*(bi+1);
-      ptsBatas.push(X(bi).toFixed(1)+" "+Y(bHari).toFixed(1));
-    }
-    s+='<path d="M'+ptsBatas.join(" L")+'" fill="none" stroke="#B26A00" stroke-width="1.5" stroke-dasharray="5 4"/>';
-    var pts=kum.map(function(a,i){return X(i).toFixed(1)+","+Y(a).toFixed(1);}).join(" ");
-    s+='<polyline points="'+pts+'" fill="none" stroke="#2F6FED" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-    s+='<circle cx="'+X(n-1)+'" cy="'+Y(jalan)+'" r="4" fill="#2F6FED"/>';
-    var ticks=wide?[0,Math.floor((n-1)/3),Math.floor(2*(n-1)/3),n-1]:[0,n-1];
-    ticks.forEach(function(i,ti){
-      var anchor=ti===0?"start":(ti===ticks.length-1?"end":"middle");
-      s+='<text x="'+X(i)+'" y="'+(H-4)+'" font-size="10" fill="var(--muted)" text-anchor="'+anchor+'">'+tglDM(iso(addDays(mulai,i)))+'</text>';
-    });
-    s+='</svg>';
-    boxEl.innerHTML=s;
-  }
-  gambar(320,120,box,false);
-  gambar(640,220,boxD,true);
-}
 /* Donut Peta uang Beranda (desktop, prototipe 00): Tagihan / Tabungan /
    Terpakai / Sisa jatah. fmtFn = pemformat nominal (hormati sembunyi). */
-function gambarDonutPeta(bag,total,fmtFn){
-  var seg=$("beranda-donut-seg"), tot=$("beranda-donut-tengah"), leg=$("beranda-donut-legenda");
-  if(!seg)return;
-  var C=2*Math.PI*60, off=0;
-  seg.innerHTML="";
-  bag.forEach(function(b){
-    if(b[1]<=0)return;
-    var len=C*b[1]/total;
-    var el=document.createElementNS("http://www.w3.org/2000/svg","circle");
-    el.setAttribute("cx","80");el.setAttribute("cy","80");el.setAttribute("r","60");
-    el.setAttribute("fill","none");el.setAttribute("stroke",b[2]);el.setAttribute("stroke-width","24");
-    el.setAttribute("stroke-dasharray",len.toFixed(2)+" "+(C-len).toFixed(2));
-    el.setAttribute("stroke-dashoffset",(-off).toFixed(2));
-    el.setAttribute("transform","rotate(-90 80 80)");
-    seg.appendChild(el);off+=len;
-  });
-  var sisa=bag[3]?bag[3][1]:0;
-  var pctSisa=total>0?Math.round(sisa/total*100):0;
-  if(tot){
-    tot.innerHTML='<tspan x="80" y="76" text-anchor="middle" font-size="11" fill="var(--muted)">Sisa jatah</tspan><tspan x="80" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">'+pctSisa+'%</tspan>';
-  }
-  if(leg)leg.innerHTML=bag.map(function(b){
-    var pct=total>0?Math.round(b[1]/total*100):0;
-    return '<li><span><i style="background:'+b[2]+'"></i>'+esc(b[0])+'</span><span class="pct">'+pct+'%</span></li>';
-  }).join("");
-}
 /* Pratinjau insight di Beranda (diisi renderInsight). */
 /* Pratinjau insight di Beranda (diisi renderInsight): maks. 3 kartu teratas
    (HP) + Insight utama bernomor & Rekomendasi (aside desktop, prototipe 00). */
-function tulisInsightPreview(list){
-  /* HP (prototipe 01): 3 kalimat polos, tanpa tombol. */
-  var isi=$("beranda-insight-isi");
-  if(isi){
-    if(!list||!list.length){
-      isi.innerHTML="<p style=\"margin:0\">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu.</p>";
-    }else{
-      var k1,k2;
-      var s0=list[0], s1=list[1];
-      if(s0.tag==="Kamu hemat dari batas")k1="<b>Kamu hemat.</b> Jatah hari ini tetap terjaga karena pengeluaran di bawah batas.";
-      else if(s0.tag==="Kamu di atas batas")k1="<b>Kamu di atas batas.</b> Kurangi pengeluaran supaya cukup sampai gajian.";
-      else k1="<b>"+esc(s0.tag)+":</b> "+esc(s0.fakta);
-      if(s1&&/paling besar$/.test(s1.tag)){
-        var f1=s1.fakta.charAt(0).toLowerCase()+s1.fakta.slice(1);
-        k2="<b>"+esc(s1.tag)+"</b>, "+esc(f1)+" Coba pos mingguan.";
-      }else if(s1){k2="<b>"+esc(s1.tag)+":</b> "+esc(s1.fakta);}
-      else k2="";
-      var k3="<b>Catat hari ini</b> agar jatah besok akurat.";
-      isi.innerHTML="<p style=\"margin:0 0 10px\">"+k1+"</p>"
-        +(k2?"<p style=\"margin:0 0 10px\">"+k2+"</p>":"")
-        +"<p style=\"margin:0\">"+k3+"</p>";
-    }
-  }
-  var dj=$("beranda-desk-insight");
-  if(dj){
-    if(!list||!list.length){
-      dj.innerHTML="<p style=\"margin:0\">Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu.</p>";
-    }else{
-      dj.innerHTML=list.slice(0,3).map(function(x,i){
-        return '<div class="insight-item" style="margin-bottom:14px"><span class="nomor">'+(i+1)+'</span><div><b>'+esc(x.tag)+'</b><p>'+esc(x.fakta)+' '+esc(x.proyeksi)+'</p></div></div>';
-      }).join("");
-    }
-  }
-  var rk=$("beranda-desk-rekomendasi");
-  if(rk){
-    if(!list||!list.length){
-      rk.textContent="Catat minimal 3 pengeluaran supaya Sisa bisa memberi gambaran dari datamu.";
-    }else{
-      rk.innerHTML="<p style=\"margin:0 0 8px\"><b>Pertahankan jatah harian.</b> Kalau konsisten, sisa akhir siklus bisa jadi tambahan tabungan.</p>"
-        +"<p style=\"margin:0 0 8px\"><b>Batasi makan di luar.</b> Coba sisihkan pos makan per minggu.</p>"
-        +"<p style=\"margin:0\"><b>Catat transaksi hari ini</b> agar jatah besok akurat.</p>";
-    }
-  }
-}
+
 /* Menu Akun + tombol-tombol pindah layar. */
 document.querySelectorAll("[data-goto]").forEach(function(b){
   b.addEventListener("click",function(){tampilkanTab(b.getAttribute("data-goto"));});
 });
 $("ke-siklus-berjalan").addEventListener("click",function(){gantiPeriode("berjalan");});
-$("peta-catat-pertama").addEventListener("click",bukaModal);
+$("peta-catat-pertama").addEventListener("click",function(){tampilkanTab("catat");});
 $("hitung-toggle").addEventListener("click",function(){
   var isi=document.querySelector(".hitung-isi");
   if(!isi)return;
   isi.hidden=!isi.hidden;
   this.setAttribute("aria-expanded",isi.hidden?"false":"true");
 });
-$("beranda-kategori").addEventListener("click",function(e){
+$("cats").addEventListener("click",function(e){
   var b=e.target.closest("[data-kat]");if(!b)return;
   setFilter(b.getAttribute("data-kat"));
 });
-$("beranda-kategori").addEventListener("keydown",function(e){
+$("cats").addEventListener("keydown",function(e){
   if(e.key!=="Enter"&&e.key!==" ")return;
   var b=e.target.closest("[data-kat]");if(!b)return;
   e.preventDefault();
   setFilter(b.getAttribute("data-kat"));
-});
-/* Tab Riwayat v5 (sketsa Client 2 Des 2026): Semua / Set Up Inputan /
-   Pengeluaran & Pemasukan. Panel diatur di renderRiwayat. */
-document.querySelectorAll("[data-rwtab]").forEach(function(b){
-  b.addEventListener("click",function(){
-    riwayatTab=b.getAttribute("data-rwtab");
-    render();
-  });
-});
-$("rw-ke-setup").addEventListener("click",function(){
-  riwayatTab="setup";
-  render();
 });
 /* Lembar konfirmasi hapus. */
 $("hapus-sheet-ya").addEventListener("click",function(){
