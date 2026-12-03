@@ -459,11 +459,26 @@ ul.riwayat .tx-nom.in{color:var(--green)}
 .demo-link button{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer}
 
 /* Onboarding */
-.ob-langkah{display:flex;gap:8px;margin:18px 0}
-.ob-langkah b{flex:1;height:6px;border-radius:99px;background:var(--track)}
-.ob-langkah b.on{background:var(--blue)}
-.ob-contoh{background:var(--blue-soft);border-radius:var(--r-sm);padding:12px;
-  font-size:.9rem;margin:12px 0}
+/* Onboarding satu layar (revisi 3 Des 2026, referensi Client): panel gelap,
+   satu kartu — sisa aplikasi tetap terang. Token: navy #14284B, biru #2F6FED. */
+#onboarding{background:var(--navy-2);border-radius:var(--r);padding:26px 20px 30px}
+#onboarding .ob-wrap{max-width:560px;margin:0 auto}
+#onboarding h1{color:#fff}
+#onboarding .ob-sub{color:#b9c6de;margin-top:8px}
+#onboarding .card{background:#16233a;border-color:#26344f;box-shadow:none;margin-top:18px}
+#onboarding label{color:#e8eef7}
+#onboarding .ob-sublabel{display:block;color:#93a5c4;font-size:.86rem;font-weight:400;margin:2px 0 6px}
+#onboarding input{background:#0b1526;border-color:#26344f;color:#fff}
+#onboarding input::placeholder{color:#5b6b8c}
+#onboarding input:focus{border-color:var(--blue)}
+#onboarding .ob-ringkas{background:#1d3358;border-radius:var(--r-sm);padding:14px 16px;margin:18px 0 16px}
+#onboarding .ob-ringkas .ob-r-grid{display:flex;gap:16px;flex-wrap:wrap}
+#onboarding .ob-ringkas small{display:block;color:#93a5c4;font-size:.85rem}
+#onboarding .ob-ringkas b{color:#fff;font-size:1.3rem;letter-spacing:-.01em}
+#onboarding .ob-ringkas p{color:#93a5c4;font-size:.85rem;margin:10px 0 0}
+#onboarding .btn-ghost{background:transparent;color:#9db8e8;border-color:#33507e}
+#onboarding .hint{color:#93a5c4}
+#onboarding .msg.err{color:#ff9c9c}
 .privasi{color:var(--muted);font-size:.88rem;text-align:center}
 
 /* Akun hub */
@@ -585,7 +600,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-02-dashboard-v5.2</div>
+      <div style="margin-top:8px">Versi 2026-12-03-dashboard-v5.4</div>
     </div>
   </aside>
 
@@ -703,43 +718,41 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
       </div>
     </section>
 
-    <!-- Onboarding -->
+    <!-- Onboarding satu layar (revisi 3 Des 2026, referensi Client) -->
     <section id="onboarding" hidden>
-      <p class="kicker">Mulai</p>
-      <h1>Atur gajianmu, tahu jatah harianmu</h1>
-      <p style="margin-top:10px">Jawab tiga langkah singkat, dan Sisa menghitung berapa yang boleh kamu pakai hari ini supaya cukup sampai gajian berikutnya.</p>
-      <form id="form-onboarding" class="card" novalidate style="margin-top:16px">
-        <div class="ob-langkah" id="ob-langkah"><b></b><b></b><b></b></div>
-        <div id="ob-langkah-0">
-          <label for="ob-gaji">Gaji bulanan (Rp)</label>
+      <div class="ob-wrap">
+        <h1>Atur modal gajianmu dulu</h1>
+        <p class="ob-sub">Tiga angka ini jadi dasar semua hitungan di Sisa. Kamu bisa mengubahnya kapan saja dari dashboard.</p>
+        <form id="form-onboarding" class="card" novalidate>
+          <label for="ob-gaji">Gaji bulanan</label>
+          <span class="ob-sublabel">Uang gaji yang masuk di awal siklus.</span>
           <input id="ob-gaji" inputmode="numeric" autocomplete="off" placeholder="5.000.000">
-          <div class="ob-contoh">Contoh: gaji Rp5.000.000. Angka ini hanya tersimpan di akunmu.</div>
-          <button class="btn btn-block" id="ob-lanjut-0" type="button">Lanjut</button>
-        </div>
-        <div id="ob-langkah-1" hidden>
-          <label for="ob-tgl">Tanggal gajian (1&ndash;31)</label>
-          <input id="ob-tgl" inputmode="numeric" autocomplete="off" placeholder="12">
-          <div class="ob-contoh">Contoh: gaji cair tiap tanggal 12, isi 12.</div>
-          <button class="btn btn-block" id="ob-lanjut-1" type="button">Lanjut</button>
-          <div style="height:10px"></div>
-          <button class="btn-ghost btn-block" id="ob-kembali-1" type="button">Kembali</button>
-        </div>
-        <div id="ob-langkah-2" hidden>
-          <label for="ob-tagihan">Tagihan tetap per bulan, total (Rp) &mdash; boleh dikosongkan</label>
-          <input id="ob-tagihan" inputmode="numeric" autocomplete="off" placeholder="0">
-          <label for="ob-target">Mau menabung berapa tiap bulan? (Rp) &mdash; boleh dikosongkan</label>
+          <label for="ob-target">Tabungan</label>
+          <span class="ob-sublabel">Disisihkan di awal, supaya tidak ikut terpakai.</span>
           <input id="ob-target" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
-          <div class="ob-contoh">Tagihan tetap (kos, listrik, cicilan) dan target tabungan disisihkan dulu dari gajimu. Bisa diubah kapan saja di Riwayat (tab Set Up Inputan).</div>
-          <p class="privasi">Tanpa akses rekening. Data tidak dibagikan.</p>
+          <label for="ob-tagihan">Tagihan tetap</label>
+          <span class="ob-sublabel">Sewa, cicilan, listrik, internet, dan sejenisnya.</span>
+          <input id="ob-tagihan" inputmode="numeric" autocomplete="off" placeholder="0">
+          <label for="ob-pemasukan">Pemasukan lainnya (opsional)</label>
+          <span class="ob-sublabel">Bonus, freelance, atau uang tambahan di siklus ini.</span>
+          <input id="ob-pemasukan" inputmode="numeric" autocomplete="off" placeholder="0">
+          <label for="ob-tgl">Tanggal gajian berikutnya</label>
+          <span class="ob-sublabel">Dipakai untuk menghitung sisa hari.</span>
+          <input id="ob-tgl" inputmode="numeric" autocomplete="off" placeholder="12">
+          <div class="ob-ringkas" id="ob-ringkas">
+            <div class="ob-r-grid">
+              <div><small>Sisa dana siklus</small><b id="ob-ringkas-dana">Rp0</b></div>
+              <div><small>Jatah per hari</small><b id="ob-ringkas-jatah">&mdash;</b></div>
+            </div>
+            <p>Gaji + pemasukan lain &minus; tabungan &minus; tagihan tetap, dibagi sisa hari menuju gajian.</p>
+          </div>
           <button class="btn btn-block" type="submit">Mulai pakai Sisa</button>
           <div style="height:10px"></div>
-          <button class="btn-ghost btn-block" id="ob-kembali-2" type="button">Kembali</button>
-        </div>
-        <div style="height:10px"></div>
-        <button class="btn-ghost btn-block" id="ob-contoh" type="button">Coba data contoh</button>
-        <p class="hint" style="margin:10px 0 0">Data contoh memakai siklus 12 Nov &ndash; 12 Des 2026: gaji Rp5.000.000, tagihan tetap Rp1.500.000, target tabungan Rp500.000, dan 13 catatan.</p>
-        <p class="msg" id="ob-pesan" role="status" aria-live="polite"></p>
-      </form>
+          <button class="btn-ghost btn-block" id="ob-contoh" type="button">Coba data contoh</button>
+          <p class="hint" style="margin:10px 0 0">Data contoh memakai siklus 12 Nov &ndash; 12 Des 2026: gaji Rp5.000.000, tagihan tetap Rp1.500.000, target tabungan Rp500.000, dan 13 catatan.</p>
+          <p class="msg" id="ob-pesan" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
 
     <!-- Aplikasi -->
@@ -1177,7 +1190,7 @@ footer button{background:none;border:0;color:var(--blue);font-weight:600;cursor:
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-02-dashboard-v5.2</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-03-dashboard-v5.4</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -1640,6 +1653,16 @@ function agregatSiklus(st,mulaiISO,akhirISO){
 function batasWajar(bebas,totalHari,hariBerjalan){
   if(bebas<=0||totalHari<=0||hariBerjalan<=0)return 0;
   return Math.round(bebas*Math.min(hariBerjalan,totalHari)/totalHari);
+}
+
+/* Hari yang sudah lewat SEBELUM hari ini, untuk batas kumulatif.
+   Siklus berjalan: hari ini masih sisa (dihitung di sisaHari untuk jatah),
+   jadi batas memakai hariBerjalan-1 agar hari-lewat + hari-sisa = total
+   (21+9=30; dulu 22+9=31 karena hari ini dihitung dua kali, 3 Des 2026).
+   Arsip/kustom: semua hari sudah lewat, pakai hariBerjalan apa adanya. */
+function hariBatas(v){
+  if(!v||v.mode!=="berjalan")return v?v.hariBerjalan:0;
+  return Math.max(0,(v.hariBerjalan||0)-1);
 }
 /* Porsi (persen bulat) terhadap total; null bila total tidak ada. */
 function pctDari(n,total){
@@ -2303,7 +2326,8 @@ function tampilkanOnboarding(){
   $("auth").hidden=true;
   $("pin").hidden=true;
   $("onboarding").hidden=false;
-  tampilLangkahOb(0);
+  $("ob-pesan").textContent="";$("ob-pesan").className="msg";
+  hitungRingkasOb();
   $("app").hidden=true;
   $("banner-gaji").hidden=true;
   $("keluar").hidden=false;
@@ -2361,42 +2385,47 @@ function tampilkanApp(){
 function tabDariHash(){
   try{var h=location.hash.replace("#","");if(h==="atur")return "akun";return HALAMAN[h]?h:"beranda";}catch(e){return "beranda";}
 }
-/* Onboarding 3 langkah (port prototipe Claude, 30 Nov 2026):
-   1 gaji, 2 tanggal gajian, 3 tagihan tetap + target (boleh kosong). */
-var obLangkah=0;
-function tampilLangkahOb(n){
-  obLangkah=n;
-  [0,1,2].forEach(function(i){
-    $("ob-langkah-"+i).hidden=i!==n;
-    var bar=$("ob-langkah").children[i];if(bar)bar.className=i<=n?"on":"";
-  });
-  var pertama=$("ob-langkah-"+n).querySelector("input");if(pertama)pertama.focus();
-  $("ob-pesan").textContent="";$("ob-pesan").className="msg";
-}
-function validLangkahOb(n){
-  if(n===0){var gaji=num($("ob-gaji").value);if(!gaji||gaji<=0){$("ob-pesan").textContent="Isi gaji bulananmu dengan angka lebih dari Rp0.";$("ob-pesan").className="msg err";return false;}}
-  if(n===1){var tgl=num($("ob-tgl").value);if(tgl<1||tgl>31){$("ob-pesan").textContent="Tanggal gajian harus 1 sampai 31.";$("ob-pesan").className="msg err";return false;}}
-  if(n===2){
-    var g2=num($("ob-gaji").value), tg=num($("ob-tagihan").value), tr=num($("ob-target").value);
-    if(tg+tr>=g2){$("ob-pesan").textContent="Tagihan dan tabungan tidak boleh sebesar gaji atau lebih. Kecilkan salah satunya.";$("ob-pesan").className="msg err";return false;}
+/* Onboarding satu layar (revisi 3 Des 2026, referensi Client):
+   Gaji, Tabungan, Tagihan tetap, Pemasukan lainnya (opsional),
+   Tanggal gajian (1-31, model siklus bulanan tetap). Ringkasan live
+   mengikuti rumus dashboard: sisa dana = gaji + pemasukan lain -
+   tabungan - tagihan tetap; jatah = sisa dana / sisa hari ke gajian. */
+function hitungRingkasOb(){
+  var gaji=num($("ob-gaji").value), tab=num($("ob-target").value),
+      tg=num($("ob-tagihan").value), msk=num($("ob-pemasukan").value),
+      tgl=num($("ob-tgl").value);
+  var dana=gaji+msk-tab-tg;
+  $("ob-ringkas-dana").textContent=rp(Math.max(0,dana));
+  if(tgl>=1&&tgl<=31){
+    var hari=Math.max(1,diffDays(hariIni(),nextPayday(tgl,hariIni())));
+    $("ob-ringkas-jatah").textContent=rp(Math.floor(Math.max(0,dana)/hari))+"/hari";
+  }else{
+    $("ob-ringkas-jatah").textContent="\u2014";
   }
+}
+function validOb(){
+  var gaji=num($("ob-gaji").value);
+  if(!gaji||gaji<=0){$("ob-pesan").textContent="Isi gaji bulananmu dengan angka lebih dari Rp0.";$("ob-pesan").className="msg err";return false;}
+  var tgl=num($("ob-tgl").value);
+  if(tgl<1||tgl>31){$("ob-pesan").textContent="Tanggal gajian harus 1 sampai 31.";$("ob-pesan").className="msg err";return false;}
+  var tg=num($("ob-tagihan").value), tr=num($("ob-target").value), msk=num($("ob-pemasukan").value);
+  if(tg+tr>=gaji+msk){$("ob-pesan").textContent="Tagihan dan tabungan tidak boleh sebesar gaji dan pemasukan lain atau lebih. Kecilkan salah satunya.";$("ob-pesan").className="msg err";return false;}
   $("ob-pesan").textContent="";$("ob-pesan").className="msg";return true;
 }
-$("ob-lanjut-0").addEventListener("click",function(){if(validLangkahOb(0))tampilLangkahOb(1);});
-$("ob-lanjut-1").addEventListener("click",function(){if(validLangkahOb(1))tampilLangkahOb(2);});
-$("ob-kembali-1").addEventListener("click",function(){tampilLangkahOb(0);});
-$("ob-kembali-2").addEventListener("click",function(){tampilLangkahOb(1);});
 $("form-onboarding").addEventListener("submit",function(e){
   e.preventDefault();
-  if(obLangkah<2){if(validLangkahOb(obLangkah))tampilLangkahOb(obLangkah+1);return;}
-  if(!validLangkahOb(2))return;
+  if(!validOb())return;
   var gaji=num($("ob-gaji").value), tgl=num($("ob-tgl").value);
   var tagihan=num($("ob-tagihan").value), target=num($("ob-target").value);
+  var masuk=num($("ob-pemasukan").value);
   var ref=hariIni();
   state={gaji:gaji,nama:"",tanggalGajian:tgl,
     tagihanTetap:tagihan>0?[{id:1,nama:"Tagihan tetap",nominal:tagihan,tanggal:1}]:[],
     targetTabungan:{tipe:"nominal",nilai:target},
     transaksi:[],siklusMulai:iso(lastPayday(tgl,ref)),arsip:[],nextId:1};
+  if(masuk>0){
+    state.transaksi.push({id:state.nextId++,tanggal:iso(ref),kategori:"Lainnya",catatan:"Pemasukan lainnya",nominal:masuk,jenis:"in"});
+  }
   save();tampilkanApp();render();
 });
 $("ob-contoh").addEventListener("click",function(){
@@ -2414,9 +2443,13 @@ function masukDemo(){
 }
 $("demo-dari-daftar").addEventListener("click",masukDemo);
 $("demo-dari-masuk").addEventListener("click",masukDemo);
-["ob-gaji","ob-tagihan","ob-target"].forEach(function(id){
+["ob-gaji","ob-tagihan","ob-target","ob-pemasukan"].forEach(function(id){
   $(id).addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";});
 });
+["ob-gaji","ob-tagihan","ob-target","ob-pemasukan","ob-tgl"].forEach(function(id){
+  $(id).addEventListener("input",hitungRingkasOb);
+});
+hitungRingkasOb();
 
 /* ---------- Banner gajian ---------- */
 function cekBanner(){
@@ -2549,9 +2582,12 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   $("mode-arsip").hidden=!arsipMode;
   if(arsipMode)$("mode-arsip-teks").textContent=(v.kustom?"Periode kustom ":"Siklus arsip ")+tglSingkat(v.mulaiISO)+" \u2013 "+tglSingkat(iso(addDays(parseISO(v.akhirISO),-1)))+" \u00b7 "+v.totalHari+" hari";
 
-  /* Batas kumulatif sampai hari ini: jatah awal x hari berjalan di siklus.
-     (jatahAwal = uang bebas / total hari; batas = jatahAwal x hariBerjalan.) */
-  var batas=batasWajar(v.bebas,v.totalHari,v.hariBerjalan);
+  /* Batas kumulatif sampai hari ini: jatah awal x hari yang sudah lewat
+     SEBELUM hari ini (hariBatas). Hari ini masih sisa (dihitung di sisaHari
+     untuk jatah), jadi tidak ikut di batas. Dulu memakai hariBerjalan (22)
+     sehingga 22+9=31 untuk siklus 30 hari (dobel-hitung, 3 Des 2026).
+     Arsip: batas siklus itu (hariBatas = hariBerjalan, semua hari lewat). */
+  var batas=batasWajar(v.bebas,v.totalHari,hariBatas(v));
   var selisih=batas-hero.keluar;
 
   /* Hero HP. */
@@ -2578,7 +2614,10 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   var hpPil=$("hp-periode-pill");
   if(hpPil)hpPil.textContent=tglSingkat(v.mulaiISO)+" \u2013 "+tglSingkat(iso(akhirSiklus));
   $("hp-sisa").textContent=R(hero.sisa);
-  $("hp-gajian").textContent=tglSingkat(iso(akhirSiklus));
+  /* "Gajian berikutnya" = tanggal gajian (v.akhirISO) untuk siklus
+     berjalan; mode arsip tetap hari terakhir siklus. (3 Des 2026:
+     11 Des hari terakhir, 12 Des tanggal gajian.) */
+  $("hp-gajian").textContent=arsipMode?tglSingkat(iso(akhirSiklus)):tglSingkat(v.akhirISO);
   $("desk-jatah").textContent=R(hero.jatah);
   $("desk-sisa").textContent=R(hero.sisa);
   $("desk-sisa-sub").textContent=arsipMode?"di akhir siklus":("untuk "+hero.hari+" hari lagi");
@@ -2587,7 +2626,8 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   if(selisih>=0){dts.textContent="Rp"+fmtNum(selisih)+" di bawah batas";dts.className="sub ok";}
   else{dts.textContent="Rp"+fmtNum(-selisih)+" di atas batas";dts.className="sub over";}
   $("desk-gajian-hari").textContent=(arsipMode?v.totalHari:hero.hari)+" hari";
-  $("desk-gajian-tgl").textContent=HARI[akhirSiklus.getDay()]+", "+akhirSiklus.getDate()+" "+BULAN[akhirSiklus.getMonth()];
+  var tglGajian=arsipMode?akhirSiklus:parseISO(v.akhirISO);
+  $("desk-gajian-tgl").textContent=HARI[tglGajian.getDay()]+", "+tglGajian.getDate()+" "+BULAN[tglGajian.getMonth()];
 
   /* Tabel hitung (kini di Akun, di bawah rumus) — nilainya tetap dihitung
      di sini karena elemennya hidup di DOM yang sama. */
@@ -2866,7 +2906,7 @@ function persenSeratus(nilai){
 }
 function renderBudget(v,hariAgg){
   var totalHari=v.totalHari;
-  var hariFair=hariAgg?1:v.hariBerjalan;
+  var hariFair=hariAgg?1:hariBatas(v);
   var fair=batasWajar(v.bebas,totalHari,hariFair);
   var keluar=hariAgg?hariAgg.keluar:v.keluar;
   var perKat=hariAgg?hariAgg.perKat:v.perKat;
@@ -2876,7 +2916,7 @@ function renderBudget(v,hariAgg){
     var pctFair=keluar>0?Math.round(keluar/fair*100):0;
     pen.textContent=hariAgg
       ? "Batas wajar tanggal ini "+rp(fair)+" (uang bebas "+rp(v.bebas)+" dibagi rata "+totalHari+" hari siklus, 1 hari). Terpakai tanggal ini "+rp(keluar)+" ("+pctFair+"%)."
-      : "Batas wajar sampai hari ini "+rp(fair)+" (uang bebas "+rp(v.bebas)+" dibagi rata "+totalHari+" hari siklus, sudah berjalan "+v.hariBerjalan+" hari). Terpakai "+rp(keluar)+" ("+pctFair+"%).";
+      : "Batas wajar sampai hari ini "+rp(fair)+" (uang bebas "+rp(v.bebas)+" dibagi rata "+totalHari+" hari siklus, sudah berjalan "+hariFair+" hari). Terpakai "+rp(keluar)+" ("+pctFair+"%).";
   }else{
     pen.textContent="Batas wajar muncul setelah uang bebas di atas Rp0.";
   }
@@ -2975,17 +3015,17 @@ function renderInsight(c,p,v,arsipAktif){
 
   /* Tiga insight prototipe 07 (data asli): hemat dari batas kumulatif,
      kategori paling besar, proyeksi sisa saat gajian. */
-  var batas=batasWajar(v.bebas,v.totalHari,v.hariBerjalan);
+  var batas=batasWajar(v.bebas,v.totalHari,hariBatas(v));
   var selisih=batas-v.keluar;
   var insHemat;
   if(selisih>=0){
     insHemat={tag:"Kamu hemat dari batas",
-      fakta:"Pengeluaran "+v.hariBerjalan+" hari Rp"+fmtNum(selisih)+" di bawah batas jatah.",
+      fakta:"Pengeluaran "+hariBatas(v)+" hari Rp"+fmtNum(selisih)+" di bawah batas jatah.",
       proyeksi:"",
       tindakan:"Pertahankan ritme ini sampai gajian."};
   }else{
     insHemat={tag:"Kamu di atas batas",
-      fakta:"Pengeluaran "+v.hariBerjalan+" hari Rp"+fmtNum(-selisih)+" di atas batas jatah.",
+      fakta:"Pengeluaran "+hariBatas(v)+" hari Rp"+fmtNum(-selisih)+" di atas batas jatah.",
       proyeksi:"",
       tindakan:"Coba kurangi sekitar "+rp(Math.round(c.laju-c.jatah))+" per hari supaya cukup sampai gajian."};
   }
@@ -4315,7 +4355,13 @@ function gambarGrafikBeranda(v){
        hari ke-i+1 (perbaikan off-by-one audit 2 Des 2026; dulu garis lurus dari
        (0,0) ke (n-1, fair*n) sehingga tampil terlalu rendah di awal siklus). */
     var ptsBatas=[];
-    for(var bi=0;bi<n;bi++){ptsBatas.push(X(bi).toFixed(1)+" "+Y(fair*(bi+1)).toFixed(1));}
+    /* Titik terakhir siklus berjalan (hari ini, masih berjalan) memakai
+       fair*(n-1) = ideal sebelum hari ini, agar konsisten dengan label
+       batas (hariBatas). Arsip: semua titik tetap fair*(i+1). */
+    for(var bi=0;bi<n;bi++){
+      var bHari=(v.mode==="berjalan"&&bi===n-1)?fair*(n-1):fair*(bi+1);
+      ptsBatas.push(X(bi).toFixed(1)+" "+Y(bHari).toFixed(1));
+    }
     s+='<path d="M'+ptsBatas.join(" L")+'" fill="none" stroke="#B26A00" stroke-width="1.5" stroke-dasharray="5 4"/>';
     var pts=kum.map(function(a,i){return X(i).toFixed(1)+","+Y(a).toFixed(1);}).join(" ");
     s+='<polyline points="'+pts+'" fill="none" stroke="#2F6FED" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
