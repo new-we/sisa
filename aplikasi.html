@@ -8,8 +8,9 @@
 <meta name="description" content="Sisa: perencana gajian. Isi gaji dan tanggal gajian, lihat jatah hari ini supaya cukup sampai gajian berikutnya.">
 <style>
 /* ===== Sisa — Dashboard Perencana Gajian (1 Des 2026) =====
-   Desain Client: navy #14284B, biru primer #2F6FED, latar #EEF2FA,
-   kartu putih, insight kuning #FFF8E1, radius 16px, system-ui.
+   REDESIGN UI v1 (4 Des 2026, new-we/sisa): teal #0F766E, cream #F6F4EE,
+   ink #17231C — blok override di akhir <style> (asli: navy/biru).
+   REDESIGN UI v2 (4 Des 2026): blok v2 setelah v1 — hero showpiece, kaca, glow.
    Tanpa dependensi font/CDN eksternal — offline-first. */
 :root{
   --navy:#14284b;--navy-2:#0e1d38;--navy-3:#1d3a68;
@@ -727,6 +728,310 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
 .hero-salam{color:var(--muted);font-weight:600;font-size:.95rem;margin:0 0 4px}
 .nav-pill-desk{transition:top .25s ease,height .25s ease,left .25s ease,width .25s ease}
 
+/* ===== REDESIGN UI v1 (4 Des 2026, new-we/sisa) =====
+   Salinan redesign dari v6.4 Client. Blok ini ditambahkan di akhir
+   <style> — semua aturan di sini MENIMPA aturan asli (spesifisitas
+   sama, posisi lebih akhir) tanpa mengubah HTML/JS/logika.
+   Sumber komponen (lisensi MIT, boleh dipakai):
+   - Uiverse (uiverse.io): tombol gradasi, kartu, toggle, loader.
+   - Watermelon UI (ui.watermelon.sh): pola dashboard & blok minimal.
+   - Buttermax: moodboard animasi saja (easing lembut, BUKAN aset).
+   Identitas Sisa: teal #0F766E, cream #F6F4EE, ink #17231C, logo Dompet.
+   Warna chart/grafik di JS ikut diubah (hanya literal warna):
+   garis grafik #2F6FED -> #0F766E; "Sisa jatah" #2563eb -> #0F766E;
+   "Tagihan" #3b4f8f -> #0B5E57, #13224a -> #084C46. */
+
+/* --- 1. Token warna: navy/biru -> teal/cream/ink --- */
+:root{
+  --navy:#0b5e57;--navy-2:#084c46;--navy-3:#0f766e;
+  --blue:#0f766e;--blue-dark:#0b5e57;--blue-soft:#e3efec;
+  --bg:#f6f4ee;--card:#ffffff;--ink:#17231c;--muted:#667a6e;
+  --line:#e2e8e3;--track:#e9ede8;
+  --shadow:0 10px 30px rgb(23 35 28 / .07);
+  --shadow-lg:0 18px 44px rgb(23 35 28 / .16);
+}
+html[data-theme="dark"]{
+  --bg:#0c1f1c;--card:#132620;--ink:#e8f0ec;--muted:#8fa89b;
+  --line:#22382f;--track:#1d2f28;--blue-soft:#14332c;
+  --navy:#0b5e57;--navy-2:#084c46;--navy-3:#0f766e;
+  --shadow:0 8px 24px rgb(0 0 0 / .35);
+  --shadow-lg:0 16px 40px rgb(0 0 0 / .5);
+}
+
+/* --- 2. Tombol utama (Uiverse: gradasi + bayangan + hover lift) --- */
+.btn{background:linear-gradient(135deg,#14b8a6,#0f766e);
+  box-shadow:0 8px 20px rgb(15 118 110 / .32);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background .2s ease}
+.btn:hover{background:linear-gradient(135deg,#0f766e,#0b5e57);
+  transform:translateY(-1px);box-shadow:0 12px 26px rgb(15 118 110 / .4)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-ghost{border-color:#0f766e;color:#0f766e;
+  transition:background .2s ease,transform .2s ease}
+.btn-ghost:hover{background:#e3efec}
+.btn-bahaya{box-shadow:0 8px 20px rgb(201 60 60 / .28)}
+.modal .go{background:linear-gradient(135deg,#14b8a6,#0f766e);
+  box-shadow:0 8px 20px rgb(15 118 110 / .32)}
+
+/* --- 3. Kartu: radius lebih besar, bayangan lembut --- */
+.card{border-radius:20px;box-shadow:0 10px 30px rgb(23 35 28 / .06)}
+.stat{border-radius:20px;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease}
+.stat:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgb(23 35 28 / .1)}
+.kpi{border-radius:20px}
+
+/* --- 4. Hero Beranda: gradasi teal + sorotan halus --- */
+.hero{background:
+  radial-gradient(120% 90% at 85% 0%,rgb(20 184 166 / .35),transparent 55%),
+  linear-gradient(135deg,#0f766e 0%,#0b5e57 55%,#084c46 100%);
+  border-radius:20px}
+.hero .big{letter-spacing:-.035em}
+.hero small,.hero .hero-sub,.hero .batas,.hero-salam,.hitung-basis{color:#cde8e2}
+.hitung-tabel td{color:#d5e8e2}
+
+/* --- 5. Nav bawah: tab aktif ber-pil teal (Watermelon tabs) --- */
+.bottomnav{box-shadow:0 -8px 24px rgb(23 35 28 / .06)}
+.bottomnav a.on{color:#0f766e;background:#e3efec}
+.fab{background:linear-gradient(135deg,#14b8a6,#0f766e);
+  box-shadow:0 12px 28px rgb(15 118 110 / .45)}
+
+/* --- 6. Switch (Uiverse Squish Toggle, diadaptasi ke markup asli) --- */
+.switch i{background:#e9ede8;box-shadow:inset 0 1px 3px rgb(23 35 28 / .14);
+  transition:background .23s ease}
+.switch i::after{transition:transform .23s cubic-bezier(.34,1.4,.64,1)}
+.switch input:checked + i{background:#0f766e}
+.switch input:checked + i::after{transform:translateX(22px)}
+
+/* --- 7. Input/select (Watermelon minimal) --- */
+input,select,textarea{border-radius:14px;
+  transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus,textarea:focus{border-color:#0f766e;
+  outline:3px solid rgb(15 118 110 / .18)}
+
+/* --- 8. Chip aktif: bayangan teal halus --- */
+.chip{transition:border-color .2s ease,background .2s ease,color .2s ease}
+.chip.on{box-shadow:0 4px 12px rgb(15 118 110 / .18)}
+
+/* --- 9. Segmen aktif: label teal --- */
+.seg button.on{color:#0f766e}
+.toggle button[aria-pressed="true"]{color:#0f766e}
+.auth-seg button.on{color:#0f766e}
+
+/* --- 10. Bar progres: gradasi teal --- */
+.bar i{background:linear-gradient(90deg,#14b8a6,#0f766e)}
+.kat-bar .b i{background:linear-gradient(90deg,#14b8a6,#0f766e)}
+.migrasi-bar i{background:linear-gradient(90deg,#14b8a6,#0f766e)}
+
+/* --- 11. OCR: bar berkilau saat memindai (Uiverse loader) --- */
+.ocr-bar i{background:linear-gradient(90deg,#14b8a6,#0f766e,#14b8a6);
+  background-size:200% 100%;animation:kilau-ocr 1.2s linear infinite}
+@keyframes kilau-ocr{from{background-position:0% 0}to{background-position:-200% 0}}
+
+/* --- 12. Modal & sheet: naik halus (Buttermax easing) --- */
+@keyframes naik-panel{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.modal .panel{animation:naik-panel .38s cubic-bezier(.22,1,.36,1)}
+.sheet .panel{animation:naik-panel .38s cubic-bezier(.22,1,.36,1)}
+
+/* --- 13. Auth: kartu lebih bulat, tombol gradasi --- */
+.auth-card{border-radius:24px}
+.auth-btn-hitam{background:linear-gradient(135deg,#14b8a6,#0f766e);
+  box-shadow:0 8px 20px rgb(15 118 110 / .3);
+  transition:transform .2s ease,box-shadow .2s ease}
+.auth-btn-hitam:hover{transform:translateY(-1px)}
+.auth-btn-ghost{transition:background .2s ease}
+.auth-btn-ghost:hover{background:#e3efec}
+
+/* --- 14. Sidebar desktop: gradasi teal gelap --- */
+@media(min-width:1024px){
+  .sidebar{background:linear-gradient(180deg,#0b5e57,#084c46)}
+  .sidebar nav a.on{background:#0f766e;box-shadow:0 6px 16px rgb(0 0 0 / .25)}
+}
+
+/* --- 15. Toast: aksen teal --- */
+#toast{border:1px solid rgb(15 118 110 / .4)}
+
+/* ===== REDESIGN UI v2 (4 Des 2026, new-we/sisa) =====
+   Dibangun DI ATAS v1: blok ini disisipkan SETELAH blok v1 (tepat
+   sebelum penutup style), jadi pada spesifisitas yang sama aturan v2 menang.
+   Arah v2 (ARIEF: "kurang, buat lebih bagus & menarik lagi"):
+   hero jatah jadi showpiece, latar mesh halus, kartu kaca + glow,
+   micro-interaction lebih kuat (shine, denyut, pegas), donut reveal,
+   chip kategori, umpan balik simpan yang menyenangkan, angka display
+   lebih berani, mode gelap lebih kaya. SEMUA logika/ID/fungsi JS utuh.
+   Sumber komponen (MIT): Uiverse (uiverse.io) — tombol, kartu, toggle,
+   loader; Watermelon UI — pola dashboard/blok; Buttermax — moodboard
+   animasi saja (bukan aset). Identitas: teal #0F766E, cream #F6F4EE,
+   ink #17231C, logo Dompet.
+   Catatan jujur: cincin dekoratif di kartu hero bersifat dekoratif
+   (bukan data) — progres nyata tetap di bar Terpakai; donut memakai
+   radial reveal + fade bertahap (bukan stroke draw, karena nilai
+   dasharray/dashoffset di-set inline oleh JS). */
+
+/* --- V2-1. Latar mesh: blob teal/mint sangat halus, menempel layar --- */
+body{background:
+  radial-gradient(620px 430px at 88% -4%, rgb(20 184 166 / .15), transparent 60%),
+  radial-gradient(520px 380px at -10% 24%, rgb(15 118 110 / .10), transparent 60%),
+  radial-gradient(560px 460px at 50% 108%, rgb(20 184 166 / .10), transparent 60%),
+  #f6f4ee;
+  background-attachment:fixed}
+html[data-theme="dark"] body{background:
+  radial-gradient(620px 430px at 88% -4%, rgb(20 184 166 / .20), transparent 60%),
+  radial-gradient(520px 380px at -10% 24%, rgb(15 118 110 / .16), transparent 60%),
+  radial-gradient(560px 460px at 50% 108%, rgb(20 184 166 / .14), transparent 60%),
+  #0c1f1c;
+  background-attachment:fixed}
+
+/* --- V2-2. Kartu kaca: tembus pandang halus + tepi terang --- */
+.card{position:relative;background:rgb(255 255 255 / .78);
+  backdrop-filter:blur(12px) saturate(1.25);
+  -webkit-backdrop-filter:blur(12px) saturate(1.25);
+  border:1px solid rgb(255 255 255 / .65);
+  box-shadow:0 12px 32px rgb(23 35 28 / .08), inset 0 1px 0 rgb(255 255 255 / .7)}
+html[data-theme="dark"] .card{background:rgb(19 38 32 / .72);
+  border-color:rgb(255 255 255 / .09);
+  box-shadow:0 12px 32px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .06)}
+
+/* --- V2-3. Kartu hero jatah = showpiece --- */
+#kpis>.card.kpi:first-child{
+  background:
+    radial-gradient(140% 120% at 90% -10%, rgb(45 212 191 / .55), transparent 55%),
+    radial-gradient(100% 100% at 0% 115%, rgb(8 76 70 / .55), transparent 60%),
+    linear-gradient(135deg,#14b8a6 0%,#0f766e 55%,#0b5e57 100%);
+  border:1px solid rgb(255 255 255 / .35);
+  box-shadow:0 18px 44px rgb(15 118 110 / .45),
+    0 0 0 1px rgb(20 184 166 / .25), 0 0 42px rgb(20 184 166 / .28);
+  color:#fff;overflow:hidden}
+#kpis>.card.kpi:first-child::before{content:"";position:absolute;
+  right:-58px;top:-58px;width:170px;height:170px;border-radius:50%;
+  border:14px solid rgb(255 255 255 / .14);
+  box-shadow:0 0 0 14px rgb(255 255 255 / .05), 0 0 34px rgb(45 212 191 / .55);
+  pointer-events:none}
+#kpis>.card.kpi:first-child::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 30%,rgb(255 255 255 / .14) 48%,transparent 62%);
+  pointer-events:none}
+#kpis>.card.kpi:first-child .l{color:#bfe8e0}
+#kpis>.card.kpi:first-child .how{color:#d5efe9}
+#kpis>.card.kpi:first-child .v.big{color:#fff;
+  font-size:1.9rem;font-weight:800;
+  text-shadow:0 2px 18px rgb(0 0 0 / .25);
+  animation:jatah-masuk .7s cubic-bezier(.22,1,.36,1) both}
+/* angka hero lebih besar di HP (kartu selebar layar); di desktop kartu
+   KPI 3 kolom sempit — 1.9rem adalah batas aman agar "Rp1.000.000"
+   tidak terpotong oleh overflow:hidden kartu */
+@media(max-width:640px){#kpis>.card.kpi:first-child .v.big{font-size:2.2rem}}
+@keyframes jatah-masuk{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+#kpis>.card.kpi:first-child #hero-rincian{border-color:rgb(255 255 255 / .55);
+  color:#fff;background:rgb(255 255 255 / .1)}
+#kpis>.card.kpi:first-child #hero-rincian:hover{background:rgb(255 255 255 / .22)}
+/* Hero tema (pratinjau di Akun): glow lebih dalam */
+.hero{box-shadow:0 16px 40px rgb(15 118 110 / .35), 0 0 0 1px rgb(20 184 166 / .2)}
+html[data-theme="dark"] #kpis>.card.kpi:first-child{
+  box-shadow:0 18px 44px rgb(0 0 0 / .5),
+    0 0 0 1px rgb(20 184 166 / .35), 0 0 54px rgb(20 184 166 / .35)}
+
+/* --- V2-4. Tombol: kilau saat hover + tekan membal --- */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgb(255 255 255 / .45),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;pointer-events:none}
+.btn:hover::after{left:130%}
+.btn:active{transform:translateY(0) scale(.97);filter:brightness(.96)}
+.btn-ghost:active{transform:scale(.97)}
+.modal .go{position:relative;overflow:hidden}
+.modal .go::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgb(255 255 255 / .45),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;pointer-events:none}
+.modal .go:hover::after{left:130%}
+
+/* --- V2-5. FAB berdenyut halus --- */
+.fab{animation:fab-denyut 2.6s ease-in-out infinite}
+@keyframes fab-denyut{0%,100%{box-shadow:0 12px 28px rgb(15 118 110 / .45),0 0 0 0 rgb(20 184 166 / .45)}
+  50%{box-shadow:0 12px 28px rgb(15 118 110 / .45),0 0 0 12px rgb(20 184 166 / 0)}}
+.fab:active{transform:scale(.92)}
+
+/* --- V2-6. Toggle pegas (overshoot) --- */
+.switch i::after{transition:transform .32s cubic-bezier(.34,1.56,.64,1)}
+.switch input:checked + i{box-shadow:0 0 0 3px rgb(15 118 110 / .18)}
+
+/* --- V2-7. Nav bawah kaca + transisi licin + ikon berpendar --- */
+.bottomnav{background:rgb(255 255 255 / .85);
+  backdrop-filter:blur(16px) saturate(1.2);
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);
+  border-top:1px solid rgb(255 255 255 / .6);
+  box-shadow:0 -12px 32px rgb(23 35 28 / .08)}
+html[data-theme="dark"] .bottomnav{background:rgb(13 31 27 / .85);
+  border-top-color:rgb(255 255 255 / .08);
+  box-shadow:0 -12px 32px rgb(0 0 0 / .45)}
+.bottomnav a{transition:color .25s ease,background .25s ease,transform .25s cubic-bezier(.22,1,.36,1)}
+.bottomnav a.on svg{filter:drop-shadow(0 2px 6px rgb(20 184 166 / .5))}
+
+/* --- V2-8. Modal & sheet: kaca + naik pegas --- */
+.modal .panel,.sheet .panel{background:rgb(255 255 255 / .92);
+  backdrop-filter:blur(18px) saturate(1.2);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  box-shadow:0 24px 64px rgb(23 35 28 / .28);
+  animation:naik-pegas .45s cubic-bezier(.22,1.4,.36,1)}
+html[data-theme="dark"] .modal .panel,html[data-theme="dark"] .sheet .panel{
+  background:rgb(19 38 32 / .92);box-shadow:0 24px 64px rgb(0 0 0 / .55)}
+@keyframes naik-pegas{from{opacity:0;transform:translateY(34px) scale(.98)}to{opacity:1;transform:none}}
+
+/* --- V2-9. Donut Peta Uang: reveal radial + fade bertahap + glow --- */
+.donut5 svg{filter:drop-shadow(0 8px 18px rgb(15 118 110 / .22))}
+#peta-donut-seg circle{animation:donut-seg .8s cubic-bezier(.22,1,.36,1) both;
+  clip-path:circle(75% at 50% 50%)}
+#peta-donut-seg circle:nth-child(2){animation-delay:.1s}
+#peta-donut-seg circle:nth-child(3){animation-delay:.2s}
+#peta-donut-seg circle:nth-child(4){animation-delay:.3s}
+@keyframes donut-seg{from{opacity:0;clip-path:circle(0% at 50% 50%)}
+  to{opacity:1;clip-path:circle(75% at 50% 50%)}}
+#peta-donut-tengah tspan{animation:donut-teks .5s cubic-bezier(.22,1,.36,1) .25s both}
+@keyframes donut-teks{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* --- V2-10. Baris kategori: chip ikon + bar beranimasi berpendar --- */
+.kat-bar{transition:transform .2s ease}
+.kat-bar:hover{transform:translateX(2px)}
+.kat-bar .kb-row span>i{width:24px!important;height:24px!important;
+  border-radius:8px!important;vertical-align:-6px;position:relative;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .4),0 2px 6px rgb(23 35 28 / .18)}
+.kat-bar .kb-row span>i::after{content:"";position:absolute;inset:0;border-radius:8px;
+  background:linear-gradient(135deg,rgb(255 255 255 / .35),transparent 55%)}
+.bar i{transition:width .9s cubic-bezier(.22,1,.36,1)}
+.kat-bar .bar i{box-shadow:0 0 10px rgb(20 184 166 / .55)}
+#terpakai-bar{box-shadow:0 0 12px rgb(20 184 166 / .6)}
+
+/* --- V2-11. Umpan balik simpan: centang beranimasi + toast pegas --- */
+#kilat-ok{animation:ok-masuk .4s cubic-bezier(.22,1,.36,1) both}
+#kilat-ok::before{content:"\2713";display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;background:#0f766e;color:#fff;
+  font-size:12px;font-weight:800;margin-right:8px;
+  animation:centang-pop .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes centang-pop{0%{transform:scale(0) rotate(-30deg);opacity:0}
+  70%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes ok-masuk{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#toast{background:rgb(23 35 28 / .92);color:#fff;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgb(255 255 255 / .14);
+  box-shadow:0 14px 34px rgb(0 0 0 / .3);
+  animation:toast-pegas .5s cubic-bezier(.22,1.4,.36,1) both}
+#toast button{color:#5eead4}
+@keyframes toast-pegas{from{opacity:0;transform:translateX(-50%) translateY(16px) scale(.96)}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+
+/* --- V2-12. Tipografi angka lebih berani --- */
+.kpi .v{font-size:28px}
+.hero .big{font-size:clamp(2.6rem,10vw,3.2rem)}
+#jatah-eq-jatah{font-size:1.35rem}
+
+/* --- V2-13. Hormati prefers-reduced-motion --- */
+@media (prefers-reduced-motion:reduce){
+  .fab{animation:none!important}
+  #kpis>.card.kpi:first-child .v.big{animation:none!important}
+  #peta-donut-seg circle{animation:none!important}
+  #peta-donut-tengah tspan{animation:none!important}
+  #kilat-ok,#kilat-ok::before{animation:none!important}
+  #toast{animation:none!important}
+  .btn::after,.modal .go::after{display:none}
+  .card,.btn,.bottomnav a{transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -747,7 +1052,7 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-03-dashboard-v6.4</div>
+      <div style="margin-top:8px">Versi 2026-12-04-redesign-ui-v2</div>
     </div>
   </aside>
 
@@ -1286,7 +1591,7 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-03-dashboard-v6.4</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-redesign-ui-v2</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2841,8 +3146,8 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   }else{
     var p=function(x){return Math.max(0,x/totalMasuk*100).toFixed(1);};
     allocBox.innerHTML='<h2>Peta uang '+rp(totalMasuk)+'</h2><p class="sub">Bagian biru masih bisa kamu pakai.</p>'
-      +'<div class="alokasi-bar" role="img" aria-label="Pembagian pemasukan"><i style="width:'+p(tagihanA)+'%;background:#13224a"></i><i style="width:'+p(targetA)+'%;background:#0f7a4d"></i><i style="width:'+p(hero.keluar)+'%;background:#b45309"></i><i style="width:'+p(Math.max(0,hero.sisa))+'%;background:#2563eb"></i></div>'
-      +'<div class="leg"><span style="--c:#13224a">Tagihan '+p(tagihanA)+'%</span><span style="--c:#0f7a4d">Tabungan '+p(targetA)+'%</span><span style="--c:#b45309">Terpakai '+p(hero.keluar)+'%</span><span style="--c:#2563eb">Sisa jatah '+p(Math.max(0,hero.sisa))+'%</span></div>';
+      +'<div class="alokasi-bar" role="img" aria-label="Pembagian pemasukan"><i style="width:'+p(tagihanA)+'%;background:#084C46"></i><i style="width:'+p(targetA)+'%;background:#0f7a4d"></i><i style="width:'+p(hero.keluar)+'%;background:#b45309"></i><i style="width:'+p(Math.max(0,hero.sisa))+'%;background:#0F766E"></i></div>'
+      +'<div class="leg"><span style="--c:#084C46">Tagihan '+p(tagihanA)+'%</span><span style="--c:#0f7a4d">Tabungan '+p(targetA)+'%</span><span style="--c:#b45309">Terpakai '+p(hero.keluar)+'%</span><span style="--c:#0F766E">Sisa jatah '+p(Math.max(0,hero.sisa))+'%</span></div>';
   }
   $("inCard").innerHTML='<div class="hd"><div><h2>Pemasukan</h2><p class="sub">Semua uang yang masuk siklus ini.</p></div><button class="btn-ghost" data-edit>Ubah</button></div>'
     +'<div class="tx-row"><div><b>Saldo gaji</b><span class="d">Gaji utama</span></div><b>'+R(v.gaji)+'</b></div>'
@@ -2929,8 +3234,8 @@ function gambarGrafikBeranda(v){
   }
   s+='<path d="M'+ptsBatas.join(" L")+'" fill="none" stroke="#B26A00" stroke-width="1.5" stroke-dasharray="5 4"/>';
   var pts=kum.map(function(a,i){return X(i).toFixed(1)+","+Y(a).toFixed(1);}).join(" ");
-  s+='<polyline points="'+pts+'" fill="none" stroke="#2F6FED" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-  s+='<circle cx="'+X(n-1)+'" cy="'+Y(jalan)+'" r="4" fill="#2F6FED"/>';
+  s+='<polyline points="'+pts+'" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<circle cx="'+X(n-1)+'" cy="'+Y(jalan)+'" r="4" fill="#0F766E"/>';
   var ticks=[0,Math.floor((n-1)/3),Math.floor(2*(n-1)/3),n-1];
   ticks.forEach(function(i,ti){
     var anchor=ti===0?"start":(ti===ticks.length-1?"end":"middle");
@@ -3239,20 +3544,20 @@ function renderPeta(v,hariAgg){
   /* Donut: Tagihan / Tabungan / Terpakai / Sisa jatah. */
   var tagihan=v.tagihan==null?0:v.tagihan, target=v.target==null?0:v.target;
   var bag=[
-    ["Tagihan",tagihan,"#3b4f8f"],
+    ["Tagihan",tagihan,"#0B5E57"],
     ["Tabungan",target,"#0f7a4d"],
     ["Terpakai",keluar,"#b45309"],
-    ["Sisa jatah",Math.max(0,v.sisaUang),"#2563eb"]
+    ["Sisa jatah",Math.max(0,v.sisaUang),"#0F766E"]
   ];
   gambarDonutPeta(bag,totalMasuk,rp);
   /* Alur uang. */
   var wf=[
     ["Pemasukan",totalMasuk,"#0f7a4d"," +"],
-    ["Tabungan",target,"#3b4f8f"," \u2212"],
-    ["Tagihan tetap",tagihan,"#3b4f8f"," \u2212"],
-    ["Uang bebasmu",v.bebas,"#2563eb"," ="],
+    ["Tabungan",target,"#0B5E57"," \u2212"],
+    ["Tagihan tetap",tagihan,"#0B5E57"," \u2212"],
+    ["Uang bebasmu",v.bebas,"#0F766E"," ="],
     ["Terpakai",keluar,"#b45309"," \u2212"],
-    ["Sisa dana siklus",v.sisaUang,"#2563eb"," ="]
+    ["Sisa dana siklus",v.sisaUang,"#0F766E"," ="]
   ];
   var M=Math.max(1,totalMasuk);
   $("peta-alur").innerHTML=wf.map(function(w){
@@ -3353,9 +3658,9 @@ function renderInsight(c,p,v,arsipAktif){
   function Xsv(i){return PLsv+(Wsv-PLsv-PRsv)*(dsSv.length<=1?0:i/(dsSv.length-1));}
   function Ysv(a){return PTsv+(Hsv-PTsv-PBsv)*(1-a/maxSv);}
   var svgSv='<svg class="chart-svg" viewBox="0 0 '+Wsv+' '+Hsv+'" role="img" aria-label="Tren pengeluaran harian">';
-  svgSv+='<polyline points="'+dsSv.map(function(x,i){return Xsv(i).toFixed(1)+","+Ysv(x[1]).toFixed(1);}).join(" ")+'" fill="none" stroke="#2F6FED" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  svgSv+='<polyline points="'+dsSv.map(function(x,i){return Xsv(i).toFixed(1)+","+Ysv(x[1]).toFixed(1);}).join(" ")+'" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
   dsSv.forEach(function(x,i){
-    svgSv+='<circle cx="'+Xsv(i)+'" cy="'+Ysv(x[1])+'" r="3" fill="#2F6FED"><title>'+fmtTglISO(x[0])+': '+rp(x[1])+'</title></circle>';
+    svgSv+='<circle cx="'+Xsv(i)+'" cy="'+Ysv(x[1])+'" r="3" fill="#0F766E"><title>'+fmtTglISO(x[0])+': '+rp(x[1])+'</title></circle>';
   });
   svgSv+='</svg>';
   svBox.innerHTML=svgSv+'<div class="stats s3" style="margin-top:10px"><div><small>Rata-rata / hari</small><b>'+rp(avgSv)+'</b></div><div><small>Tertinggi</small><b>'+rp(maxSv)+'</b></div><div><small>Terendah</small><b>'+rp(minSv)+'</b></div></div>';

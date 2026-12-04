@@ -287,6 +287,84 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
   .muncul{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+/* ===== REDESIGN UI v1 (4 Des 2026, new-we/sisa) — landing =====
+   Blok override di akhir <style>; menimpa aturan asli tanpa mengubah
+   HTML/JS (form waitlist + scene WOW "HP hidup" tidak disentuh).
+   Sumber komponen (MIT): Uiverse (uiverse.io) — tombol gradasi;
+   Watermelon UI (ui.watermelon.sh) — pola kartu/blok minimal;
+   Buttermax — moodboard animasi saja. */
+/* Tombol utama: gradasi + bayangan + hover lift (Uiverse) */
+.btn:not(.btn-ghost){background:linear-gradient(135deg,#14b8a6,#0f766e);
+  box-shadow:0 8px 20px rgb(15 118 110 / .3);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background .2s ease}
+.btn:not(.btn-ghost):hover{background:linear-gradient(135deg,#0f766e,#0b5e57);
+  transform:translateY(-1px);box-shadow:0 12px 26px rgb(15 118 110 / .38)}
+.btn:not(.btn-ghost):active{transform:translateY(0) scale(.98)}
+/* Kartu fitur: hover lift (Watermelon cards) */
+.kartu{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease}
+.kartu:hover{transform:translateY(-3px);box-shadow:0 16px 36px var(--bayang-kuat)}
+/* Kartu jatah hero: bayangan lebih dalam */
+.kartu-jatah{box-shadow:0 16px 40px rgb(23 35 28 / .12)}
+/* Input form: radius + transisi fokus */
+.field input,.field select{border-radius:14px;
+  transition:border-color .2s ease,box-shadow .2s ease}
+
+/* ===== REDESIGN UI v2 (4 Des 2026, new-we/sisa) — landing =====
+   Dibangun DI ATAS v1: blok ini disisipkan SETELAH blok v1 (tepat
+   sebelum penutup style). Hero lebih dramatis (teks gradasi, kartu mengambang,
+   mockup berpendar), CTA lebih berani, angka jatah lebih besar.
+   Form waitlist + scene WOW "HP hidup" + payload TIDAK disentuh.
+   Sumber komponen (MIT): Uiverse — tombol/kartu; Watermelon UI —
+   pola blok/hero; Buttermax — moodboard animasi saja. */
+
+/* --- V2-L1. Hero: glow lembut di belakang konten --- */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(700px 380px at 78% 8%, rgb(20 184 166 / .16), transparent 65%),
+    radial-gradient(500px 300px at 8% 92%, rgb(15 118 110 / .10), transparent 60%)}
+.hero-grid{position:relative;z-index:1}
+
+/* --- V2-L2. Judul hero: teks gradasi teal --- */
+.hero h1{background:linear-gradient(115deg,#0f766e 10%,#14b8a6 45%,#17231c 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* --- V2-L3. Kartu jatah: mengambang + border gradasi + glow --- */
+.kartu-jatah{animation:kartu-melayang 6s ease-in-out 1.2s infinite;
+  border:1px solid transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(135deg,#14b8a6,#0f766e 60%,#0b5e57) border-box;
+  box-shadow:0 24px 56px rgb(15 118 110 / .22)}
+@keyframes kartu-melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* --- V2-L4. CTA hero lebih berani: besar + glow + kilau --- */
+.hero-cta .btn{padding:14px 24px;font-size:1.05rem;
+  box-shadow:0 14px 32px rgb(15 118 110 / .45)}
+.hero-cta .btn{position:relative;overflow:hidden}
+.hero-cta .btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgb(255 255 255 / .45),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;pointer-events:none}
+.hero-cta .btn:hover::after{left:130%}
+
+/* --- V2-L5. Angka jatah landing: lebih besar + gradasi --- */
+.angka-jatah{font-size:clamp(2.6rem,7vw,3.4rem)}
+.angka-jatah #jatah-angka{background:linear-gradient(120deg,#0f766e,#14b8a6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* --- V2-L6. Kartu fitur: aksen atas gradasi --- */
+.kartu{position:relative}
+.kartu::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;
+  border-radius:0 0 99px 99px;
+  background:linear-gradient(90deg,#14b8a6,#0f766e);opacity:.85}
+
+/* --- V2-L7. Mockup HP: glow di belakang --- */
+.hp{box-shadow:0 24px 60px rgb(15 118 110 / .3), 0 0 0 1px rgb(20 184 166 / .15)}
+
+/* --- V2-L8. Hormati prefers-reduced-motion --- */
+@media (prefers-reduced-motion:reduce){
+  .kartu-jatah{animation:none!important}
+  .hero-cta .btn::after{display:none}}
+
 </style>
 </head>
 <body>
