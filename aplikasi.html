@@ -5342,10 +5342,11 @@ function tampilkanTab(nama){
      (Siklus Gajian + setup) sehingga notch meleset ~11px; koreksi instan
      500ms kemudian, hanya bila masih di tab yang sama. */
   (function(namaKoreksi){setTimeout(function(){if(tabAktif===namaKoreksi)posisiPill(false);},500);})(nama);
-  /* 4 Des 2026 - scroll ke atas INSTAN saat pindah tab (bukan smooth):
-     scroll smooth bikin URL bar HP muncul bertahap sehingga tinggi
-     viewport berubah pelan dan tab bar bawah ikut bergeser naik-turun. */
-  window.scrollTo({top:0,left:0,behavior:"instant"});
+  /* 4 Des 2026 - JANGAN scroll ke atas saat pindah tab: scrollTo(0,0)
+     mengubah posisi scroll sehingga URL bar HP muncul/sembunyi dan
+     tinggi viewport berubah, membuat tab bar bawah ikut lompat.
+     Posisi scroll dipertahankan antar tab; geser ke atas manual
+     untuk melihat bagian atas layar. */
   try{history.replaceState(null,"","#"+nama);}catch(e){}
   if(nama==="beranda"){animasiMasukBeranda();ulangCountUpBeranda();animasiBarBeranda();}
   if(nama==="riwayat")ulangCuWadah("riwayat");
