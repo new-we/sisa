@@ -4806,7 +4806,7 @@ $("app").addEventListener("touchmove",function(e){
   if(swipeId===null||!e.touches||!e.touches[0])return;
   var t=e.touches[0];
   var dx=t.clientX-swipeX, dy=t.clientY-swipeY;
-  if(!swipeCegahScroll&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.2)swipeCegahScroll=true;
+  if(!swipeCegahScroll&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)*1.2)swipeCegahScroll=true;
   if(swipeCegahScroll)e.preventDefault();
 },{passive:false});
 $("app").addEventListener("touchend",function(){swipeCegahScroll=false;});
@@ -5342,7 +5342,10 @@ function tampilkanTab(nama){
      (Siklus Gajian + setup) sehingga notch meleset ~11px; koreksi instan
      500ms kemudian, hanya bila masih di tab yang sama. */
   (function(namaKoreksi){setTimeout(function(){if(tabAktif===namaKoreksi)posisiPill(false);},500);})(nama);
-  window.scrollTo(0,0);
+  /* 4 Des 2026 - scroll ke atas INSTAN saat pindah tab (bukan smooth):
+     scroll smooth bikin URL bar HP muncul bertahap sehingga tinggi
+     viewport berubah pelan dan tab bar bawah ikut bergeser naik-turun. */
+  window.scrollTo({top:0,left:0,behavior:"instant"});
   try{history.replaceState(null,"","#"+nama);}catch(e){}
   if(nama==="beranda"){animasiMasukBeranda();ulangCountUpBeranda();animasiBarBeranda();}
   if(nama==="riwayat")ulangCuWadah("riwayat");
