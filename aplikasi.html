@@ -12,6 +12,8 @@
    ink #17231C — blok override di akhir <style> (asli: navy/biru).
    REDESIGN UI v2 (4 Des 2026): blok v2 setelah v1 — hero showpiece, kaca, glow.
    REDESIGN UI v3 (4 Des 2026): blok v3 setelah v2 — BOLD BLUE, hero biru dramatis.
+   REDESIGN UI v4 (4 Des 2026): blok v4 setelah v3 — DASHBOARD V22 GLASS, kaca + biru menyala di Beranda.
+   REDESIGN UI v5 (4 Des 2026): blok v5 setelah v4 — DASHBOARD V22 MODEL VIDEO, warna tetap biru.
    Tanpa dependensi font/CDN eksternal — offline-first. */
 :root{
   --navy:#14284b;--navy-2:#0e1d38;--navy-3:#1d3a68;
@@ -1201,6 +1203,324 @@ input:focus,select:focus,textarea:focus{border-color:#2563EB;
 .auth-btn-ghost:hover{background:#DBEAFE}
 .auth-card{box-shadow:0 24px 60px rgb(29 78 216 / .18)}
 
+/* ===== REDESIGN UI v4 — DASHBOARD V22 GLASS (4 Des 2026, new-we/sisa) =====
+   Dibangun DI ATAS v1 + v2 + v3: blok ini disisipkan SETELAH blok v3 (tepat
+   sebelum penutup style), jadi pada spesifisitas yang sama aturan v4 menang.
+   Arah v4 (ARIEF: "buat Beranda Sisa kayak gini" — reel Dashboard V22
+   @code.xr): GLASSMORPHISM + aksen BIRU MENYALA + premium biru-putih.
+   Kartu Beranda jadi kaca sungguhan (tembus pandang + blur + border bening)
+   sehingga blob biru latar membias di baliknya; hero jatah tetap showpiece
+   biru tapi dengan kilau kaca + cincin dan angka yang berpendar; kartu
+   statistik bersih dan minimal ala dashboard analytics; hover halus.
+   SEMUA logika/ID/fungsi JS utuh; hanya tampilan Beranda yang di-restyling.
+   Tab lain tidak disentuh kecuali latar mesh (dibagi semua tab).
+   Catatan jujur: cincin dekoratif hero tetap dekoratif (bukan data);
+   warna data kategori dipertahankan agar alokasi tetap bisa dibaca. */
+
+/* --- V4-1. Latar mesh lebih kaya: blob biru lebih pekat agar kaca punya
+   sesuatu untuk dibiaskan; blob keempat di kanan bawah. --- */
+body{background:
+  radial-gradient(640px 440px at 88% -4%, rgb(59 130 246 / .28), transparent 60%),
+  radial-gradient(540px 390px at -10% 24%, rgb(37 99 235 / .18), transparent 60%),
+  radial-gradient(580px 470px at 50% 108%, rgb(29 78 216 / .16), transparent 60%),
+  radial-gradient(420px 320px at 102% 62%, rgb(96 165 250 / .16), transparent 60%),
+  #eaf1fe;
+  background-attachment:fixed}
+html[data-theme="dark"] body{background:
+  radial-gradient(640px 440px at 88% -4%, rgb(59 130 246 / .32), transparent 60%),
+  radial-gradient(540px 390px at -10% 24%, rgb(37 99 235 / .24), transparent 60%),
+  radial-gradient(580px 470px at 50% 108%, rgb(29 78 216 / .22), transparent 60%),
+  radial-gradient(420px 320px at 102% 62%, rgb(96 165 250 / .18), transparent 60%),
+  #081226;
+  background-attachment:fixed}
+
+/* --- V4-2. Kartu kaca Beranda: tembus pandang + blur + border bening --- */
+#beranda .card{background:rgb(255 255 255 / .55);
+  backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgb(255 255 255 / .75);
+  box-shadow:0 16px 40px rgb(29 78 216 / .12), inset 0 1px 0 rgb(255 255 255 / .85);
+  transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease}
+#beranda .card:hover{transform:translateY(-2px);
+  border-color:rgb(255 255 255 / .95);
+  box-shadow:0 22px 48px rgb(29 78 216 / .18), inset 0 1px 0 rgb(255 255 255 / .9)}
+html[data-theme="dark"] #beranda .card{background:rgb(15 30 61 / .55);
+  border-color:rgb(147 197 253 / .2);
+  box-shadow:0 16px 40px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .08)}
+html[data-theme="dark"] #beranda .card:hover{border-color:rgb(147 197 253 / .35);
+  box-shadow:0 22px 48px rgb(0 0 0 / .55), inset 0 1px 0 rgb(255 255 255 / .12)}
+
+/* --- V4-3. Hero jatah = kaca biru menyala: gradasi biru + kilau kaca +
+   cincin berpendar + angka putih berpendar + denyut glow halus --- */
+#kpis>.card.kpi:first-child{
+  background:
+    radial-gradient(140% 120% at 90% -10%, rgb(147 197 253 / .55), transparent 55%),
+    radial-gradient(100% 100% at 0% 115%, rgb(23 37 84 / .55), transparent 60%),
+    linear-gradient(135deg, rgb(59 130 246 / .88) 0%, rgb(37 99 235 / .88) 45%, rgb(29 78 216 / .88) 75%, rgb(30 58 138 / .88) 100%);
+  backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border:1.5px solid rgb(255 255 255 / .55);
+  box-shadow:0 24px 56px rgb(29 78 216 / .55),
+    0 0 0 1px rgb(59 130 246 / .35), 0 0 64px rgb(59 130 246 / .45);
+  color:#fff;overflow:hidden;
+  animation:v22-glow 4s ease-in-out infinite}
+@keyframes v22-glow{0%,100%{box-shadow:0 24px 56px rgb(29 78 216 / .55),0 0 0 1px rgb(59 130 246 / .35),0 0 64px rgb(59 130 246 / .45)}
+  50%{box-shadow:0 24px 56px rgb(29 78 216 / .6),0 0 0 1px rgb(59 130 246 / .4),0 0 88px rgb(59 130 246 / .6)}}
+#kpis>.card.kpi:first-child::before{right:-64px;top:-64px;width:196px;height:196px;
+  border:16px solid rgb(255 255 255 / .2);
+  box-shadow:0 0 0 16px rgb(255 255 255 / .07), 0 0 56px rgb(96 165 250 / .8)}
+#kpis>.card.kpi:first-child .l{color:#BFDBFE}
+#kpis>.card.kpi:first-child .how{color:#DBEAFE}
+#kpis>.card.kpi:first-child .v.big{color:#fff;
+  font-size:1.9rem;font-weight:900;letter-spacing:-.02em;
+  text-shadow:0 0 26px rgb(147 197 253 / .9), 0 2px 22px rgb(0 0 0 / .35)}
+@media(max-width:640px){#kpis>.card.kpi:first-child .v.big{font-size:2.5rem}}
+#kpis>.card.kpi:first-child #hero-rincian{border-color:rgb(255 255 255 / .6);
+  color:#fff;background:rgb(255 255 255 / .14);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#kpis>.card.kpi:first-child #hero-rincian:hover{background:rgb(255 255 255 / .26)}
+html[data-theme="dark"] #kpis>.card.kpi:first-child{
+  box-shadow:0 24px 56px rgb(0 0 0 / .55),
+    0 0 0 1px rgb(59 130 246 / .4), 0 0 72px rgb(59 130 246 / .45)}
+
+/* --- V4-4. Kartu statistik (Terpakai + Sisa dana): angka biru menyala,
+   label kecil huruf besar ala dashboard analytics --- */
+#kpis>.card.kpi:not(:first-child) .v{color:#1D4ED8;
+  text-shadow:0 0 20px rgb(59 130 246 / .35)}
+#kpis>.card.kpi:not(:first-child) .l{color:#5B6B82;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;font-size:.68rem}
+html[data-theme="dark"] #kpis>.card.kpi:not(:first-child) .v{color:#93C5FD;
+  text-shadow:0 0 20px rgb(59 130 246 / .5)}
+html[data-theme="dark"] #kpis>.card.kpi:not(:first-child) .l{color:#8FA3C4}
+
+/* --- V4-5. Kepala Beranda: pil siklus kaca + judul rapat --- */
+#beranda #cycle{display:inline-block;background:rgb(255 255 255 / .65);
+  backdrop-filter:blur(12px) saturate(1.4);
+  -webkit-backdrop-filter:blur(12px) saturate(1.4);
+  border:1px solid rgb(255 255 255 / .8);color:#1D4ED8;
+  border-radius:99px;padding:5px 12px;font-size:.78rem;font-weight:700;
+  box-shadow:0 6px 18px rgb(29 78 216 / .15)}
+#beranda .top5 h1{letter-spacing:-.03em}
+#beranda .top5 .sub{color:#5B6B82}
+html[data-theme="dark"] #beranda #cycle{background:rgb(15 30 61 / .6);
+  border-color:rgb(147 197 253 / .25);color:#93C5FD}
+html[data-theme="dark"] #beranda .top5 .sub{color:#8FA3C4}
+
+/* --- V4-6. Gajian, terpakai, alokasi, kategori: aksen biru menyala --- */
+#beranda #gaj-hari{color:#1D4ED8;text-shadow:0 0 16px rgb(59 130 246 / .35)}
+#beranda #terpakai-bar{box-shadow:0 0 18px rgb(59 130 246 / .8)}
+#beranda .alokasi-bar{box-shadow:0 0 0 1px rgb(255 255 255 / .5), 0 8px 24px rgb(29 78 216 / .18)}
+#beranda #cats .cat .b i{background:linear-gradient(90deg,#60A5FA,#2563EB);
+  box-shadow:0 0 12px rgb(59 130 246 / .55)}
+#beranda #cats .cat{border-radius:12px;padding:6px 8px;margin:6px -8px;
+  transition:background .3s ease, transform .3s ease}
+#beranda #cats .cat:hover{background:rgb(255 255 255 / .5);transform:translateX(2px)}
+#beranda #cats .cat .t b{color:#1D4ED8}
+html[data-theme="dark"] #beranda #gaj-hari{color:#93C5FD}
+html[data-theme="dark"] #beranda #cats .cat .t b{color:#93C5FD}
+html[data-theme="dark"] #beranda #cats .cat:hover{background:rgb(147 197 253 / .1)}
+
+/* --- V4-7. Kartu samping + Catat kilat: input kaca, tombol berpendar --- */
+#beranda #quickCard input,#beranda #quickCard select{
+  background:rgb(255 255 255 / .7);
+  border:1px solid rgb(255 255 255 / .85);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#beranda #quickCard input:focus,#beranda #quickCard select:focus{
+  border-color:#2563EB;box-shadow:0 0 0 3px rgb(37 99 235 / .18), 0 0 16px rgb(59 130 246 / .35)}
+#beranda .btn{box-shadow:0 12px 28px rgb(29 78 216 / .5), 0 0 24px rgb(59 130 246 / .35)}
+#beranda .btn-ghost{background:rgb(255 255 255 / .55);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:2px solid rgb(29 78 216 / .45)}
+#beranda .btn-ghost:hover{background:rgb(219 234 254 / .8)}
+html[data-theme="dark"] #beranda #quickCard input,html[data-theme="dark"] #beranda #quickCard select{
+  background:rgb(15 30 61 / .6);border-color:rgb(147 197 253 / .25)}
+html[data-theme="dark"] #beranda .btn-ghost{background:rgb(15 30 61 / .55);
+  border-color:rgb(147 197 253 / .4)}
+html[data-theme="dark"] #beranda .btn-ghost:hover{background:rgb(30 58 138 / .6)}
+
+/* --- V4-8. Total pemasukan/pengeluaran: angka biru tebal --- */
+#beranda .tot>span:last-child{color:#1D4ED8}
+html[data-theme="dark"] #beranda .tot>span:last-child{color:#93C5FD}
+
+/* ===== REDESIGN UI v5 — DASHBOARD V22 MODEL VIDEO, WARNA BIRU (4 Des 2026, new-we/sisa) =====
+   Dibangun DI ATAS v1+v2+v3+v4: blok ini disisipkan SETELAH blok v4 (tepat
+   sebelum penutup style), jadi pada spesifisitas yang sama aturan v5 menang.
+   Arah v5 (ARIEF 4 Des 11:06: "model sama seperti vidio, animasi segala
+   macam sama tetapi warna tetap biru"): MODEL + ANIMASI ikut reel Dashboard
+   V22 @code.xr (analisis: verif/analisis-reel-dashboard-v22.md), WARNA
+   tetap biru royal v3 (#1D4ED8 / #2563EB, latar #EAF1FE, teks navy #0E1E33).
+   Bukan kaca v4 — kartu stat putih solid ala video (radius 20, bayangan
+   sangat lembut, padding lega); banner biru atas ala "Work's always better
+   together"; 4 kartu statistik sebaris (model profil video): Jatah,
+   Terpakai, Sisa dana, Sisa hari; tombol pil di mana-mana; hover angkat
+   5px (whileHover y:-5 dari kode video); fade/scale-in kartu; bar tumbuh.
+   HANYA tampilan Beranda. Logika/ID/fungsi JS utuh; #bottomnav, .fab,
+   tampilkanTab, dan kode swipe/scroll TIDAK disentuh.
+   Catatan jujur: label "Sisa hari" pada kartu #gaj diganti via CSS saja
+   (teks DOM tetap "Gajian berikutnya"); strip tick di bawah #gaj adalah
+   motif dekoratif ala video, BUKAN bar progres data (nilai progres siklus
+   tidak ada di DOM #gaj); chart Beranda adalah line chart SVG, jadi
+   "bar tumbuh" diterapkan pada bar nyata (.bar/.cat/.alokasi), sedangkan
+   SVG chart diberi fade-in. */
+
+/* --- V5-1. Banner atas (.top5) ala video: gradasi biru royal, headline
+   putih tebal, pil siklus kaca putih, tombol pil kaca. --- */
+#beranda .top5{background:linear-gradient(135deg,#2563EB 0%,#1D4ED8 55%,#1E3A8A 100%);
+  border-radius:20px;padding:18px 20px;margin-bottom:12px;
+  position:relative;overflow:hidden;
+  box-shadow:0 20px 44px rgb(29 78 216 / .4)}
+#beranda .top5::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 100% at 90% -20%, rgb(147 197 253 / .5), transparent 55%);
+  pointer-events:none}
+#beranda .top5>*{position:relative;z-index:1}
+#beranda .top5 h1{color:#fff;font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+#beranda .top5 .sub{color:#DBEAFE}
+#beranda .top5 #cycle{background:rgb(255 255 255 / .2);
+  border:1px solid rgb(255 255 255 / .45);color:#fff;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:none}
+#beranda .top5 .btn-ghost{background:rgb(255 255 255 / .16);
+  border:1.5px solid rgb(255 255 255 / .55);color:#fff;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#beranda .top5 .btn-ghost:hover{background:rgb(255 255 255 / .28)}
+
+/* --- V5-2. Empat kartu statistik: .col5 utama jadi grid 2 kolom (HP) /
+   4 kolom (lebar). #kpis dilebur (display:contents) supaya 3 kartu KPI +
+   #gaj duduk dalam satu grid; kartu lain membentang penuh. --- */
+#beranda .grid5>.col5:first-child{display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#beranda .grid5>.col5:first-child>#kpis{display:contents}
+#beranda .grid5>.col5:first-child>*,
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi{margin-top:0}
+#beranda .grid5>.col5:first-child>#chartCard,
+#beranda .grid5>.col5:first-child>#terpakai-card,
+#beranda .grid5>.col5:first-child>.two{grid-column:1/-1}
+@media(min-width:760px){
+  #beranda .grid5>.col5:first-child{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* --- V5-3. Kartu Beranda putih solid ala video (bukan kaca v4):
+   radius 20, bayangan sangat lembut, padding lega. --- */
+#beranda .card{background:#fff;border:1px solid rgb(29 78 216 / .08);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:0 8px 24px rgb(29 78 216 / .08);border-radius:20px}
+
+/* --- V5-4. Kartu statistik: label kecil abu uppercase + chip ikon,
+   angka besar tebal biru (ukuran disesuaikan sel agar tidak terpotong). --- */
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi,
+#beranda .grid5>.col5:first-child>#gaj{padding:16px}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi .l,
+#beranda .grid5>.col5:first-child>#gaj .sub{color:#5B6B82;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;font-size:.68rem}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi .l::before,
+#beranda .grid5>.col5:first-child>#gaj .sub:first-child::before{
+  display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;
+  border-radius:7px;background:#DBEAFE;color:#1D4ED8;font-size:.7rem;
+  margin-right:6px;vertical-align:-5px}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(1) .l::before{content:"\2726"}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(2) .l::before{content:"\2193"}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(3) .l::before{content:"\25D0"}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:not(:first-child) .v{color:#1D4ED8;
+  text-shadow:none;font-size:1.2rem;font-weight:800;letter-spacing:-.02em}
+@media(min-width:760px){
+  #beranda .grid5>.col5:first-child>#kpis>.card.kpi:not(:first-child) .v{font-size:1.2rem}
+}
+
+/* --- V5-5. Kartu Jatah = hero banner dalam baris stat: gradasi biru,
+   angka putih besar, kilau + cincin diperkecil (sel lebih sempit). --- */
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:first-child{
+  background:
+    radial-gradient(140% 120% at 90% -10%, rgb(147 197 253 / .55), transparent 55%),
+    radial-gradient(100% 100% at 0% 115%, rgb(23 37 84 / .55), transparent 60%),
+    linear-gradient(135deg, rgb(59 130 246 / .88) 0%, rgb(37 99 235 / .88) 45%, rgb(29 78 216 / .88) 75%, rgb(30 58 138 / .88) 100%);
+  border:1.5px solid rgb(255 255 255 / .55);color:#fff;
+  box-shadow:0 24px 56px rgb(29 78 216 / .55),
+    0 0 0 1px rgb(59 130 246 / .35), 0 0 64px rgb(59 130 246 / .45);
+  animation:v5-masuk .5s cubic-bezier(.22,1,.36,1) backwards, v22-glow 4s ease-in-out infinite}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:first-child::before{
+  right:-40px;top:-40px;width:120px;height:120px;border-width:10px}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:first-child .l{color:#BFDBFE}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:first-child .l::before{
+  background:rgb(255 255 255 / .22);color:#fff}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:first-child .how{color:#DBEAFE}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:first-child #hero-rincian{
+  font-size:.8rem;padding:8px 10px;white-space:nowrap}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:first-child .v.big{color:#fff;
+  font-size:1.5rem;font-weight:900;letter-spacing:-.02em;
+  text-shadow:0 0 26px rgb(147 197 253 / .9), 0 2px 22px rgb(0 0 0 / .35)}
+@media(min-width:760px){
+  #beranda .grid5>.col5:first-child>#kpis>.card.kpi:first-child .v.big{font-size:1.4rem}
+}
+
+/* --- V5-6. Kartu #gaj = stat "Sisa hari": susun kolom, label diganti
+   via CSS, angka besar biru, tombol jadi pil kecil, strip tick dekoratif. --- */
+#beranda .grid5>.col5:first-child>#gaj{flex-direction:column;
+  align-items:flex-start;justify-content:flex-start;gap:6px}
+#beranda .grid5>.col5:first-child>#gaj .sub:first-child{font-size:0;line-height:20px}
+#beranda .grid5>.col5:first-child>#gaj .sub:first-child::before{content:"\25F7"}
+#beranda .grid5>.col5:first-child>#gaj .sub:first-child::after{content:"Sisa hari";
+  font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:#5B6B82}
+#beranda .grid5>.col5:first-child>#gaj #gaj-hari{color:#1D4ED8;text-shadow:none;
+  font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+@media(min-width:760px){
+  #beranda .grid5>.col5:first-child>#gaj #gaj-hari{font-size:1.2rem}
+}
+#beranda .grid5>.col5:first-child>#gaj #gaj-tgl{font-size:.78rem}
+#beranda .grid5>.col5:first-child>#gaj [data-edit]{padding:5px 12px;
+  font-size:.72rem;border-radius:99px;align-self:flex-start}
+#beranda .grid5>.col5:first-child>#gaj::after{content:"";display:block;
+  height:6px;margin-top:10px;border-radius:99px;width:100%;
+  background:repeating-linear-gradient(90deg,#2563EB 0 3px, transparent 3px 10px)}
+
+/* --- V5-7. Kartu chart ala "Focus this week": judul tebal, legend pil,
+   SVG chart fade-in; bar nyata tumbuh (scaleX). --- */
+#beranda #chartCard h2{font-size:1.05rem;font-weight:800;letter-spacing:-.01em;color:#0E1E33}
+#beranda #chartCard .leg span{background:#EFF4FE;
+  border:1px solid rgb(29 78 216 / .12);border-radius:99px;
+  padding:3px 10px;font-weight:700;font-size:.72rem}
+#beranda #beranda-chart svg{animation:v5-masuk .6s ease backwards}
+#beranda #terpakai-card .bar{height:12px}
+#beranda #terpakai-card .bar i,
+#beranda #cats .cat .b i,
+#beranda .alokasi-bar i{transform-origin:left center;
+  animation:v5-bar-tumbuh .8s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes v5-bar-tumbuh{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* --- V5-8. Animasi ala video: hover angkat 5px (whileHover y:-5);
+   fade/scale-in kartu saat tampil (fill backwards agar hover tetap jalan);
+   stagger kecil pada baris stat. --- */
+@keyframes v5-masuk{from{opacity:0;transform:translateY(10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}}
+#beranda .card{animation:v5-masuk .5s cubic-bezier(.22,1,.36,1) backwards}
+#beranda .card:hover{transform:translateY(-5px);
+  border-color:rgb(29 78 216 / .25);
+  box-shadow:0 18px 40px rgb(29 78 216 / .16)}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(2){animation-delay:.05s}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(3){animation-delay:.1s}
+#beranda .grid5>.col5:first-child>#gaj{animation-delay:.15s}
+#beranda .grid5>.col5:first-child>#chartCard{animation-delay:.2s}
+
+/* --- V5-9. Tombol pil di Beranda (video: pil di mana-mana). --- */
+#beranda .btn,#beranda .btn-ghost{border-radius:99px}
+
+/* --- V5-10. Dark mode: kartu gelap, angka biru muda, banner tetap biru. --- */
+html[data-theme="dark"] #beranda .card{background:rgb(15 30 61 / .85);
+  border-color:rgb(147 197 253 / .18);
+  box-shadow:0 8px 24px rgb(0 0 0 / .45)}
+html[data-theme="dark"] #beranda .card:hover{border-color:rgb(147 197 253 / .35);
+  box-shadow:0 18px 40px rgb(0 0 0 / .55)}
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#kpis>.card.kpi .l,
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child::after{color:#8FA3C4}
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#kpis>.card.kpi .l::before,
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child::before{
+  background:rgb(59 130 246 / .25);color:#BFDBFE}
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#kpis>.card.kpi:not(:first-child) .v,
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj #gaj-hari{color:#93C5FD;text-shadow:none}
+html[data-theme="dark"] #beranda .top5{background:linear-gradient(135deg,#1E40AF 0%,#1D4ED8 55%,#172554 100%)}
+html[data-theme="dark"] #beranda #chartCard h2{color:#EAF1FE}
+html[data-theme="dark"] #beranda #chartCard .leg span{background:rgb(30 58 138 / .5);
+  border-color:rgb(147 197 253 / .25)}
+
 </style>
 </head>
 <body>
@@ -1221,7 +1541,7 @@ input:focus,select:focus,textarea:focus{border-color:#2563EB;
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-04-redesign-ui-v3</div>
+      <div style="margin-top:8px">Versi 2026-12-04-redesign-ui-v5</div>
     </div>
   </aside>
 
@@ -1760,7 +2080,7 @@ input:focus,select:focus,textarea:focus{border-color:#2563EB;
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-redesign-ui-v3</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-redesign-ui-v5</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
