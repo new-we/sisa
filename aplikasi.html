@@ -11,6 +11,7 @@
    REDESIGN UI v1 (4 Des 2026, new-we/sisa): teal #0F766E, cream #F6F4EE,
    ink #17231C — blok override di akhir <style> (asli: navy/biru).
    REDESIGN UI v2 (4 Des 2026): blok v2 setelah v1 — hero showpiece, kaca, glow.
+   REDESIGN UI v3 (4 Des 2026): blok v3 setelah v2 — BOLD BLUE, hero biru dramatis.
    Tanpa dependensi font/CDN eksternal — offline-first. */
 :root{
   --navy:#14284b;--navy-2:#0e1d38;--navy-3:#1d3a68;
@@ -1032,6 +1033,174 @@ html[data-theme="dark"] .modal .panel,html[data-theme="dark"] .sheet .panel{
   .btn::after,.modal .go::after{display:none}
   .card,.btn,.bottomnav a{transition-duration:.01ms!important}}
 
+/* ===== REDESIGN UI v3 — BOLD BLUE (4 Des 2026, new-we/sisa) =====
+   Dibangun DI ATAS v1 + v2: blok ini disisipkan SETELAH blok v2 (tepat
+   sebelum penutup style), jadi pada spesifisitas yang sama aturan v3 menang.
+   Arah v3 (ARIEF: "masih kurang, lebih berani lagi, pakai warna BIRU saja"):
+   TEAL DIGANTI TOTAL jadi BIRU BERANI — royal #1D4ED8 utama, vivid
+   #2563EB, dalam #1E3A8A/#172554, latar biru muda #EAF1FE (bukan krem).
+   Tipografi lebih besar + tebal (900), hero lebih dramatis, glow/shadow
+   lebih dalam, hierarki lebih kontras, bentuk lebih percaya diri.
+   SEMUA logika/ID/fungsi JS utuh; warna chart/logo/donut di JS ikut
+   diganti literalnya (seperti v1) karena di-set inline oleh JS.
+   Sumber komponen (MIT): Uiverse (uiverse.io) — tombol/kartu/toggle;
+   Watermelon UI — pola dashboard/blok; Buttermax — moodboard animasi saja.
+   Catatan jujur: cincin dekoratif hero tetap dekoratif (bukan data);
+   warna data kategori (ungu/merah/hijau/oranye) dipertahankan agar donut
+   tetap bisa dibaca — yang diganti total hanya aksen TEAL. */
+
+/* --- V3-1. Token warna: BIRU BERANI --- */
+:root{
+  --navy:#1E3A8A;--navy-2:#172554;--navy-3:#1D4ED8;
+  --blue:#1D4ED8;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;
+  --bg:#EAF1FE;--card:#ffffff;--ink:#0E1E33;--muted:#5B6B82;
+  --line:#D8E3F5;--track:#E2EAFB;
+  --shadow:0 10px 30px rgb(14 30 51 / .08);
+  --shadow-lg:0 18px 44px rgb(14 30 51 / .18);
+}
+html[data-theme="dark"]{
+  --bg:#081226;--card:#0F1E3D;--ink:#E6EEFB;--muted:#8FA3C4;
+  --line:#1E3258;--track:#16294D;--blue-soft:#1E3A8A;
+  --navy:#1E3A8A;--navy-2:#172554;--navy-3:#1D4ED8;
+  --shadow:0 8px 24px rgb(0 0 0 / .4);
+  --shadow-lg:0 16px 40px rgb(0 0 0 / .55);
+}
+
+/* --- V3-2. Latar mesh BIRU: blob royal/biru terang, menempel layar --- */
+body{background:
+  radial-gradient(640px 440px at 88% -4%, rgb(59 130 246 / .20), transparent 60%),
+  radial-gradient(540px 390px at -10% 24%, rgb(37 99 235 / .12), transparent 60%),
+  radial-gradient(580px 470px at 50% 108%, rgb(29 78 216 / .12), transparent 60%),
+  #eaf1fe;
+  background-attachment:fixed}
+html[data-theme="dark"] body{background:
+  radial-gradient(640px 440px at 88% -4%, rgb(59 130 246 / .25), transparent 60%),
+  radial-gradient(540px 390px at -10% 24%, rgb(37 99 235 / .20), transparent 60%),
+  radial-gradient(580px 470px at 50% 108%, rgb(29 78 216 / .18), transparent 60%),
+  #081226;
+  background-attachment:fixed}
+
+/* --- V3-3. Kartu kaca biru: bayangan biru, kartu gelap biru --- */
+.card{box-shadow:0 14px 36px rgb(29 78 216 / .10), inset 0 1px 0 rgb(255 255 255 / .7)}
+html[data-theme="dark"] .card{background:rgb(15 30 61 / .78);
+  border-color:rgb(147 197 253 / .14);
+  box-shadow:0 14px 36px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .07)}
+.stat:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgb(29 78 216 / .14)}
+.card h2{font-weight:800;letter-spacing:-.02em}
+
+/* --- V3-4. Hero jatah = showpiece BIRU: gradasi dalam + glow kuat --- */
+#kpis>.card.kpi:first-child{
+  background:
+    radial-gradient(140% 120% at 90% -10%, rgb(96 165 250 / .6), transparent 55%),
+    radial-gradient(100% 100% at 0% 115%, rgb(23 37 84 / .6), transparent 60%),
+    linear-gradient(135deg,#3B82F6 0%,#2563EB 45%,#1D4ED8 75%,#1E3A8A 100%);
+  border:1.5px solid rgb(255 255 255 / .45);
+  box-shadow:0 22px 52px rgb(29 78 216 / .55),
+    0 0 0 1px rgb(59 130 246 / .3), 0 0 56px rgb(59 130 246 / .35);
+  color:#fff}
+#kpis>.card.kpi:first-child::before{right:-64px;top:-64px;width:196px;height:196px;
+  border:16px solid rgb(255 255 255 / .16);
+  box-shadow:0 0 0 16px rgb(255 255 255 / .06), 0 0 44px rgb(96 165 250 / .6)}
+#kpis>.card.kpi:first-child .l{color:#BFDBFE}
+#kpis>.card.kpi:first-child .how{color:#DBEAFE}
+#kpis>.card.kpi:first-child .v.big{color:#fff;
+  font-size:1.9rem;font-weight:900;letter-spacing:-.02em;
+  text-shadow:0 2px 22px rgb(0 0 0 / .35)}
+/* angka hero lebih besar di HP (kartu selebar layar); di desktop kartu
+   KPI 3 kolom sempit — 1.9rem adalah batas aman agar "Rp1.000.000"
+   tidak terpotong oleh overflow:hidden kartu (2rem sudah meluber 8px
+   untuk "Rp141.666" di uji desktop); keberanian di desktop datang
+   dari bobot 900 + glow yang lebih kuat, bukan ukuran */
+@media(max-width:640px){#kpis>.card.kpi:first-child .v.big{font-size:2.5rem}}
+#kpis>.card.kpi:first-child #hero-rincian{border-color:rgb(255 255 255 / .6);
+  color:#fff;background:rgb(255 255 255 / .12)}
+#kpis>.card.kpi:first-child #hero-rincian:hover{background:rgb(255 255 255 / .24)}
+/* Hero tema (pratinjau di Akun): gradasi + glow biru */
+.hero{background:
+  radial-gradient(120% 90% at 85% 0%,rgb(96 165 250 / .4),transparent 55%),
+  linear-gradient(135deg,#2563EB 0%,#1D4ED8 55%,#1E3A8A 100%);
+  box-shadow:0 20px 48px rgb(29 78 216 / .45), 0 0 0 1px rgb(59 130 246 / .25)}
+.hero small,.hero .hero-sub,.hero .batas,.hero-salam,.hitung-basis{color:#CFE0FB}
+.hitung-tabel td{color:#DCE8FB}
+html[data-theme="dark"] #kpis>.card.kpi:first-child{
+  box-shadow:0 22px 52px rgb(0 0 0 / .55),
+    0 0 0 1px rgb(59 130 246 / .4), 0 0 68px rgb(59 130 246 / .4)}
+
+/* --- V3-5. Tombol BOLD: gradasi vivid-royal + bayangan dalam + tebal --- */
+.btn{background:linear-gradient(135deg,#3B82F6,#1D4ED8);
+  box-shadow:0 10px 26px rgb(29 78 216 / .45);
+  font-weight:700;letter-spacing:.01em}
+.btn:hover{background:linear-gradient(135deg,#2563EB,#1E40AF);
+  transform:translateY(-2px);box-shadow:0 16px 32px rgb(29 78 216 / .5)}
+.btn-ghost{border:2px solid #1D4ED8;color:#1D4ED8;font-weight:700}
+.btn-ghost:hover{background:#DBEAFE}
+.modal .go{background:linear-gradient(135deg,#3B82F6,#1D4ED8);
+  box-shadow:0 10px 26px rgb(29 78 216 / .45);font-weight:700}
+
+/* --- V3-6. FAB biru + denyut lebih kuat --- */
+.fab{background:linear-gradient(135deg,#3B82F6,#1D4ED8);
+  box-shadow:0 14px 32px rgb(29 78 216 / .55);
+  animation:fab-denyut 2.6s ease-in-out infinite}
+@keyframes fab-denyut{0%,100%{box-shadow:0 14px 32px rgb(29 78 216 / .55),0 0 0 0 rgb(59 130 246 / .5)}
+  50%{box-shadow:0 14px 32px rgb(29 78 216 / .55),0 0 0 14px rgb(59 130 246 / 0)}}
+
+/* --- V3-7. Toggle biru --- */
+.switch input:checked + i{background:#1D4ED8;
+  box-shadow:0 0 0 3px rgb(29 78 216 / .22)}
+
+/* --- V3-8. Nav bawah biru: pil aktif + ikon berpendar + sidebar gelap --- */
+.bottomnav a.on{color:#1D4ED8;background:#DBEAFE;font-weight:700;
+  box-shadow:0 4px 14px rgb(29 78 216 / .22)}
+.bottomnav a.on svg{filter:drop-shadow(0 2px 6px rgb(59 130 246 / .6))}
+html[data-theme="dark"] .bottomnav{background:rgb(10 22 48 / .88);
+  border-top-color:rgb(147 197 253 / .12);
+  box-shadow:0 -12px 32px rgb(0 0 0 / .5)}
+@media(min-width:1024px){
+  .sidebar{background:linear-gradient(180deg,#1E40AF,#172554)}
+  .sidebar nav a.on{background:#2563EB;box-shadow:0 6px 16px rgb(0 0 0 / .3)}
+}
+
+/* --- V3-9. Modal & sheet: bayangan tinta biru, panel gelap biru --- */
+.modal .panel,.sheet .panel{box-shadow:0 28px 72px rgb(14 30 51 / .32)}
+html[data-theme="dark"] .modal .panel,html[data-theme="dark"] .sheet .panel{
+  background:rgb(15 30 61 / .94);box-shadow:0 28px 72px rgb(0 0 0 / .6)}
+
+/* --- V3-10. Donut + bar: glow biru --- */
+.donut5 svg{filter:drop-shadow(0 10px 22px rgb(29 78 216 / .28))}
+.kat-bar .kb-row span>i{box-shadow:inset 0 1px 0 rgb(255 255 255 / .4),0 2px 8px rgb(14 30 51 / .22)}
+.kat-bar .bar i{box-shadow:0 0 12px rgb(59 130 246 / .6)}
+#terpakai-bar{box-shadow:0 0 14px rgb(59 130 246 / .65)}
+.bar i{background:linear-gradient(90deg,#3B82F6,#1D4ED8)}
+.kat-bar .b i{background:linear-gradient(90deg,#3B82F6,#1D4ED8)}
+.migrasi-bar i{background:linear-gradient(90deg,#3B82F6,#1D4ED8)}
+.ocr-bar i{background:linear-gradient(90deg,#3B82F6,#1D4ED8,#3B82F6);
+  background-size:200% 100%;animation:kilau-ocr 1.2s linear infinite}
+
+/* --- V3-11. Umpan balik simpan biru: centang royal + toast biru gelap --- */
+#kilat-ok::before{background:#1D4ED8}
+#toast{background:rgb(10 22 48 / .94);color:#fff;
+  border:1px solid rgb(147 197 253 / .2);
+  box-shadow:0 16px 40px rgb(0 0 0 / .35)}
+#toast button{color:#93C5FD}
+
+/* --- V3-12. Tipografi BOLD: angka + judul lebih besar dan tebal --- */
+.kpi .v{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.hero .big{font-size:clamp(2.8rem,11vw,3.6rem);font-weight:900;letter-spacing:-.03em}
+#jatah-eq-jatah{font-size:1.5rem;font-weight:800}
+
+/* --- V3-13. Fokus biru, segmen biru, auth biru --- */
+input:focus,select:focus,textarea:focus{border-color:#2563EB;
+  outline:3px solid rgb(37 99 235 / .22)}
+.seg button.on{color:#1D4ED8}
+.toggle button[aria-pressed="true"]{color:#1D4ED8}
+.auth-seg button.on{color:#1D4ED8}
+.chip.on{box-shadow:0 4px 14px rgb(29 78 216 / .22)}
+.auth-btn-hitam{background:linear-gradient(135deg,#3B82F6,#1D4ED8);
+  box-shadow:0 10px 26px rgb(29 78 216 / .38);
+  font-weight:700}
+.auth-btn-ghost:hover{background:#DBEAFE}
+.auth-card{box-shadow:0 24px 60px rgb(29 78 216 / .18)}
+
 </style>
 </head>
 <body>
@@ -1052,7 +1221,7 @@ html[data-theme="dark"] .modal .panel,html[data-theme="dark"] .sheet .panel{
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-04-redesign-ui-v2</div>
+      <div style="margin-top:8px">Versi 2026-12-04-redesign-ui-v3</div>
     </div>
   </aside>
 
@@ -1075,7 +1244,7 @@ html[data-theme="dark"] .modal .panel,html[data-theme="dark"] .sheet .panel{
       <div class="flip-dalam">
       <div id="buat-akun" class="auth-deck-card flip-belakang" data-kartu="daftar" hidden>
         <div class="auth-card">
-          <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#0F766E" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#0F766E"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
+          <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
           <h1 class="auth-judul">Sisa</h1>
           <p class="auth-sub">Simpan datamu aman dan pakai di banyak perangkat.</p>
           <div class="auth-seg" role="group" aria-label="Masuk atau daftar">
@@ -1102,7 +1271,7 @@ html[data-theme="dark"] .modal .panel,html[data-theme="dark"] .sheet .panel{
       </div>
       <div id="login" class="auth-deck-card flip-muka" data-kartu="masuk" hidden>
         <div class="auth-card">
-          <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#0F766E" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#0F766E"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
+          <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
           <h1 class="auth-judul">Sisa</h1>
           <p class="auth-sub">Simpan datamu aman dan pakai di banyak perangkat.</p>
           <div class="auth-seg" role="group" aria-label="Masuk atau daftar">
@@ -1136,7 +1305,7 @@ html[data-theme="dark"] .modal .panel,html[data-theme="dark"] .sheet .panel{
     <!-- Atur ulang kata sandi (dari tautan reset email) -->
     <section id="reset-sandi" hidden>
       <div class="auth-card">
-        <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#0F766E" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#0F766E"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
+        <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
         <h1 class="auth-judul">Buat kata sandi baru</h1>
         <p class="auth-sub">Masukkan kata sandi barumu untuk akun ini.</p>
         <form id="form-reset-sandi" novalidate>
@@ -1591,7 +1760,7 @@ html[data-theme="dark"] .modal .panel,html[data-theme="dark"] .sheet .panel{
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-redesign-ui-v2</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-redesign-ui-v3</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2220,7 +2389,7 @@ function tampilanSiklus(st,ref,idxArsip){
 }
 /* ===== PURE-END ===== */
 
-var WARNA={"Belanja":"#8B5CF6","Transportasi":"#3B82F6","Tagihan Langganan":"#C0392B","BBM":"#B7791F","Makan":"#1E7F5C","Perawatan":"#DB2777","Service":"#EA580C","Tabungan":"#0E7490","Lainnya":"#64748B"};
+var WARNA={"Belanja":"#8B5CF6","Transportasi":"#3B82F6","Tagihan Langganan":"#C0392B","BBM":"#B7791F","Makan":"#1E7F5C","Perawatan":"#DB2777","Service":"#EA580C","Tabungan":"#1E40AF","Lainnya":"#64748B"};
 var $=function(id){return document.getElementById(id);};
 var rp=function(n){return "Rp"+new Intl.NumberFormat("id-ID").format(Math.round(n));};
 var rpSingkat=function(n){return n>=1000000?("Rp"+(n/1000000).toLocaleString("id-ID",{maximumFractionDigits:1})+" jt"):("Rp"+Math.round(n/1000)+" rb");};
@@ -3146,8 +3315,8 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   }else{
     var p=function(x){return Math.max(0,x/totalMasuk*100).toFixed(1);};
     allocBox.innerHTML='<h2>Peta uang '+rp(totalMasuk)+'</h2><p class="sub">Bagian biru masih bisa kamu pakai.</p>'
-      +'<div class="alokasi-bar" role="img" aria-label="Pembagian pemasukan"><i style="width:'+p(tagihanA)+'%;background:#084C46"></i><i style="width:'+p(targetA)+'%;background:#0f7a4d"></i><i style="width:'+p(hero.keluar)+'%;background:#b45309"></i><i style="width:'+p(Math.max(0,hero.sisa))+'%;background:#0F766E"></i></div>'
-      +'<div class="leg"><span style="--c:#084C46">Tagihan '+p(tagihanA)+'%</span><span style="--c:#0f7a4d">Tabungan '+p(targetA)+'%</span><span style="--c:#b45309">Terpakai '+p(hero.keluar)+'%</span><span style="--c:#0F766E">Sisa jatah '+p(Math.max(0,hero.sisa))+'%</span></div>';
+      +'<div class="alokasi-bar" role="img" aria-label="Pembagian pemasukan"><i style="width:'+p(tagihanA)+'%;background:#1E40AF"></i><i style="width:'+p(targetA)+'%;background:#0f7a4d"></i><i style="width:'+p(hero.keluar)+'%;background:#b45309"></i><i style="width:'+p(Math.max(0,hero.sisa))+'%;background:#2563EB"></i></div>'
+      +'<div class="leg"><span style="--c:#1E40AF">Tagihan '+p(tagihanA)+'%</span><span style="--c:#0f7a4d">Tabungan '+p(targetA)+'%</span><span style="--c:#b45309">Terpakai '+p(hero.keluar)+'%</span><span style="--c:#2563EB">Sisa jatah '+p(Math.max(0,hero.sisa))+'%</span></div>';
   }
   $("inCard").innerHTML='<div class="hd"><div><h2>Pemasukan</h2><p class="sub">Semua uang yang masuk siklus ini.</p></div><button class="btn-ghost" data-edit>Ubah</button></div>'
     +'<div class="tx-row"><div><b>Saldo gaji</b><span class="d">Gaji utama</span></div><b>'+R(v.gaji)+'</b></div>'
@@ -3234,8 +3403,8 @@ function gambarGrafikBeranda(v){
   }
   s+='<path d="M'+ptsBatas.join(" L")+'" fill="none" stroke="#B26A00" stroke-width="1.5" stroke-dasharray="5 4"/>';
   var pts=kum.map(function(a,i){return X(i).toFixed(1)+","+Y(a).toFixed(1);}).join(" ");
-  s+='<polyline points="'+pts+'" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-  s+='<circle cx="'+X(n-1)+'" cy="'+Y(jalan)+'" r="4" fill="#0F766E"/>';
+  s+='<polyline points="'+pts+'" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<circle cx="'+X(n-1)+'" cy="'+Y(jalan)+'" r="4" fill="#1D4ED8"/>';
   var ticks=[0,Math.floor((n-1)/3),Math.floor(2*(n-1)/3),n-1];
   ticks.forEach(function(i,ti){
     var anchor=ti===0?"start":(ti===ticks.length-1?"end":"middle");
@@ -3544,20 +3713,20 @@ function renderPeta(v,hariAgg){
   /* Donut: Tagihan / Tabungan / Terpakai / Sisa jatah. */
   var tagihan=v.tagihan==null?0:v.tagihan, target=v.target==null?0:v.target;
   var bag=[
-    ["Tagihan",tagihan,"#0B5E57"],
+    ["Tagihan",tagihan,"#1E40AF"],
     ["Tabungan",target,"#0f7a4d"],
     ["Terpakai",keluar,"#b45309"],
-    ["Sisa jatah",Math.max(0,v.sisaUang),"#0F766E"]
+    ["Sisa jatah",Math.max(0,v.sisaUang),"#2563EB"]
   ];
   gambarDonutPeta(bag,totalMasuk,rp);
   /* Alur uang. */
   var wf=[
     ["Pemasukan",totalMasuk,"#0f7a4d"," +"],
-    ["Tabungan",target,"#0B5E57"," \u2212"],
-    ["Tagihan tetap",tagihan,"#0B5E57"," \u2212"],
-    ["Uang bebasmu",v.bebas,"#0F766E"," ="],
+    ["Tabungan",target,"#1E40AF"," \u2212"],
+    ["Tagihan tetap",tagihan,"#1E40AF"," \u2212"],
+    ["Uang bebasmu",v.bebas,"#2563EB"," ="],
     ["Terpakai",keluar,"#b45309"," \u2212"],
-    ["Sisa dana siklus",v.sisaUang,"#0F766E"," ="]
+    ["Sisa dana siklus",v.sisaUang,"#2563EB"," ="]
   ];
   var M=Math.max(1,totalMasuk);
   $("peta-alur").innerHTML=wf.map(function(w){
@@ -3658,9 +3827,9 @@ function renderInsight(c,p,v,arsipAktif){
   function Xsv(i){return PLsv+(Wsv-PLsv-PRsv)*(dsSv.length<=1?0:i/(dsSv.length-1));}
   function Ysv(a){return PTsv+(Hsv-PTsv-PBsv)*(1-a/maxSv);}
   var svgSv='<svg class="chart-svg" viewBox="0 0 '+Wsv+' '+Hsv+'" role="img" aria-label="Tren pengeluaran harian">';
-  svgSv+='<polyline points="'+dsSv.map(function(x,i){return Xsv(i).toFixed(1)+","+Ysv(x[1]).toFixed(1);}).join(" ")+'" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  svgSv+='<polyline points="'+dsSv.map(function(x,i){return Xsv(i).toFixed(1)+","+Ysv(x[1]).toFixed(1);}).join(" ")+'" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
   dsSv.forEach(function(x,i){
-    svgSv+='<circle cx="'+Xsv(i)+'" cy="'+Ysv(x[1])+'" r="3" fill="#0F766E"><title>'+fmtTglISO(x[0])+': '+rp(x[1])+'</title></circle>';
+    svgSv+='<circle cx="'+Xsv(i)+'" cy="'+Ysv(x[1])+'" r="3" fill="#1D4ED8"><title>'+fmtTglISO(x[0])+': '+rp(x[1])+'</title></circle>';
   });
   svgSv+='</svg>';
   svBox.innerHTML=svgSv+'<div class="stats s3" style="margin-top:10px"><div><small>Rata-rata / hari</small><b>'+rp(avgSv)+'</b></div><div><small>Tertinggi</small><b>'+rp(maxSv)+'</b></div><div><small>Terendah</small><b>'+rp(minSv)+'</b></div></div>';

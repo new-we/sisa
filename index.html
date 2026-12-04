@@ -365,12 +365,66 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
   .kartu-jatah{animation:none!important}
   .hero-cta .btn::after{display:none}}
 
+/* ===== REDESIGN UI v3 — BOLD BLUE (4 Des 2026, new-we/sisa) — landing =====
+   Dibangun DI ATAS v1 + v2: blok ini disisipkan SETELAH blok v2 (tepat
+   sebelum penutup style), jadi pada spesifisitas yang sama aturan v3 menang.
+   Arah v3 (ARIEF: "lebih berani lagi, pakai warna BIRU saja"): teal DIGANTI
+   TOTAL jadi BIRU BERANI — royal #1D4ED8, vivid #2563EB, dalam #1E3A8A,
+   latar biru muda #EAF1FE; tipografi lebih besar + tebal (900), glow
+   lebih dalam. Form waitlist + scene WOW "HP hidup" + payload TIDAK disentuh.
+   Sumber komponen (MIT): Uiverse — tombol/kartu; Watermelon UI —
+   pola blok/hero; Buttermax — moodboard animasi saja. */
+
+/* --- V3-L1. Token: BIRU BERANI --- */
+:root{
+  --bg:#EAF1FE;--card:#ffffff;--ink:#0E1E33;--mute:#5B6B82;
+  --line:#D8E3F5;--brand:#1D4ED8;--brand-dark:#1E40AF;--brand-soft:#DBEAFE;
+  --warn:#b3541e;--bad:#c93c3c;--mint:#BFDBFE;--putih:#EFF6FF;
+  --bayang:rgb(14 30 51 / .07);--bayang-kuat:rgb(14 30 51 / .3);--bayang-tipis:rgb(14 30 51 / .14);
+  --brand-glow:rgb(29 78 216 / .4);--brand-glow-40:rgb(29 78 216 / .45);--brand-glow-45:rgb(29 78 216 / .5);
+  --brand-fokus:rgb(37 99 235 / .28);
+  --krim-72:rgb(234 241 254 / .72);--krim-22:rgb(234 241 254 / .22);
+  --garis-halus:rgb(29 78 216 / .08);--r:16px;
+}
+
+/* --- V3-L2. Hero: blob biru + judul gradasi biru, lebih tebal --- */
+.hero::before{background:
+  radial-gradient(720px 390px at 78% 8%, rgb(59 130 246 / .22), transparent 65%),
+  radial-gradient(520px 310px at 8% 92%, rgb(37 99 235 / .14), transparent 60%)}
+.hero h1{background:linear-gradient(115deg,#1D4ED8 10%,#3B82F6 45%,#0E1E33 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-weight:900;letter-spacing:-.03em}
+
+/* --- V3-L3. Kartu jatah: border gradasi biru + glow lebih dalam --- */
+.kartu-jatah{border:1px solid transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(135deg,#3B82F6,#1D4ED8 60%,#1E3A8A) border-box;
+  box-shadow:0 28px 64px rgb(29 78 216 / .28)}
+.angka-jatah{font-size:clamp(2.9rem,8vw,3.8rem);font-weight:900;letter-spacing:-.03em}
+.angka-jatah #jatah-angka{background:linear-gradient(120deg,#1D4ED8,#3B82F6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* --- V3-L4. Tombol + CTA: gradasi biru berani, lebih besar --- */
+.btn:not(.btn-ghost){background:linear-gradient(135deg,#3B82F6,#1D4ED8);
+  box-shadow:0 10px 26px rgb(29 78 216 / .42);font-weight:700}
+.btn:not(.btn-ghost):hover{background:linear-gradient(135deg,#2563EB,#1E40AF);
+  box-shadow:0 16px 34px rgb(29 78 216 / .5)}
+.hero-cta .btn{padding:16px 28px;font-size:1.1rem;font-weight:700;
+  box-shadow:0 18px 40px rgb(29 78 216 / .5)}
+
+/* --- V3-L5. Kartu fitur: aksen biru + hover lebih terasa --- */
+.kartu::before{background:linear-gradient(90deg,#3B82F6,#1D4ED8)}
+.kartu:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgb(29 78 216 / .16)}
+
+/* --- V3-L6. Mockup HP: glow biru --- */
+.hp{box-shadow:0 28px 68px rgb(29 78 216 / .35), 0 0 0 1px rgb(59 130 246 / .2)}
+
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Sisa — beranda"><svg viewBox="0 0 172 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#0F766E" stroke="#17231C" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#0F766E"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g><text x="78" y="42" font-family="Inter, system-ui, sans-serif" font-size="36" font-weight="800" fill="#17231C">Sisa</text></svg></a>
+    <a class="logo" href="#" aria-label="Sisa — beranda"><svg viewBox="0 0 172 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#17231C" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g><text x="78" y="42" font-family="Inter, system-ui, sans-serif" font-size="36" font-weight="800" fill="#17231C">Sisa</text></svg></a>
     <a class="btn" href="#gabung">Gabung waitlist</a>
   </div>
 </header>
@@ -378,7 +432,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="muncul">
-        <h1>Berapa yang boleh kamu pakai <span class="coret">hari ini?<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 16 2 30 7 T 60 7 T 90 6 T 118 7" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+        <h1>Berapa yang boleh kamu pakai <span class="coret">hari ini?<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 16 2 30 7 T 60 7 T 90 6 T 118 7" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
         <p class="lede">Gaji dan tanggal gajianmu jadi satu angka harian. Struk tinggal difoto, jumlahnya terisi sendiri lewat OCR.</p>
         <div class="hero-cta">
           <a class="btn" href="#gabung">Gabung waitlist</a>
