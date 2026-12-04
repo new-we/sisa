@@ -742,12 +742,12 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
       <a href="#peta" data-tab="peta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Peta Uang &amp; Insight</a>
       <a href="#siklus-gajian" data-tab="siklus-gajian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg>Set Up &amp; Siklus Gajian</a>
       <span class="nav-pemisah" aria-hidden="true"></span>
-      <a href="#akun" data-tab="akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Akun</a>
+      <a href="#akun" data-tab="akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Akun &amp; Lainnya</a>
     </nav>
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-03-dashboard-v6.3</div>
+      <div style="margin-top:8px">Versi 2026-12-03-dashboard-v6.4</div>
     </div>
   </aside>
 
@@ -1286,7 +1286,7 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-03-dashboard-v6.3</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-03-dashboard-v6.4</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -1520,8 +1520,8 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
   </div>
 </div>
 
-<!-- Tab bawah HP (v5.6): 7 bagian utama, selalu terlihat penuh di 360px.
-     Akun tidak masuk sini — dibuka lewat tombol profil di header HP. -->
+<!-- Tab bawah HP (v6.4): 5 bagian utama (Akun & Lainnya ikut), selalu
+     terlihat penuh di 360px. Tombol profil di header HP tetap ada. -->
 <nav id="bottomnav" class="bottomnav" aria-label="Menu utama" hidden>
   <div class="nav-in">
     <span id="nav-notch" aria-hidden="true"></span>
@@ -1529,6 +1529,7 @@ dialog::backdrop{background:rgba(8,14,32,.55)}
     <a href="#riwayat" data-tab="riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5l3 2M3 12a9 9 0 1 0 3-6.7"/></svg>Riwayat</a>
     <a href="#peta" data-tab="peta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Peta Uang &amp; Insight</a>
     <a href="#siklus-gajian" data-tab="siklus-gajian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg>Set Up &amp; Siklus Gajian</a>
+    <a href="#akun" data-tab="akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Akun &amp; Lainnya</a>
   </div>
 </nav>
 
@@ -3487,17 +3488,11 @@ function renderBudget(v,hariAgg){
   html+=urut.map(function(k,i){
     var val=perKat[k];
     var pct=pctKat[i];
-    var over=fair>0&&val>fair;
     var w=Math.min(100,Math.round(val/denom*100));
-    var pctFair=fair>0?Math.round(val/fair*100):pct;
-    var detail=fair>0
-      ?("Terpakai "+rp(val)+" · Batas wajar "+rp(fair)+" · "+(val<=fair?("Sisa batas "+rp(fair-val)):("Lewat batas "+rp(val-fair)))+" · "+pctFair+"% dari batas wajar")
-      :("Terpakai "+rp(val)+" · Batas wajar belum ada (uang bebas Rp0) · "+pct+"% dari total terpakai");
     return '<div class="kat-bar" role="button" tabindex="0" data-kat="'+esc(k)+'">'+
       '<div class="kb-row"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+WARNA[k]+';margin-right:6px"></i>'+esc(k)+'</span>'+
       '<b>'+rp(val)+' · '+pct+'%</b></div>'+
-      '<div class="bar"><i style="width:0%" data-w="'+w+'"></i></div>'+
-      '<p class="hint" style="margin:6px 0 0">'+esc(detail)+(over?' · <b>Lewat batas</b>':'')+'</p></div>';
+      '<div class="bar"><i style="width:0%" data-w="'+w+'"></i></div></div>';
   }).join("");
   box.innerHTML=html;
   animasiSemuaCu(box);
@@ -4310,7 +4305,7 @@ function ocrJalankan(file){
 
 /* Swipe horizontal di area konten untuk pindah tab (sentuhan/pena saja;
    ambang ~60px dan harus jelas horizontal supaya tidak ganggu scroll). */
-var SWIPE_ORDER=["beranda","riwayat","peta","siklus-gajian"];
+var SWIPE_ORDER=["beranda","riwayat","peta","siklus-gajian","akun"];
 var swipeX=null, swipeY=null, swipeId=null;
 $("app").addEventListener("pointerdown",function(e){
   if(e.pointerType!=="touch"&&e.pointerType!=="pen")return;
