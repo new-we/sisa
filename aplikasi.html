@@ -4797,6 +4797,20 @@ $("app").addEventListener("pointerup",function(e){
   tampilkanTab(SWIPE_ORDER[j]);
 });
 $("app").addEventListener("pointercancel",function(){swipeId=null;});
+/* 4 Des 2026 - cegah halaman ikut ter-scroll saat swipe horizontal.
+   Tanpa ini, geseran diagonal ikut menggulung halaman (URL bar HP
+   sembunyi, tab bar turun), lalu scrollTo(0,0) saat pindah tab
+   memunculkan URL bar lagi (tab bar naik) = tab bar lompat turun-naik. */
+var swipeCegahScroll=false;
+$("app").addEventListener("touchmove",function(e){
+  if(swipeId===null||!e.touches||!e.touches[0])return;
+  var t=e.touches[0];
+  var dx=t.clientX-swipeX, dy=t.clientY-swipeY;
+  if(!swipeCegahScroll&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.2)swipeCegahScroll=true;
+  if(swipeCegahScroll)e.preventDefault();
+},{passive:false});
+$("app").addEventListener("touchend",function(){swipeCegahScroll=false;});
+$("app").addEventListener("touchcancel",function(){swipeCegahScroll=false;swipeId=null;});
 
 /* Modal cepat: geser panel ke bawah untuk menutup (drag dari kepala/grip
    panel; bukan dari input/tombol/chips). */
